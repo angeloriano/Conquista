@@ -1,4 +1,4 @@
-import { OPENINGS } from "@bac/content";
+import { openingNamePt } from "../i18n/pt-br";
 import type { GameState } from "@bac/shared";
 import { survivalResult } from "./survival";
 import { laboratoryResultText } from "./laboratory-result";
@@ -22,7 +22,7 @@ export function resultScreen(): string {
     ({ key, label }) =>
       `<tr><th scope="row">${label}</th><td id="result-you-${key}">0</td><td id="result-red-${key}">0</td></tr>`,
   ).join("");
-  return `<div id="result-screen" class="screen-overlay result-overlay" hidden><section class="start-card result-card"><span id="result-eyebrow" class="eyebrow">SKIRMISH COMPLETE</span><span id="result-kicker" class="eyebrow result-kicker">MISSION ACCOMPLISHED</span><h2 id="result-title" class="result-title">Victory.</h2><p id="result-description"></p><p class="result-time">Match time <strong id="result-time">00:00</strong></p><div class="result-highlights" aria-label="Match highlights"><div class="result-highlight"><strong id="result-highlight-gathered">0</strong><span>Credits gathered</span></div><div class="result-highlight"><strong id="result-highlight-produced">0</strong><span>Units produced</span></div><div class="result-highlight"><strong id="result-highlight-lost">0</strong><span>Lost</span></div></div><details id="result-details" class="result-details"><summary>Match details</summary><table class="result-summary"><caption>Match summary</caption><thead><tr><td></td><th scope="col">You (Blue)</th><th scope="col">Red</th></tr></thead><tbody>${rows}</tbody></table><p id="result-tip" class="result-tip" hidden></p>${personalBestsBlock()}</details><div class="result-actions"><button id="restart" class="primary-button">Play again <span>↗</span></button><button id="inspect-battlefield" class="secondary-button result-menu" type="button">Inspect battlefield</button><button id="result-menu" class="secondary-button result-menu">Main menu</button></div></section></div>${resultAnnouncementRegion()}`;
+  return `<div id="result-screen" class="screen-overlay result-overlay" hidden><section class="start-card result-card"><span id="result-eyebrow" class="eyebrow">ESCARAMUÇA CONCLUÍDA</span><span id="result-kicker" class="eyebrow result-kicker">MISSÃO CUMPRIDA</span><h2 id="result-title" class="result-title">Vitória.</h2><p id="result-description"></p><p class="result-time">Tempo de partida <strong id="result-time">00:00</strong></p><div class="result-highlights" aria-label="Destaques da partida"><div class="result-highlight"><strong id="result-highlight-gathered">0</strong><span>Créditos coletados</span></div><div class="result-highlight"><strong id="result-highlight-produced">0</strong><span>Unidades produzidas</span></div><div class="result-highlight"><strong id="result-highlight-lost">0</strong><span>Perdas</span></div></div><details id="result-details" class="result-details"><summary>Detalhes da partida</summary><table class="result-summary"><caption>Resumo da partida</caption><thead><tr><td></td><th scope="col">Você (Azul)</th><th scope="col">Vermelho</th></tr></thead><tbody>${rows}</tbody></table><p id="result-tip" class="result-tip" hidden></p>${personalBestsBlock()}</details><div class="result-actions"><button id="restart" class="primary-button">Jogar novamente <span>↗</span></button><button id="inspect-battlefield" class="secondary-button result-menu" type="button">Inspecionar mapa</button><button id="result-menu" class="secondary-button result-menu">Menu principal</button></div></section></div>${resultAnnouncementRegion()}`;
 }
 
 export function bindResultInspection(): void {
@@ -71,22 +71,22 @@ export function showResult(state: GameState): void {
         : "defeat";
   $("result-kicker").textContent =
     state.outcome === "blue"
-      ? "MISSION ACCOMPLISHED"
+      ? "MISSÃO CUMPRIDA"
       : state.outcome === "draw"
-        ? "MUTUAL DESTRUCTION"
-        : "COMMAND LOST";
+        ? "DESTRUIÇÃO MÚTUA"
+        : "COMANDO PERDIDO";
   $("result-title").textContent =
     state.outcome === "blue"
-      ? "Victory."
+      ? "Vitória."
       : state.outcome === "draw"
-        ? "Mutual destruction."
-        : "Command lost.";
+        ? "Destruição mútua."
+        : "Comando perdido.";
   $("result-description").textContent =
     state.outcome === "blue"
-      ? "Red headquarters destroyed. The field is yours."
+      ? "Quartel-General vermelho destruído. O campo é seu."
       : state.outcome === "draw"
-        ? "Both headquarters were destroyed."
-        : "Your headquarters was destroyed. Regroup and try another approach.";
+        ? "Os dois Quartéis-Generais foram destruídos."
+        : "Seu Quartel-General foi destruído. Reagrupe e tente outra abordagem.";
   const survival = survivalResult(state);
   if (survival) $("result-description").textContent = survival;
   const laboratory = laboratoryResultText(state);
@@ -97,17 +97,17 @@ export function showResult(state: GameState): void {
   }
   // Play again starts the identical laboratory fight, so it is a rerun (#629).
   $("restart").innerHTML =
-    `${laboratory ? "Rerun" : "Play again"} <span>↗</span>`;
+    `${laboratory ? "Repetir combate" : "Jogar novamente"} <span>↗</span>`;
   // One heading per mode; a tutorial-origin match is practice (#297).
   $("result-eyebrow").textContent = survival
-    ? "SURVIVAL COMPLETE"
+    ? "SOBREVIVÊNCIA CONCLUÍDA"
     : laboratory
-      ? "COMBAT LABORATORY"
+      ? "LABORATÓRIO DE COMBATE"
       : view.practice
-        ? "PRACTICE MATCH COMPLETE"
+        ? "TREINO CONCLUÍDO"
         : state.mode === "naval"
-          ? "NAVAL WARFARE COMPLETE"
-          : "SKIRMISH COMPLETE";
+          ? "GUERRA NAVAL CONCLUÍDA"
+          : "ESCARAMUÇA CONCLUÍDA";
   // Personal bests compare skirmishes only; survival is not recorded (#140),
   // and neither is a laboratory fight (#629).
   $("result-bests").hidden =
@@ -121,8 +121,8 @@ export function showResult(state: GameState): void {
   }
   $("result-bests-title").textContent =
     state.opening && state.opening !== "standard"
-      ? `Personal bests · ${OPENINGS[state.opening].name}`
-      : "Personal bests";
+      ? `Recordes pessoais · ${openingNamePt(state.opening)}`
+      : "Recordes pessoais";
   const tip = matchTip(state);
   const tipElement = $("result-tip");
   tipElement.textContent = tip?.text ?? "";

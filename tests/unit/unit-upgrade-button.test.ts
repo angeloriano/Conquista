@@ -62,17 +62,17 @@ describe("unit upgrade button view", () => {
     expect(one).toMatchObject({
       hidden: false,
       disabled: false,
-      label: "Tank Cannon +15",
+      label: "Canhão de Tanque +15",
       cost: "◆ 100",
       note: "",
       ids: [a.id],
     });
     expect(one.title).toBe(
-      "A heavier cannon: each shot deals more damage (60 → 75 damage per shot). Installs in 10 s while the unit keeps fighting. Bought per unit; no refund.",
+      "Um canhão mais pesado: cada disparo causa mais dano (60 → 75 de dano por tiro). Instala em 10 s enquanto a unidade continua lutando. Comprado por unidade; sem reembolso.",
     );
     const two = unitUpgradeButtonView(state, "tank-cannon", [a, b], true);
     expect(two).toMatchObject({
-      label: "Tank Cannon +15 ×2",
+      label: "Canhão de Tanque +15 ×2",
       cost: "◆ 200",
       ids: [a.id, b.id],
     });
@@ -86,8 +86,8 @@ describe("unit upgrade button view", () => {
     const view = unitUpgradeButtonView(state, "tank-cannon", [a, b], true);
     expect(view).toMatchObject({
       disabled: true,
-      note: "Not enough credits.",
-      title: "Not enough credits.",
+      note: "Créditos insuficientes.",
+      title: "Créditos insuficientes.",
     });
   });
 
@@ -101,12 +101,12 @@ describe("unit upgrade button view", () => {
       disabled: true,
       cost: null,
       ids: [],
-      note: "Installing · 10 s",
+      note: "Instalando · 10 s",
     });
     for (let i = 0; i < 200; i++) step(state);
     expect(
       unitUpgradeButtonView(state, "tank-cannon", [a], true),
-    ).toMatchObject({ disabled: true, note: "Installed" });
+    ).toMatchObject({ disabled: true, note: "Instalado" });
   });
 
   it("says Ordered, not a countdown, while the order is still queued", () => {
@@ -119,8 +119,8 @@ describe("unit upgrade button view", () => {
       disabled: true,
       cost: null,
       ids: [],
-      note: "Ordered",
-      title: "Tank Cannon is already ordered.",
+      note: "Na fila",
+      title: "Canhão de Tanque já solicitado.",
     });
   });
 
@@ -140,7 +140,7 @@ describe("unit upgrade button view", () => {
       disabled: false,
       cost: "◆ 100",
       ids: [fresh.id],
-      label: "Tank Cannon +15 ×1",
+      label: "Canhão de Tanque +15 ×1",
     });
   });
 
@@ -149,10 +149,10 @@ describe("unit upgrade button view", () => {
     const a = tank(state, 0, 10);
     const paused = unitUpgradeButtonView(state, "tank-cannon", [a], false);
     expect(paused.disabled).toBe(true);
-    expect(paused.title).toBe("Resume the match to upgrade.");
+    expect(paused.title).toBe("Retome a partida para melhorar.");
     state.outcome = "blue";
     expect(unitUpgradeButtonView(state, "tank-cannon", [a], true).title).toBe(
-      "The match is over.",
+      "A partida terminou.",
     );
   });
 });

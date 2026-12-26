@@ -57,12 +57,12 @@ describe("the feed after a theft", () => {
   const amount = thiefTake(500);
 
   it("tells the thief's side what it took", () => {
-    expect(theft(0)).toEqual([`Thief stole ${amount} credits`]);
+    expect(theft(0)).toEqual([`Ladrão roubou ${amount} créditos`]);
   });
 
   it("tells the robbed side about its Refinery", () => {
     expect(theft(1)).toEqual([
-      `A Thief stole ${amount} credits from your Refinery`,
+      `Um Ladrão roubou ${amount} créditos da sua Refinaria`,
     ]);
   });
 });

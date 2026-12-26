@@ -1,5 +1,6 @@
-import { BATTLEFIELDS, NAVAL_BATTLEFIELD } from "@bac/content";
+import { NAVAL_BATTLEFIELD } from "@bac/content";
 import type { BattlefieldId, GameMode } from "@bac/shared";
+import { battlefieldNamePt } from "../i18n/pt-br";
 import verdantDividePreview from "../assets/map-previews/verdant-divide.jpg";
 import copperSpringPreview from "../assets/map-previews/copper-spring.jpg";
 import alpineSpringPreview from "../assets/map-previews/alpine-spring.jpg";
@@ -23,41 +24,41 @@ export interface BattlefieldMeta {
 export const BATTLEFIELD_CATALOG: readonly BattlefieldMeta[] = [
   {
     id: "verdant-divide",
-    name: BATTLEFIELDS["verdant-divide"].name,
-    feature: "Vantage Points",
-    summary: "Bridged river valley with flanking roads and hilltop beacons.",
+    name: battlefieldNamePt("verdant-divide"),
+    feature: "Pontos Elevados",
+    summary: "Vale cortado por rio com pontes, estradas laterais e colinas.",
     modes: ["skirmish", "survival", "sandbox"],
     previewImage: verdantDividePreview,
   },
   {
     id: "copper-spring",
-    name: BATTLEFIELDS["copper-spring"].name,
-    feature: "Central Lake",
-    summary: "Permanent copper cliffs framing north and south choke shelves.",
+    name: battlefieldNamePt("copper-spring"),
+    feature: "Lago Central",
+    summary: "Penhascos de cobre permanentes moldando gargalos norte e sul.",
     modes: ["skirmish", "survival", "sandbox"],
     previewImage: copperSpringPreview,
   },
   {
     id: "alpine-spring",
-    name: BATTLEFIELDS["alpine-spring"].name,
-    feature: "Cable Car",
-    summary: "Snowy mountain pass with a cable car crossing for infantry.",
+    name: battlefieldNamePt("alpine-spring"),
+    feature: "Teleférico",
+    summary: "Passagem montanhosa nevada com teleférico para infantaria.",
     modes: ["skirmish", "survival", "sandbox"],
     previewImage: alpineSpringPreview,
   },
   {
     id: "random",
-    name: BATTLEFIELDS.random.name,
-    feature: "Procedural Seed",
-    summary: "Symmetrical generated battlefield — customize or roll any seed.",
+    name: battlefieldNamePt("random"),
+    feature: "Semente Procedural",
+    summary: "Campo simétrico gerado proceduralmente — personalize ou sorteie.",
     modes: ["skirmish", "survival", "sandbox"],
     procedural: true,
   },
   {
     id: "tidal-reach",
-    name: BATTLEFIELDS["tidal-reach"].name,
-    feature: "Island Fleet",
-    summary: "Archipelago channels built for coastal Ports and Gunboat fleets.",
+    name: battlefieldNamePt("tidal-reach"),
+    feature: "Frota Insular",
+    summary: "Canais de arquipélago feitos para Portos costeiros e frotas.",
     modes: ["naval"],
     previewImage: tidalReachPreview,
   },

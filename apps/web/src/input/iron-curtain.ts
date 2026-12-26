@@ -44,7 +44,7 @@ export function ironCurtainAim(
 export function toggleIronCurtain(): void {
   if (targetingIronCurtain()) {
     cancelIronCurtain();
-    view.message = "Iron Curtain cancelled.";
+    view.message = "Cortina de Ferro cancelada.";
     return;
   }
   const hq = ownHQ();
@@ -58,7 +58,7 @@ export function toggleIronCurtain(): void {
   enterTargeting("iron-curtain");
   targetingHQ = hq.id;
   view.message =
-    "Click explored ground: your units and buildings whose centre is inside the circle turn pink and will be protected. Escape or right click cancels.";
+    "Clique em terreno explorado: suas unidades e construções com centro no círculo ficam rosadas e serão protegidas. Esc ou botão direito cancela.";
 }
 
 export function handleIronCurtainClick(
@@ -69,7 +69,7 @@ export function handleIronCurtainClick(
   if (!targetingIronCurtain() || targetingHQ === undefined) return false;
   if (button === 2) {
     cancelIronCurtain();
-    view.message = "Iron Curtain cancelled.";
+    view.message = "Cortina de Ferro cancelada.";
   } else if (button === 0 && !dragged) {
     if (
       issue({
@@ -80,7 +80,7 @@ export function handleIronCurtainClick(
       })
     ) {
       cancelIronCurtain();
-      view.message = `Iron Curtain cast. Your units and buildings there take no damage for ${IRON_CURTAIN_TICKS / TICKS_PER_SECOND} seconds.`;
+      view.message = `Cortina de Ferro ativada. Suas unidades e construções ali não sofrem dano por ${IRON_CURTAIN_TICKS / TICKS_PER_SECOND} segundos.`;
     }
   }
   return true;

@@ -28,10 +28,10 @@ function scene(capturer: PlayerId) {
 
 describe("the event feed after an Engineer's capture", () => {
   it("tells the player they captured an enemy building", () => {
-    expect(scene(0)).toEqual(["Enemy Turret captured"]);
+    expect(scene(0)).toEqual(["Torreta inimiga capturada"]);
   });
 
   it("tells the player a building of theirs was captured", () => {
-    expect(scene(1)).toEqual(["Turret captured by the enemy"]);
+    expect(scene(1)).toEqual(["Torreta capturada pelo inimigo"]);
   });
 });

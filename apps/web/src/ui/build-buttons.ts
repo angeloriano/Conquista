@@ -33,6 +33,11 @@ import {
 } from "../input/building";
 import { BUILD_SHORTCUTS } from "../input/action-shortcuts";
 import { $ } from "./dom";
+import {
+  entityDescriptionPt,
+  entityNamePt,
+  translateReasonPt,
+} from "../i18n/pt-br";
 
 /**
  * The Build Port button is highlighted until the player first presses it: the
@@ -61,7 +66,7 @@ function markPortHintSeen(): void {
 function shortcutHint(kind: ConstructibleKind): string {
   const key = BUILD_SHORTCUTS[kind];
   return key
-    ? `<kbd class="unit-hotkey" title="Headquarters selected">${key}</kbd>`
+    ? `<kbd class="unit-hotkey" title="Quartel-General selecionado">${key}</kbd>`
     : "";
 }
 
@@ -75,15 +80,15 @@ function shortcutAttribute(kind: ConstructibleKind): string {
 export function buildConstructionButtons(): string {
   return CONSTRUCTIBLE_KINDS.map(
     (kind) =>
-      `<button id="build-${kind}" class="production-button build-button" aria-pressed="false"${shortcutAttribute(kind)} hidden><span class="unit-symbol" aria-hidden="true"><canvas id="build-portrait-${kind}"></canvas></span>${shortcutHint(kind)}<strong><span class="build-verb">Build </span>${DEFINITIONS[kind].name}</strong><span class="unit-meta"><span id="build-${kind}-cost" class="unit-cost">◆ ${DEFINITIONS[kind].cost}</span><span class="unit-time">${DEFINITIONS[kind].buildTicks / TICKS_PER_SECOND} sec</span></span></button>`,
+      `<button id="build-${kind}" class="production-button build-button" aria-pressed="false"${shortcutAttribute(kind)} hidden><span class="unit-symbol" aria-hidden="true"><canvas id="build-portrait-${kind}"></canvas></span>${shortcutHint(kind)}<strong><span class="build-verb">Construir </span>${entityNamePt(kind)}</strong><span class="unit-meta"><span id="build-${kind}-cost" class="unit-cost">◆ ${DEFINITIONS[kind].cost}</span><span class="unit-time">${DEFINITIONS[kind].buildTicks / TICKS_PER_SECOND} s</span></span></button>`,
   ).join("");
 }
 
 /** Per-selected-building actions shown in the More-orders tray. */
 export function buildingSelectionButtons(): string {
   return (
-    `<button id="cancel-build" class="production-button order-tile" type="button" hidden>${orderSymbol(CANCEL_BUILD_ART)}<strong>Cancel build</strong><span class="unit-meta"><span id="cancel-build-refund" class="unit-cost"></span><span class="unit-time">Refund</span></span></button>` +
-    `<button id="repair" class="production-button order-tile" type="button" hidden>${orderSymbol(REPAIR_ART)}<strong>Repair</strong><span class="unit-meta"><span id="repair-cost" class="unit-cost"></span><span class="unit-time">Restore</span></span></button>`
+    `<button id="cancel-build" class="production-button order-tile" type="button" hidden>${orderSymbol(CANCEL_BUILD_ART)}<strong>Cancelar obra</strong><span class="unit-meta"><span id="cancel-build-refund" class="unit-cost"></span><span class="unit-time">Reembolso</span></span></button>` +
+    `<button id="repair" class="production-button order-tile" type="button" hidden>${orderSymbol(REPAIR_ART)}<strong>Reparar</strong><span class="unit-meta"><span id="repair-cost" class="unit-cost"></span><span class="unit-time">Restaurar</span></span></button>`
   );
 }
 
@@ -119,12 +124,12 @@ export function bindBuildButtons(): void {
   $("repair").addEventListener("click", () => {
     const building = selectedOwnBuilding();
     if (building && issue({ type: "repair", buildingId: building.id }))
-      view.message = "Repair started.";
+      view.message = "Reparo iniciado.";
   });
   $("cancel-build").addEventListener("click", () => {
     const site = selectedSite();
     if (site && issue({ type: "cancel-build", buildingId: site.id }))
-      view.message = "Construction cancelled. Unbuilt part refunded.";
+      view.message = "Construção cancelada. Parte não construída reembolsada.";
   });
 }
 
@@ -143,7 +148,7 @@ export function updateBuildButtons(): void {
     (!hasHq || buildingsTabHidden || !availableInMode(placing, view.state.mode))
   ) {
     cancelPlacement();
-    view.message = "Construction cancelled.";
+    view.message = "Construção cancelada.";
     placing = undefined;
   }
   const cooldown = buildCooldownRemaining(view.state, 0);
@@ -164,10 +169,10 @@ export function updateBuildButtons(): void {
     const isNew = kind === "port" && !portHintSeen();
     button.classList.toggle("new-hint", isNew);
     button.title = view.paused
-      ? "Resume the match to build."
+      ? "Retome a partida para construir."
       : ready.ok
-        ? `${isNew ? "New: " : ""}${DEFINITIONS[kind].description}. ${pieceStatsText(kind)}. Builds in ${DEFINITIONS[kind].buildTicks / TICKS_PER_SECOND} s; next building ${BUILD_COOLDOWN_TICKS / TICKS_PER_SECOND} s after placing.`
-        : ready.reason;
+        ? `${isNew ? "Novo: " : ""}${entityDescriptionPt(kind)}. ${pieceStatsText(kind)}. Constrói em ${DEFINITIONS[kind].buildTicks / TICKS_PER_SECOND} s; próxima construção ${BUILD_COOLDOWN_TICKS / TICKS_PER_SECOND} s após posicionar.`
+        : translateReasonPt(ready.reason);
     button.setAttribute("aria-description", button.title);
   }
   const site = selectedSite();
@@ -187,15 +192,15 @@ export function updateBuildButtons(): void {
     const cooldown = repairCooldownRemaining(view.state, building);
     repair.disabled = !active || !check.ok;
     $("repair-cost").textContent = building.repair
-      ? "Repairing"
+      ? "Reparando"
       : cooldown > 0
         ? `${Math.ceil(cooldown / TICKS_PER_SECOND)} s`
         : building.health >= building.maxHealth
-          ? "Full"
+          ? "Cheia"
           : `◆ ${repairPrice(building)}`;
     repair.title = check.ok
-      ? `Restore ${building.maxHealth - building.health} health over ${REPAIR_TICKS / TICKS_PER_SECOND} s. This building can be repaired again ${REPAIR_COOLDOWN_TICKS / TICKS_PER_SECOND} s after starting.`
-      : check.reason;
+      ? `Restaura ${building.maxHealth - building.health} de vida em ${REPAIR_TICKS / TICKS_PER_SECOND} s. Esta estrutura pode ser reparada novamente ${REPAIR_COOLDOWN_TICKS / TICKS_PER_SECOND} s após iniciar.`
+      : translateReasonPt(check.reason);
     repair.setAttribute("aria-description", repair.title);
   }
 }

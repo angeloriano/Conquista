@@ -77,13 +77,14 @@ export function supplyOutcomeText(
   outcome: SupplyDropOutcome,
   observed: Readonly<GameState>,
 ): string {
-  if (outcome.kind === "expired") return "Supply crate expired";
+  if (outcome.kind === "expired") return "Caixa de suprimentos expirou";
   if (outcome.owner === 0 && outcome.healing)
-    return `Healing crate captured: +${HEALING_CRATE.amount} health nearby`;
-  if (outcome.owner === 0) return `Supply captured: +${SUPPLY_DROP.reward}`;
+    return `Caixa médica capturada: +${HEALING_CRATE.amount} de vida por perto`;
+  if (outcome.owner === 0)
+    return `Suprimentos capturados: +${SUPPLY_DROP.reward}`;
   return isVisible(observed, 0, outcome.tileX, outcome.tileY)
-    ? "Red captured the supply crate"
-    : "Supply crate claimed";
+    ? "Vermelho capturou a caixa de suprimentos"
+    : "Caixa de suprimentos resgatada";
 }
 
 export const supplyDropOutcomes = new SupplyDropOutcomes();

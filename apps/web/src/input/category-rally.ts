@@ -12,14 +12,14 @@ import { enterTargeting, registerTargeting } from "./targeting";
 let targeting: { hq: number; category: RallyCategory } | undefined;
 
 export const RALLY_LABELS: Record<RallyCategory, string> = {
-  infantry: "Infantry",
-  vehicles: "Vehicle",
+  infantry: "Infantaria",
+  vehicles: "Veículos",
 };
 
 const prompt = (category: RallyCategory) =>
-  `Click explored ground for the ${RALLY_LABELS[category].toLowerCase()} rally point. Escape or right click cancels.`;
+  `Clique em terreno explorado para definir o ponto de encontro de ${RALLY_LABELS[category].toLowerCase()}. Esc ou botão direito cancela.`;
 const cancelled = (category: RallyCategory) =>
-  `${RALLY_LABELS[category]} rally point cancelled.`;
+  `Ponto de encontro de ${RALLY_LABELS[category].toLowerCase()} cancelado.`;
 
 /** The player's headquarters, when it is the only thing selected. */
 function selectedHQ(): Entity | undefined {
@@ -99,7 +99,7 @@ export function handleCategoryRallyClick(
       })
     ) {
       cancelCategoryRally();
-      view.message = `${RALLY_LABELS[category]} rally point set.`;
+      view.message = `Ponto de encontro de ${RALLY_LABELS[category].toLowerCase()} definido.`;
     }
   }
   return true;
@@ -111,5 +111,5 @@ export function clearCategoryRally(category: RallyCategory): void {
   if (!hq) return;
   if (targetingCategoryRally() === category) cancelCategoryRally();
   if (issue({ type: "clear-rally", headquartersId: hq.id, category }))
-    view.message = `${RALLY_LABELS[category]} rally point cleared. Those units use the default rally.`;
+    view.message = `Ponto de encontro de ${RALLY_LABELS[category].toLowerCase()} limpo. Essas unidades usam o ponto padrão.`;
 }

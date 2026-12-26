@@ -8,7 +8,7 @@ import {
 import { supplyDropDisplay } from "../game/supply-drop-display";
 import { $ } from "./dom";
 
-const TEAM_NAMES = ["Blue", "Red"] as const;
+const TEAM_NAMES = ["Azul", "Vermelho"] as const;
 const TEAM_STATES = ["blue", "red"] as const;
 
 const clock = (ticks: number): string => {
@@ -46,27 +46,27 @@ export class SupplyDropAlert {
     // A healing crate (#421) is named as such from its announcement on.
     const healing =
       !!state.supplyDrop && supplyDropKind(state.supplyDrop) === "healing";
-    const crate = healing ? "Healing crate" : "Supply crate";
+    const crate = healing ? "Caixa médica" : "Caixa de suprimentos";
     switch (display.kind) {
       case "announced":
         this.show(
           "announced",
           "announced",
-          `${healing ? "Healing" : "Supply"} drop in ${clock(display.ticksRemaining)}`,
+          `Entrega ${healing ? "médica" : "de suprimentos"} em ${clock(display.ticksRemaining)}`,
         );
         return;
       case "neutral":
         this.show(
           "neutral",
           "landed",
-          `${crate} open · expires ${clock(display.ticksRemaining)}`,
+          `${crate} aberta · expira em ${clock(display.ticksRemaining)}`,
         );
         return;
       case "contested":
         this.show(
           "contested",
           "landed",
-          `${crate} contested · expires ${clock(display.ticksRemaining)}`,
+          `${crate} disputada · expira em ${clock(display.ticksRemaining)}`,
         );
         return;
       case "held": {
@@ -76,7 +76,7 @@ export class SupplyDropAlert {
         this.show(
           TEAM_STATES[display.holder],
           "landed",
-          `${TEAM_NAMES[display.holder]} holding the ${healing ? "healing " : ""}crate · ${seconds} s`,
+          `${TEAM_NAMES[display.holder]} segurando a caixa${healing ? " médica" : ""} · ${seconds} s`,
         );
         return;
       }
@@ -93,7 +93,7 @@ export class SupplyDropAlert {
         ? "expired"
         : outcome.owner === 0
           ? "captured"
-          : text === "Supply crate claimed"
+          : text === "Caixa de suprimentos resgatada"
             ? "claimed"
             : "lost",
       text,

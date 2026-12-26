@@ -6,6 +6,7 @@ import { $ } from "./dom";
 import { orderSymbol, SELL_ART } from "./order-art";
 import { SellConfirmation } from "./sell-confirmation";
 import { sellButtonText, sellMessage, sellNoun } from "./sell-text";
+import { translateReasonPt } from "../i18n/pt-br";
 
 /**
  * Sells the sellable part of the selection, named on the left with its refund
@@ -22,7 +23,7 @@ const confirmation = new SellConfirmation();
 let swallowingEscape = false;
 
 const ARMED_HINT =
-  "Click Sell again to confirm at the refund on the button; Escape keeps them.";
+  "Clique em Vender novamente para confirmar pelo reembolso exibido; Esc cancela.";
 
 function disarmSell(): void {
   if (!confirmation.isArmed) return;
@@ -37,7 +38,9 @@ export function bindSellButton(): void {
     const summary = sellSummary(view.state, 0, view.selected);
     if (!summary.ids.length) {
       disarmSell();
-      view.message = summary.reason ?? "Nothing to sell.";
+      view.message = summary.reason
+        ? translateReasonPt(summary.reason)
+        : "Nada para vender.";
       return;
     }
     const decision = confirmation.click(
@@ -51,7 +54,7 @@ export function bindSellButton(): void {
       button.classList.add("armed");
       // The status line is a live region: the sale is announced once here,
       // without the refund, which can fall with every hit. The button shows it.
-      view.message = `Sell ${sellNoun(view.state, summary.ids)}${summary.cargoLost > 0 ? `, losing ${summary.cargoLost} crystals` : ""}? ${ARMED_HINT}`;
+      view.message = `Vender ${sellNoun(view.state, summary.ids)}${summary.cargoLost > 0 ? `, perdendo ${summary.cargoLost} cristais` : ""}? ${ARMED_HINT}`;
       return;
     }
     button.classList.remove("armed");
@@ -84,7 +87,7 @@ export function bindSellButton(): void {
       if (!event.repeat) swallowingEscape = false;
       if (confirmation.isArmed) {
         disarmSell();
-        view.message = "Sale cancelled.";
+        view.message = "Venda cancelada.";
         swallowingEscape = true;
       } else if (!(swallowingEscape && event.repeat)) return;
       event.preventDefault();
@@ -130,27 +133,30 @@ export function updateSellButton(selected: Entity[]): void {
   const armed = confirmation.confirms(summary, view.state.tick, view.selected);
   button.classList.toggle("armed", armed);
   $("sell-label").textContent = armed
-    ? `Confirm ${text.label.charAt(0).toLowerCase()}${text.label.slice(1)}`
+    ? `Confirmar ${text.label.charAt(0).toLowerCase()}${text.label.slice(1)}`
     : text.label;
   const refund = $("sell-refund");
   refund.hidden = text.refund === null;
   refund.textContent = text.refund ?? "";
   const cargo = $("sell-cargo");
   cargo.hidden = !sellable || summary.cargoLost <= 0;
-  cargo.textContent = `${summary.cargoLost} crystals lost`;
+  cargo.textContent = `${summary.cargoLost} cristais perdidos`;
   const reason = $("sell-reason");
   reason.hidden = sellable;
-  reason.textContent = sellable ? "" : (summary.reason ?? "Nothing to sell.");
+  const translatedReason = summary.reason
+    ? translateReasonPt(summary.reason)
+    : "Nada para vender.";
+  reason.textContent = sellable ? "" : translatedReason;
   button.title = !sellable
-    ? (summary.reason ?? "Nothing to sell.")
+    ? translatedReason
     : !view.started
-      ? "Start the match to sell."
+      ? "Inicie a partida para vender."
       : view.state.outcome !== "playing"
-        ? "The match is over."
+        ? "A partida terminou."
         : view.paused
-          ? "Resume the match to sell."
+          ? "Retome a partida para vender."
           : armed
             ? ARMED_HINT
-            : `Return ${SELL_REFUND_RATIO * 100}% of the base price, scaled by remaining health and shield. Only units and buildings on your territory can be sold.`;
+            : `Devolve ${SELL_REFUND_RATIO * 100}% do preço base, proporcional à vida e escudo restantes. Apenas unidades e estruturas no seu território podem ser vendidas.`;
   button.setAttribute("aria-description", button.title);
 }

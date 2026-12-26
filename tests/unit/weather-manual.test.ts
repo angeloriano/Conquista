@@ -27,7 +27,7 @@ beforeAll(async () => {
     revision: "0000000",
   };
   const { helpDialog } = await import("../../apps/web/src/ui/help-dialog");
-  const match = /<dt>Rain and weather<\/dt><dd>(.*?)<\/dd>/.exec(helpDialog());
+  const match = /<dt>Chuva e clima<\/dt><dd>(.*?)<\/dd>/.exec(helpDialog());
   entry = match?.[1] ?? "";
 });
 
@@ -37,10 +37,10 @@ describe("Field manual weather entry", () => {
   });
 
   it("states the cycle durations and slowdown from the constants", () => {
-    expect(entry).toContain(`clear for ${readable(CLEAR_TICKS)}`);
-    expect(entry).toContain(`rain for ${readable(RAIN_TICKS)}`);
-    expect(entry).toContain(`${RAIN_SPEED_PERCENT}% of its speed`);
-    expect(entry).toContain(`${100 - RAIN_SPEED_PERCENT}% slower`);
+    expect(entry).toContain(`tempo limpo por ${readable(CLEAR_TICKS)}`);
+    expect(entry).toContain(`depois chuva por ${readable(RAIN_TICKS)}`);
+    expect(entry).toContain(`${RAIN_SPEED_PERCENT}% da velocidade`);
+    expect(entry).toContain(`${100 - RAIN_SPEED_PERCENT}% mais lenta`);
     // Anchors for the current tuning, so a broken formatter cannot pass.
     expect(readable(3000)).toBe("2 min 30 s");
     expect(readable(900)).toBe("45 s");
@@ -48,11 +48,11 @@ describe("Field manual weather entry", () => {
   });
 
   it("covers who is affected, stacking and the header badge", () => {
-    expect(entry).toContain("same for both sides");
-    expect(entry).toContain("ships and aircraft are not affected");
+    expect(entry).toContain("idêntico para os dois lados");
+    expect(entry).toContain("navios e aeronaves não são afetados");
     expect(entry).toContain(
-      "stacks with terrain slowdowns such as mud and forest",
+      "acumula com lentidões de terreno como lama e bosque",
     );
-    expect(entry).toContain("header badge");
+    expect(entry).toContain("emblema no topo");
   });
 });

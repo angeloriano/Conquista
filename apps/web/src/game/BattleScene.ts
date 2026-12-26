@@ -121,7 +121,7 @@ export class BattleScene extends Phaser.Scene {
     // Paused keeps every order control refusing, as it does in a paused match.
     view.paused = true;
     this.enterOrLeaveReplay(
-      "Replay: watch the match again; orders are disabled.",
+      "Replay: assista à partida novamente; ordens estão desativadas.",
     );
     return true;
   }
@@ -139,7 +139,7 @@ export class BattleScene extends Phaser.Scene {
     view.started = true;
     view.paused = true;
     this.enterOrLeaveReplay(
-      "Replay file, unverified until its end: orders are disabled.",
+      "Arquivo de replay não verificado até o fim: ordens estão desativadas.",
     );
     return true;
   }
@@ -150,7 +150,7 @@ export class BattleScene extends Phaser.Scene {
     view.replay = null;
     view.state = playback.live;
     view.paused = false;
-    this.enterOrLeaveReplay("Match finished.");
+    this.enterOrLeaveReplay("Partida encerrada.");
   }
   /** Jumps the replay to a tick; the match loop gets there over some frames. */
   seekReplay(tick: number): void {
@@ -255,7 +255,7 @@ export class BattleScene extends Phaser.Scene {
     this.mode = "tutorial";
     this.reset(DEFAULT_BATTLEFIELD);
     this.start();
-    view.message = "Tutorial: follow the card to learn the basics.";
+    view.message = "Tutorial: siga o cartão para aprender o básico.";
   }
   /**
    * Starts a combat laboratory fight (#629) between the two squads of
@@ -341,14 +341,14 @@ export class BattleScene extends Phaser.Scene {
     );
     view.message =
       this.mode === "survival"
-        ? "Survival: build up your defenses. The first wave arrives in one minute."
+        ? "Sobrevivência: monte suas defesas. A primeira onda chega em um minuto."
         : this.mode === "naval"
-          ? "Naval Warfare · Select HQ to build a coastal Port. Select the finished Port to train Gunboats. Destroy red headquarters."
+          ? "Guerra Naval · Selecione o QG para construir um Porto costeiro. Selecione o Porto pronto para treinar Lanchas Canhoneiras. Destrua o QG vermelho."
           : this.mode === "laboratory"
-            ? "Combat laboratory: both squads fight on their own. Watch the engagement."
+            ? "Laboratório de combate: ambos os esquadrões lutam sozinhos. Observe o confronto."
             : this.mode === "sandbox"
-              ? "Sandbox: practice freely. Change the opponent and credits in the Sandbox panel."
-              : "Harvest. Reinforce. Destroy the enemy headquarters.";
+              ? "Sandbox: pratique livremente. Altere o oponente e os créditos no painel Sandbox."
+              : "Colete recursos. Reforce suas tropas. Destrua o QG inimigo.";
     sound("order");
   }
   restart(): void {
@@ -371,7 +371,7 @@ export class BattleScene extends Phaser.Scene {
     const seed = active === "random" ? view.state.seed : undefined;
     this.reset(active, seed, undefined, "standard");
     view.started = false;
-    view.message = "Ready to take the field.";
+    view.message = "Pronto para entrar em campo.";
   }
   /**
    * Continues a saved match (#147). `state` must already have passed
@@ -389,7 +389,7 @@ export class BattleScene extends Phaser.Scene {
     view.paused = true;
     view.resumedFromSave = true;
     resetPanelScroll();
-    view.message = "Saved match loaded. Press Space to resume.";
+    view.message = "Partida salva carregada. Pressione Espaço para continuar.";
     sound("order");
   }
   private reset(

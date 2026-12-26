@@ -14,7 +14,7 @@ export function ironCurtainStatus(
   const left = own
     ? own.startTick + IRON_CURTAIN_COOLDOWN_TICKS - state.tick
     : 0;
-  if (left <= 0) return "Shield";
+  if (left <= 0) return "Escudo";
   const seconds = Math.ceil(left / TICKS_PER_SECOND);
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 }

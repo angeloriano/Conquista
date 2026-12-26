@@ -20,7 +20,7 @@ const airKinds = kinds.filter(
 const highKinds = kinds.filter((kind) => DEFINITIONS[kind].highAltitude);
 const groundKinds = kinds.filter((kind) => layerOf(kind) === "ground");
 const targetsRow = (kind: EntityKind) =>
-  almanacEntry(kind).headline.find((stat) => stat.label === "Targets")?.value;
+  almanacEntry(kind).headline.find((stat) => stat.label === "Alvos")?.value;
 
 describe("Almanac Targets row", () => {
   it.each(kinds.filter((kind) => damagePerSecond(kind) !== undefined))(
@@ -38,19 +38,19 @@ describe("Almanac Targets row", () => {
       expect(targetsRow(kind)).toBe(
         hitsGround && hitsAir
           ? hitsHigh
-            ? "Ground, air and UAV"
-            : "Ground and air"
+            ? "Solo, ar e VANT"
+            : "Solo e ar"
           : hitsGround
-            ? "Ground only"
+            ? "Somente solo"
             : hitsHigh
-              ? "Air and UAV"
-              : "Air only",
+              ? "Ar e VANT"
+              : "Somente ar",
       );
     },
   );
 
   it("lists the Gunboat as targeting ground and regular air units", () => {
-    expect(targetsRow("gunboat")).toBe("Ground and air");
+    expect(targetsRow("gunboat")).toBe("Solo e ar");
   });
 
   it("leaves the row off pieces without a weapon and the drone", () => {

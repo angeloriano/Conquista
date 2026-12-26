@@ -9,15 +9,15 @@ export function fallBackUnavailable(
   selected: readonly Entity[],
 ): string | undefined {
   if (!view.started || view.replay || view.state.outcome !== "playing")
-    return "Fall back is available during a live match.";
+    return "Recuar fica disponível durante uma partida em andamento.";
   if (view.paused || view.tutorialCompletionHold)
-    return "Resume the match to fall back.";
+    return "Retome a partida para recuar.";
   if (view.state.mode === "laboratory")
-    return "Combat laboratory units follow their own orders.";
+    return "Unidades do laboratório de combate seguem suas próprias ordens.";
   if (!selected.some((unit) => canFallBack(unit, 0)))
-    return "Select your ground combat units.";
+    return "Selecione suas unidades terrestres de combate.";
   if (!(headquarters(view.state, 0)?.health ?? 0))
-    return "Fall back requires your headquarters.";
+    return "Recuar exige o seu Quartel-General.";
 }
 
 export function fallBackSelected(): void {
@@ -30,7 +30,7 @@ export function fallBackSelected(): void {
   const eligible = selected.filter((unit) => canFallBack(unit, 0));
   const orders = planFallBack(observe(view.state, 0), 0, eligible);
   if (!orders.length) {
-    view.message = "No reachable retreat destination.";
+    view.message = "Nenhum destino de recuo acessível.";
     return;
   }
   let ordered = 0;
@@ -42,6 +42,6 @@ export function fallBackSelected(): void {
   view.patrolMode = false;
   view.message =
     ordered === eligible.length
-      ? "Fall back ordered."
-      : `Fall back ordered for ${ordered} of ${eligible.length} units.`;
+      ? "Ordem de recuo enviada."
+      : `Ordem de recuo enviada para ${ordered} de ${eligible.length} unidades.`;
 }

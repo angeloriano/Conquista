@@ -23,6 +23,7 @@ import { researchButton } from "./research-button";
 import { scanButton } from "./scan-button";
 import { tunnelMarkup } from "./tunnel-panel";
 
+import { entityNamePt } from "../i18n/pt-br";
 import { activateProductionTab, type CommandTabId } from "./command-tabs";
 
 const GROUP_ICONS: Record<CommandTabId, string> = {
@@ -36,13 +37,13 @@ const GROUP_ICONS: Record<CommandTabId, string> = {
 };
 
 const GROUP_TAB_LABELS: Record<CommandTabId, string> = {
-  infantry: "Infantry",
-  vehicles: "Vehicles",
-  support: "Support",
-  ships: "Ships",
-  buildings: "Buildings",
-  abilities: "Abilities",
-  upgrades: "Upgrades",
+  infantry: "Infantaria",
+  vehicles: "Veículos",
+  support: "Suporte",
+  ships: "Navios",
+  buildings: "Estruturas",
+  abilities: "Poderes",
+  upgrades: "Melhorias",
 };
 
 const AIRSTRIKE_ART = `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="40" r="14" fill="none" stroke="#ff7a45" stroke-width="2" stroke-dasharray="4 3" opacity="0.85"/><circle cx="32" cy="40" r="5" fill="#ff5a36" opacity="0.45"/><path d="M32 23v8M32 49v8M15 40h8M41 40h8" stroke="#ffb35c" stroke-width="2" stroke-linecap="round"/><path d="M47 10l-10 11-17-3-4 4 13 6-6 7-6-1-3 3 8 3 3 8 3-3-1-6 7-6 6 13 4-4-3-17 11-10c1.4-1.4 1.6-3.4.5-4.5s-3.1-.9-4.5.5z" fill="#8fd0ff" stroke="#183044" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
@@ -70,16 +71,17 @@ export function productionButtons(): string {
           const definition = DEFINITIONS[kind];
           const shortcut = PRODUCTION_SHORTCUTS[kind];
           const hint = shortcut
-            ? `<kbd class="unit-hotkey" title="Headquarters selected">${shortcut}</kbd>`
+            ? `<kbd class="unit-hotkey" title="Quartel-General selecionado">${shortcut}</kbd>`
             : "";
+          const namePt = entityNamePt(kind);
           const repeat =
             producerKindOf(kind) === "headquarters"
-              ? `<button type="button" class="repeat-button" id="repeat-${kind}" aria-label="Repeat ${escapeHtml(definition.name)}" aria-pressed="false" disabled>↻</button>`
+              ? `<button type="button" class="repeat-button" id="repeat-${kind}" aria-label="Repetir ${escapeHtml(namePt)}" aria-pressed="false" disabled>↻</button>`
               : "";
           return `<div class="production-choice"><button class="production-button" id="produce-${kind}"${shortcut ? keyShortcuts(shortcut) : ""}>
       ${hint}<span class="unit-symbol" aria-hidden="true"><canvas id="produce-portrait-${kind}"></canvas></span>
-      <strong>${escapeHtml(definition.name)}</strong>
-      <span class="unit-meta"><span class="unit-cost">◆ ${definition.cost}</span><span class="unit-time">${definition.buildTicks / TICKS_PER_SECOND} sec</span></span>
+      <strong>${escapeHtml(namePt)}</strong>
+      <span class="unit-meta"><span class="unit-cost">◆ ${definition.cost}</span><span class="unit-time">${definition.buildTicks / TICKS_PER_SECOND} s</span></span>
       <small id="unavailable-${kind}" class="production-reason" hidden></small></button>
       ${repeat}</div>`;
         })
@@ -99,23 +101,23 @@ export function productionButtons(): string {
   const commandTabs = [
     {
       id: "buildings" as const,
-      label: "Buildings",
+      label: "Estruturas",
       count: CONSTRUCTIBLE_KINDS.length + 1,
       body: `${buildConstructionButtons()}${tunnelMarkup()}`,
     },
     {
       id: "abilities" as const,
-      label: "Abilities",
+      label: "Poderes",
       count: 9,
       body: `<div id="scattered-airstrike-actions" hidden>
         <span id="scattered-airstrike-count" role="status"></span>
-        <button id="confirm-scattered-airstrike" type="button">Confirm strike</button>
-        <button id="cancel-scattered-airstrike" type="button">Cancel targeting</button>
-      </div><button id="airstrike" class="production-button" aria-pressed="false" hidden><span class="unit-symbol" aria-hidden="true">${AIRSTRIKE_ART}</span><strong>Airstrike</strong><span class="unit-meta"><span class="unit-cost">◆ ${AIRSTRIKE_COST}</span><span class="unit-time">Strike</span></span></button><button id="scattered-airstrike" class="production-button" aria-pressed="false" hidden><span class="unit-symbol" aria-hidden="true">${AIRSTRIKE_ART}</span><strong>Scattered Airstrike</strong><span class="unit-meta"><span class="unit-cost">◆ ${SCATTERED_AIRSTRIKE_COST}</span><span class="unit-time">Strike</span></span></button><button id="smoke-screen" class="production-button" aria-pressed="false" hidden><span class="unit-symbol" aria-hidden="true">${SMOKE_ART}</span><strong>Smoke Screen</strong><span class="unit-meta"><span class="unit-cost">◆ ${SMOKE_SCREEN_COST}</span><span id="smoke-screen-status" class="unit-time">Cover</span></span></button><button id="iron-curtain" class="production-button" aria-pressed="false" hidden><span class="unit-symbol" aria-hidden="true">${IRON_CURTAIN_ART}</span><strong>Iron Curtain</strong><span class="unit-meta"><span class="unit-cost">◆ ${IRON_CURTAIN_COST}</span><span id="iron-curtain-status" class="unit-time">Shield</span></span></button><button id="strike-drone" class="production-button" aria-pressed="false" hidden><span class="unit-symbol" aria-hidden="true">${DRONE_ART}</span><strong>Strike drone</strong><span class="unit-meta"><span id="drone-stock" class="drone-stock">${DRONE_START_STOCK} / ${DRONE_MAX_STOCK} ready</span></span><small id="drone-next" class="drone-next"></small><span class="drone-progress" aria-hidden="true"><span id="drone-progress-fill"></span></span></button><button id="recon-drone" class="production-button" aria-pressed="false" hidden><span class="unit-symbol" aria-hidden="true">${RECON_ART}</span><strong>Recon drone</strong><span class="unit-meta"><span class="unit-cost">◆ ${RECON_COST}</span><span class="unit-time">Scout</span></span></button>${scanButton()}${baseBlastButton()}${categoryRallyButtons()}`,
+        <button id="confirm-scattered-airstrike" type="button">Confirmar ataque</button>
+        <button id="cancel-scattered-airstrike" type="button">Cancelar mira</button>
+      </div><button id="airstrike" class="production-button" aria-pressed="false" hidden><span class="unit-symbol" aria-hidden="true">${AIRSTRIKE_ART}</span><strong>Ataque Aéreo</strong><span class="unit-meta"><span class="unit-cost">◆ ${AIRSTRIKE_COST}</span><span class="unit-time">Ataque</span></span></button><button id="scattered-airstrike" class="production-button" aria-pressed="false" hidden><span class="unit-symbol" aria-hidden="true">${AIRSTRIKE_ART}</span><strong>Ataque Disperso</strong><span class="unit-meta"><span class="unit-cost">◆ ${SCATTERED_AIRSTRIKE_COST}</span><span class="unit-time">Ataque</span></span></button><button id="smoke-screen" class="production-button" aria-pressed="false" hidden><span class="unit-symbol" aria-hidden="true">${SMOKE_ART}</span><strong>Cortina de Fumaça</strong><span class="unit-meta"><span class="unit-cost">◆ ${SMOKE_SCREEN_COST}</span><span id="smoke-screen-status" class="unit-time">Cobertura</span></span></button><button id="iron-curtain" class="production-button" aria-pressed="false" hidden><span class="unit-symbol" aria-hidden="true">${IRON_CURTAIN_ART}</span><strong>Cortina de Ferro</strong><span class="unit-meta"><span class="unit-cost">◆ ${IRON_CURTAIN_COST}</span><span id="iron-curtain-status" class="unit-time">Escudo</span></span></button><button id="strike-drone" class="production-button" aria-pressed="false" hidden><span class="unit-symbol" aria-hidden="true">${DRONE_ART}</span><strong>Drone de Ataque</strong><span class="unit-meta"><span id="drone-stock" class="drone-stock">${DRONE_START_STOCK} / ${DRONE_MAX_STOCK} prontos</span></span><small id="drone-next" class="drone-next"></small><span class="drone-progress" aria-hidden="true"><span id="drone-progress-fill"></span></span></button><button id="recon-drone" class="production-button" aria-pressed="false" hidden><span class="unit-symbol" aria-hidden="true">${RECON_ART}</span><strong>Drone Recon</strong><span class="unit-meta"><span class="unit-cost">◆ ${RECON_COST}</span><span class="unit-time">Explorar</span></span></button>${scanButton()}${baseBlastButton()}${categoryRallyButtons()}`,
     },
     {
       id: "upgrades" as const,
-      label: "Upgrades",
+      label: "Melhorias",
       count: UPGRADE_KINDS.length,
       body: researchButton(),
     },

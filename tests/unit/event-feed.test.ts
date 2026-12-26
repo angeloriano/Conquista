@@ -89,7 +89,7 @@ describe("event feed lines", () => {
     expect(feed.visible(state.tick)).toMatchObject([
       {
         kind: "unit-lost",
-        text: "Sentinel lost",
+        text: "Sentinela perdida",
         at: { x: victim.x, y: victim.y },
       },
     ]);
@@ -102,7 +102,7 @@ describe("event feed lines", () => {
     tower.health = 0;
     tick(state, feed);
     expect(feed.visible(state.tick).map((l) => l.text)).toEqual([
-      "Turret destroyed",
+      "Torreta destruída",
     ]);
   });
 
@@ -116,7 +116,7 @@ describe("event feed lines", () => {
     tick(state, feed);
     expect(site.construction).toBe(0);
     expect(feed.visible(state.tick)).toMatchObject([
-      { kind: "building-finished", text: "Turret finished" },
+      { kind: "building-finished", text: "Torreta concluída" },
     ]);
   });
 
@@ -143,7 +143,7 @@ describe("event feed lines", () => {
     expect(feed.visible(state.tick)).toMatchObject([
       {
         kind: "research",
-        text: "Sentinel Weapons researched",
+        text: "Armas de Sentinela pesquisado",
         at: { x: hq.x, y: hq.y },
       },
     ]);
@@ -157,14 +157,14 @@ describe("event feed lines", () => {
     feed.record(synthetic(10, [delivery(10, 100)]));
     feed.record(synthetic(20, [delivery(20, 100)]));
     expect(feed.visible(21)).toMatchObject([
-      { text: "Harvester delivered ◆200 ×2", count: 2, tick: 20 },
+      { text: "Colheitadeira entregou ◆200 ×2", count: 2, tick: 20 },
     ]);
     // Past the merge window the next delivery starts a new line.
     const later = 20 + DELIVERY_MERGE_TICKS;
     feed.record(synthetic(later, [delivery(later, 50)]));
     expect(feed.visible(later + 1).map((l) => l.text)).toEqual([
-      "Harvester delivered ◆50",
-      "Harvester delivered ◆200 ×2",
+      "Colheitadeira entregou ◆50",
+      "Colheitadeira entregou ◆200 ×2",
     ]);
   });
 
@@ -187,7 +187,7 @@ describe("event feed lines", () => {
     state.events = [created, { ...created, owner: 1 }];
     feed.record(state);
     expect(feed.history()).toMatchObject([
-      { kind: "unit-produced", text: "Sentinel produced" },
+      { kind: "unit-produced", text: "Sentinela produzida" },
     ]);
     expect(feed.history()).toHaveLength(1);
   });
@@ -201,7 +201,7 @@ describe("event feed lines", () => {
     expect(feed.history()).toMatchObject([
       {
         kind: "under-attack",
-        text: "Sentinel under attack",
+        text: "Sentinela sob ataque",
         at: { x: 4000, y: 5000 },
       },
     ]);
@@ -262,11 +262,11 @@ describe("event feed lines", () => {
   });
 
   it("labels a line with the match clock", () => {
-    expect(feedLabel({ tick: 20 * 65, text: "Sentinel lost" })).toBe(
-      "01:05 Sentinel lost",
+    expect(feedLabel({ tick: 20 * 65, text: "Sentinela perdida" })).toBe(
+      "01:05 Sentinela perdida",
     );
-    expect(feedLabel({ tick: 0, text: "Turret finished" })).toBe(
-      "00:00 Turret finished",
+    expect(feedLabel({ tick: 0, text: "Torreta concluída" })).toBe(
+      "00:00 Torreta concluída",
     );
   });
 });
@@ -288,7 +288,7 @@ describe("event feed and fog of war", () => {
     expect(feed.visible(state.tick)).toMatchObject([
       {
         kind: "enemy-destroyed",
-        text: "Enemy Sentinel destroyed",
+        text: "Sentinela inimiga destruída",
         at: { x: enemy.x, y: enemy.y },
       },
     ]);
@@ -336,7 +336,7 @@ describe("low crystal notices", () => {
     expect(feed.history()).toMatchObject([
       {
         kind: "crystal-low",
-        text: "Crystal patch nearly depleted",
+        text: "Campo de cristais quase esgotado",
         at: { x: deposit.x, y: deposit.y },
       },
     ]);

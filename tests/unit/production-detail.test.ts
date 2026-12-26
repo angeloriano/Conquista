@@ -7,43 +7,45 @@ import {
 } from "../../apps/web/src/ui/production-detail";
 
 test("the detail line names the unit, describes it and gives the blocking reason", () => {
-  expect(detailMarkup(null, "")).toBe("Point or tab to a unit for details.");
-  expect(detailMarkup("tank", "")).toBe(
-    "<strong>Tank</strong> Heavy armored unit",
+  expect(detailMarkup(null, "")).toBe(
+    "Aponte ou navegue até uma unidade para ver detalhes.",
   );
-  expect(detailMarkup("soldier", "Not enough credits.")).toBe(
-    "<strong>Sentinel</strong> Basic combat unit<em>Not enough credits.</em>",
+  expect(detailMarkup("tank", "")).toBe(
+    "<strong>Tanque</strong> Unidade blindada pesada",
+  );
+  expect(detailMarkup("soldier", "Créditos insuficientes.")).toBe(
+    "<strong>Sentinela</strong> Unidade básica de combate<em>Créditos insuficientes.</em>",
   );
   // A reason is text, never markup.
   expect(detailMarkup("tank", "<b>&")).toContain("<em>&lt;b&gt;&amp;</em>");
 });
 
 test("with nothing pointed at, the line prompts, then lists blocked units by reason", () => {
-  const prompt = "Point or tab to a unit for details.";
+  const prompt = "Aponte ou navegue até uma unidade para ver detalhes.";
   const free = { soldier: "", tank: "", harvester: "" };
   expect(idleMarkup(free)).toBe(prompt);
   expect(
     idleMarkup({
       soldier: "",
-      tank: "Not enough credits.",
-      harvester: "Not enough credits.",
+      tank: "Créditos insuficientes.",
+      harvester: "Créditos insuficientes.",
     }),
-  ).toBe(`${prompt}<em>Tank, Harvester: Not enough credits.</em>`);
+  ).toBe(`${prompt}<em>Tanque, Colheitadeira: Créditos insuficientes.</em>`);
   // One reason for every unit is said once, without the list of names.
   expect(
     idleMarkup({
-      soldier: "Resume the match to produce units.",
-      tank: "Resume the match to produce units.",
+      soldier: "Retome a partida para produzir unidades.",
+      tank: "Retome a partida para produzir unidades.",
     }),
-  ).toBe(`${prompt}<em>Resume the match to produce units.</em>`);
+  ).toBe(`${prompt}<em>Retome a partida para produzir unidades.</em>`);
   expect(
     idleMarkup({
-      soldier: "Queue full.",
-      tank: "Not enough credits.",
+      soldier: "Fila cheia.",
+      tank: "Créditos insuficientes.",
       harvester: "",
     }),
   ).toBe(
-    `${prompt}<em>Sentinel: Queue full.</em><em>Tank: Not enough credits.</em>`,
+    `${prompt}<em>Sentinela: Fila cheia.</em><em>Tanque: Créditos insuficientes.</em>`,
   );
 });
 

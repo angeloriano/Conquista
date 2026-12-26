@@ -9,8 +9,9 @@ import {
 } from "@bac/simulation";
 import { issue, view } from "../game/session";
 import { $ } from "./dom";
+import { translateReasonPt } from "../i18n/pt-br";
 
-const READY_TITLE = `Reveals the whole battlefield, including enemy units, for ${SCAN_TICKS / TICKS_PER_SECOND} s. Permanent exploration, hidden mines, enemy credits and research are unchanged; Artillery still needs its own spotter.`;
+const READY_TITLE = `Revela todo o campo de batalha, incluindo unidades inimigas, por ${SCAN_TICKS / TICKS_PER_SECOND} s. Exploração permanente, minas ocultas e créditos inimigos não mudam; Artilharia ainda precisa de observador.`;
 
 export interface ScanButtonView {
   hidden: boolean;
@@ -46,9 +47,9 @@ export function scanButtonView(
     disabled: !started || paused || state.outcome !== "playing" || !check.ok,
     status,
     title: !check.ok
-      ? check.reason
+      ? translateReasonPt(check.reason)
       : paused
-        ? "Resume the match to scan."
+        ? "Retome a partida para varrer."
         : READY_TITLE,
   };
 }
@@ -60,14 +61,14 @@ const SCAN_ART = `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy
  * headquarters is alive, with or without a selection (#943, as Airstrike #444).
  */
 export function scanButton(): string {
-  return `<button id="map-scan" class="production-button" hidden><span class="unit-symbol" aria-hidden="true">${SCAN_ART}</span><strong>Map scan</strong><span class="unit-meta"><span id="map-scan-status" class="unit-cost">◆ ${SCAN_COST}</span><span class="unit-time">Scan</span></span></button>`;
+  return `<button id="map-scan" class="production-button" hidden><span class="unit-symbol" aria-hidden="true">${SCAN_ART}</span><strong>Varredura</strong><span class="unit-meta"><span id="map-scan-status" class="unit-cost">◆ ${SCAN_COST}</span><span class="unit-time">Radar</span></span></button>`;
 }
 
 export function bindScanButton(): void {
   $("map-scan").addEventListener("click", () => {
     const headquartersId = headquarters(view.state, 0)?.id;
     if (headquartersId !== undefined && issue({ type: "scan", headquartersId }))
-      view.message = "Map scan ordered.";
+      view.message = "Varredura de mapa solicitada.";
   });
 }
 

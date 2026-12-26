@@ -13,11 +13,12 @@ import {
   tunnelPlacement,
 } from "../input/tunnels";
 import { $, escapeHtml } from "./dom";
+import { entityNamePt, translateReasonPt } from "../i18n/pt-br";
 
 const TUNNEL_ART = `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 50V30a22 22 0 0144 0v20h-9V31a13 13 0 00-26 0v19H10z" fill="#6f7a68" stroke="#c8d4be" stroke-width="2" stroke-linejoin="round"/><path d="M22 50V32a10 10 0 0120 0v18H22z" fill="#121814"/><path d="M25 50l4-10h6l4 10" fill="none" stroke="#d8c084" stroke-width="2" stroke-dasharray="3 2"/></svg>`;
 
 export function tunnelMarkup(): string {
-  return `<button id="build-tunnel" class="production-button" type="button" aria-label="Build shared tunnel, ${TUNNEL_TILE_COST} credits per block" aria-pressed="false" hidden><span class="unit-symbol" aria-hidden="true">${TUNNEL_ART}</span><strong>Tunnel</strong><span class="unit-meta"><span class="unit-cost">◆ ${TUNNEL_TILE_COST}</span><span class="unit-time">/block</span></span></button>`;
+  return `<button id="build-tunnel" class="production-button" type="button" aria-label="Construir túnel compartilhado, ${TUNNEL_TILE_COST} créditos por bloco" aria-pressed="false" hidden><span class="unit-symbol" aria-hidden="true">${TUNNEL_ART}</span><strong>Túnel</strong><span class="unit-meta"><span class="unit-cost">◆ ${TUNNEL_TILE_COST}</span><span class="unit-time">/bloco</span></span></button>`;
 }
 
 export function bindTunnelControls(): void {
@@ -36,17 +37,17 @@ export function updateTunnelPanel(): void {
     (!placingTunnel() && !ready.ok);
   button.setAttribute("aria-pressed", String(placingTunnel()));
   button.title = ready.ok
-    ? "Choose two entrances. Only Sentinels and Medics may enter; the enemy can use your tunnel too."
-    : ready.reason;
+    ? "Escolha duas entradas. Apenas Sentinelas e Médicos entram; o inimigo também pode usar o túnel."
+    : translateReasonPt(ready.reason);
   const panel = $("tunnel-panel");
   panel.hidden = !view.started || (!state.tunnels.length && !placingTunnel());
   if (panel.hidden) return;
   const { start, hover } = tunnelPlacement();
   const quote =
     start && hover ? tunnelQuote(view.state, 0, start, hover) : undefined;
-  let markup = `<h2>Shared tunnels</h2><p>Sentinel / Medic only · ${TUNNEL_SPEED_PERCENT}% speed · enemies may enter</p>`;
+  let markup = `<h2>Túneis compartilhados</h2><p>Apenas Sentinela / Médico · ${TUNNEL_SPEED_PERCENT}% vel. · inimigos podem entrar</p>`;
   if (placingTunnel())
-    markup += `<p id="tunnel-quote">${quote?.ok && "cost" in quote ? `${quote.tiles} blocks × ${TUNNEL_TILE_COST} = ${quote.cost} credits · ${quote.buildTicks / TICKS_PER_SECOND}s build` : "Choose two legal entrances to see the total price."}</p>`;
+    markup += `<p id="tunnel-quote">${quote?.ok && "cost" in quote ? `${quote.tiles} blocos × ${TUNNEL_TILE_COST} = ${quote.cost} créditos · ${quote.buildTicks / TICKS_PER_SECOND}s de obra` : "Escolha duas entradas válidas para ver o custo total."}</p>`;
   for (const t of state.tunnels) {
     const first = t.route[0]!,
       last = t.route.at(-1)!;
@@ -69,7 +70,7 @@ export function updateTunnelPanel(): void {
     const estimate =
       estimatedSeconds[0] === estimatedSeconds[1]
         ? `${estimatedSeconds[0]}s`
-        : `${estimatedSeconds[0]}s Sentinel / ${estimatedSeconds[1]}s Medic`;
+        : `${estimatedSeconds[0]}s Sentinela / ${estimatedSeconds[1]}s Médico`;
     const units = state.entities.filter(
       (e) => e.tunnel?.id === t.id && e.health > 0,
     );
@@ -85,16 +86,16 @@ export function updateTunnelPanel(): void {
       ),
     );
     const status = t.collapsed
-      ? "Collapsed · returning survivors"
+      ? "Desabado · retornando sobreviventes"
       : remaining
-        ? `Building · ${Math.ceil(remaining / TICKS_PER_SECOND)} s · protected from enemy attacks`
+        ? `Construindo · ${Math.ceil(remaining / TICKS_PER_SECOND)} s · protegido de ataques`
         : fighting
-          ? "Fighting underground"
+          ? "Combate subterrâneo"
           : tunnelOpen(view.state, t)
-            ? "Open · shared access"
-            : "Closed";
-    markup += `<div class="tunnel-summary" data-tunnel-id="${t.id}"><strong>${t.owner === 0 ? "Blue" : "Red"}-built tunnel · shared</strong><p>${escapeHtml(status)} · ${t.route.length - 2} blocks · ${t.cost} credits · ${units.length} inside</p>`;
-    markup += `<p>(${Math.floor(first.x / TILE)},${Math.floor(first.y / TILE)}) ↔ (${Math.floor(last.x / TILE)},${Math.floor(last.y / TILE)}) · ~${escapeHtml(estimate)} underground. Approach, fighting and exit queues add time.</p>`;
+            ? "Aberto · acesso compartilhado"
+            : "Fechado";
+    markup += `<div class="tunnel-summary" data-tunnel-id="${t.id}"><strong>Túnel ${t.owner === 0 ? "Azul" : "Vermelho"} · compartilhado</strong><p>${escapeHtml(status)} · ${t.route.length - 2} blocos · ${t.cost} créditos · ${units.length} dentro</p>`;
+    markup += `<p>(${Math.floor(first.x / TILE)},${Math.floor(first.y / TILE)}) ↔ (${Math.floor(last.x / TILE)},${Math.floor(last.y / TILE)}) · ~${escapeHtml(estimate)} subterrâneo.</p>`;
     for (const e of units.slice(0, 3)) {
       const transit = e.tunnel!;
       const left =
@@ -112,10 +113,10 @@ export function updateTunnelPanel(): void {
           ) /
           TICKS_PER_SECOND,
       );
-      markup += `<p class="tunnel-traveler">${e.owner === 0 ? "Blue" : "Red"} ${escapeHtml(DEFINITIONS[e.kind].name)} · ${Math.max(0, e.health)} HP · ${t.collapsed ? "Waiting for space at original entrance" : left === 0 ? "Waiting for exit" : `~${seconds} s to exit, excluding combat/waiting`}</p>`;
+      markup += `<p class="tunnel-traveler">${e.owner === 0 ? "Azul" : "Vermelho"} ${escapeHtml(entityNamePt(e.kind))} · ${Math.max(0, e.health)} PV · ${t.collapsed ? "Aguardando espaço na entrada" : left === 0 ? "Aguardando saída" : `~${seconds} s para sair`}</p>`;
     }
     if (units.length > 3)
-      markup += `<p>+${units.length - 3} more underground</p>`;
+      markup += `<p>+${units.length - 3} no subterrâneo</p>`;
     markup += "</div>";
   }
   if (panel.innerHTML !== markup) panel.innerHTML = markup;

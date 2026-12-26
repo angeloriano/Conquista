@@ -18,8 +18,8 @@ function ownHQ() {
 }
 
 const DRONE_PROMPT =
-  "Click explored ground to target the strike drone. Escape or right click cancels.";
-const DRONE_CANCELLED = "Strike drone cancelled.";
+  "Clique em terreno explorado para mirar o drone de ataque. Esc ou botão direito cancela.";
+const DRONE_CANCELLED = "Drone de ataque cancelado.";
 
 export function targetingDrone(): boolean {
   if (
@@ -98,7 +98,7 @@ export function handleDroneClick(
       })
     ) {
       cancelDrone();
-      view.message = "Strike drone launched.";
+      view.message = "Drone de ataque lançado.";
     }
   }
   return true;

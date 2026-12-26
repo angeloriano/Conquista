@@ -1,0 +1,40 @@
+{
+  "$schema": "https://raw.githubusercontent.com/electron-userland/electron-builder/master/packages/app-builder-lib/scheme.json",
+  "appId": "com.conquista.rts",
+  "productName": "Conquista",
+  "copyright": "MIT License - Based on oran-h/branch-and-conquer",
+  "directories": {
+    "output": "release",
+    "buildResources": "build"
+  },
+  "files": ["dist/**/*", "web-dist/**/*", "build/icon.png", "package.json"],
+  "asar": true,
+  "asarUnpack": [
+    "web-dist/**/*"
+  ],
+  "compression": "normal",
+  "win": {
+    "icon": "build/icon.ico",
+    "target": [
+      {
+        "target": "portable",
+        "arch": ["x64"]
+      },
+      {
+        "target": "nsis",
+        "arch": ["x64"]
+      }
+    ]
+  },
+  "portable": {
+    "artifactName": "Conquista-${version}-Portable-${arch}.${ext}"
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "Conquista",
+    "artifactName": "Conquista-${version}-Setup-${arch}.${ext}"
+  }
+}

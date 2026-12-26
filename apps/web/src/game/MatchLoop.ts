@@ -152,7 +152,7 @@ export class MatchLoop {
       )
     )
       view.message =
-        "The Bulldozer cannot reach this rock. Clear order cancelled.";
+        "O Trator não consegue alcançar esta rocha. Ordem de remoção cancelada.";
     const seen = observe(view.state, 0);
     eventFeed.record(seen);
     voiceTick(seen);

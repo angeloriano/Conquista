@@ -69,7 +69,7 @@ describe("skirmish next steps (#607)", () => {
     harvester.order = { type: "idle" };
     const open = step(state, "harvesters");
     expect(open.done).toBe(false);
-    expect(open.detail).toMatch(/^1 idle/);
+    expect(open.detail).toMatch(/^1 ociosa/);
   });
 
   it("ignores dead and enemy Harvesters", () => {
@@ -98,7 +98,7 @@ describe("skirmish next steps (#607)", () => {
     state.players[0].credits = UNSPENT_CREDITS;
     const open = step(state, "credits");
     expect(open.done).toBe(false);
-    expect(open.detail).toContain(UNSPENT_CREDITS.toLocaleString());
+    expect(open.detail).toContain(UNSPENT_CREDITS.toLocaleString("pt-BR"));
 
     hq(state).queue.push({
       id: 1,
@@ -108,7 +108,7 @@ describe("skirmish next steps (#607)", () => {
     } as Production);
     expect(step(state, "credits")).toMatchObject({
       done: true,
-      detail: "Production is running.",
+      detail: "Produção em andamento.",
     });
   });
 
@@ -130,14 +130,14 @@ describe("skirmish next steps (#607)", () => {
     const state = createGame();
     expect(step(state, "attack")).toMatchObject({
       done: false,
-      detail: "Find the enemy HQ first.",
+      detail: "Encontre o QG inimigo primeiro.",
     });
 
     exploreEverything(state);
-    expect(step(state, "attack").detail).toMatch(/^Build up your army/);
+    expect(step(state, "attack").detail).toMatch(/^Reforce seu exército/);
 
     armyOf(state, ARMY_READY);
-    expect(step(state, "attack").detail).toMatch(/^Army ready/);
+    expect(step(state, "attack").detail).toMatch(/^Exército pronto/);
   });
 
   it("checks off the attack once a combat unit attack-moves", () => {
@@ -298,7 +298,7 @@ describe("the Attack step stays done once launched (#758 review)", () => {
     const after = cue.remember(30, attackOpen());
     expect(after.find((s) => s.id === "attack")).toMatchObject({
       done: true,
-      detail: "You've launched an attack.",
+      detail: "Você lançou um ataque.",
     });
     expect(cue.update(30 + CUE_DELAY_TICKS, after)).toBeNull();
   });
@@ -398,9 +398,11 @@ describe("the enemy HQ stays found after a map scan ends (#940)", () => {
     expect(memory.next(observe(state, 0)).kind).toBe("last-seen");
     expect(byId(after, "scout")).toMatchObject({
       done: true,
-      detail: "Enemy HQ located.",
+      detail: "QG inimigo localizado.",
     });
-    expect(byId(after, "attack").detail).not.toBe("Find the enemy HQ first.");
+    expect(byId(after, "attack").detail).not.toBe(
+      "Encontre o QG inimigo primeiro.",
+    );
   });
 
   it("still reopens the ongoing chores after the scan", () => {

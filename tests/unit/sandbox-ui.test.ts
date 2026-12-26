@@ -18,7 +18,7 @@ describe("Sandbox in the browser (#725)", () => {
       "alpine-spring",
       "random",
     ]);
-    expect(getModeMeta("sandbox").ctaLabel).toBe("Start sandbox");
+    expect(getModeMeta("sandbox").ctaLabel).toBe("Iniciar sandbox");
   });
 
   it("chooses a Passive opponent by default and lets Normal/Hard set the difficulty", () => {
@@ -26,12 +26,12 @@ describe("Sandbox in the browser (#725)", () => {
     setup.selectMode("sandbox");
     expect(setup.sandboxOpponent).toBe("passive");
     expect(setup.difficultyApplies()).toBe(true);
-    expect(setup.summaryText()).toContain("Opponent Passive");
+    expect(setup.summaryText()).toContain("Oponente Passivo");
     setup.setSandboxOpponent("hard");
     expect(setup.difficulty).toBe("hard");
     setup.setSandboxOpponent("off");
     expect(setup.difficulty).toBe("hard");
-    expect(setup.difficultyDescription()).toContain("No red base");
+    expect(setup.difficultyDescription()).toContain("Sem base vermelha");
   });
 
   it("shows the state's opponent setting in the panel", () => {

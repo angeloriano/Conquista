@@ -10,6 +10,7 @@ import { view } from "../game/session";
 import { toggleStorm, targetingStorm } from "../input/storm";
 import { $ } from "./dom";
 import { orderSymbol, STORM_ART } from "./order-art";
+import { translateReasonPt } from "../i18n/pt-br";
 
 /** m:ss for a tick count, rounded up so "0:00" only shows when ready. */
 export function formatCharge(ticks: number): string {
@@ -24,11 +25,11 @@ export function beaconStatus(beacon: {
 }): string {
   if (beacon.construction > 0) {
     const total = DEFINITIONS["storm-beacon"].buildTicks;
-    return `Building ${Math.floor(((total - beacon.construction) / total) * 100)}%`;
+    return `Construindo ${Math.floor(((total - beacon.construction) / total) * 100)}%`;
   }
   return (beacon.charge ?? 0) > 0
-    ? `Charging ${formatCharge(beacon.charge ?? 0)}`
-    : "Storm ready";
+    ? `Carregando ${formatCharge(beacon.charge ?? 0)}`
+    : "Tempestade pronta";
 }
 
 /** The same status in a few characters, for the compact header chip. */
@@ -40,7 +41,7 @@ function shortStatus(beacon: {
     const total = DEFINITIONS["storm-beacon"].buildTicks;
     return `${Math.floor(((total - beacon.construction) / total) * 100)}%`;
   }
-  return (beacon.charge ?? 0) > 0 ? formatCharge(beacon.charge ?? 0) : "Ready";
+  return (beacon.charge ?? 0) > 0 ? formatCharge(beacon.charge ?? 0) : "Pronta";
 }
 
 /**
@@ -58,14 +59,14 @@ export function stormChips(state: Readonly<GameState>): {
 }[] {
   return stormClocks(state).map((clock) => ({
     owner: clock.owner,
-    text: `${clock.owner === 0 ? "Your" : "Enemy"} storm · ${beaconStatus(clock)}`,
-    short: `${clock.owner === 0 ? "You" : "Enemy"} · ${shortStatus(clock)}`,
+    text: `${clock.owner === 0 ? "Sua tempestade" : "Tempestade inimiga"} · ${beaconStatus(clock)}`,
+    short: `${clock.owner === 0 ? "Sua" : "Inim."} · ${shortStatus(clock)}`,
     ready: clock.construction === 0 && clock.charge === 0,
   }));
 }
 
 export function stormButton(): string {
-  return `<button id="call-storm" class="production-button order-tile" type="button" aria-pressed="false" hidden>${orderSymbol(STORM_ART)}<strong>Call storm</strong><span class="unit-meta"><span id="call-storm-status" class="unit-time"></span></span></button>`;
+  return `<button id="call-storm" class="production-button order-tile" type="button" aria-pressed="false" hidden>${orderSymbol(STORM_ART)}<strong>Chamar tempestade</strong><span class="unit-meta"><span id="call-storm-status" class="unit-time"></span></span></button>`;
 }
 
 export function bindStormButton(): void {
@@ -118,9 +119,11 @@ export function updateStormStatus(selected: Entity[]): void {
     (!aiming && !check.ok);
   button.setAttribute("aria-pressed", String(aiming));
   button.classList.toggle("active", aiming);
-  $("call-storm-status").textContent = aiming ? "Aiming" : beaconStatus(beacon);
+  $("call-storm-status").textContent = aiming
+    ? "Mirando"
+    : beaconStatus(beacon);
   button.title = check.ok
-    ? "Strike a 3×3 square anywhere on the map after a 3 second warning."
-    : check.reason;
+    ? "Atinge um quadrado 3×3 em qualquer lugar do mapa após 3 segundos de aviso."
+    : translateReasonPt(check.reason);
   button.setAttribute("aria-description", button.title);
 }

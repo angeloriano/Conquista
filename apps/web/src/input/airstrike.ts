@@ -22,7 +22,7 @@ export function scatteredTargets(): readonly AimedTile[] {
 }
 
 function scatteredPrompt(): string {
-  return `Scattered Airstrike · ${targets.length}/3 · ${targets.length === 3 ? "Confirm or cancel." : "Choose distinct tiles within 7×7."}`;
+  return `Ataque Aéreo Disperso · ${targets.length}/3 · ${targets.length === 3 ? "Confirme ou cancele." : "Escolha blocos distintos dentro de 7×7."}`;
 }
 
 export function confirmScatteredAirstrike(): void {
@@ -36,7 +36,7 @@ export function confirmScatteredAirstrike(): void {
     issue({ type: "scattered-airstrike", headquartersId: targetingHQ, targets })
   ) {
     cancelAirstrike();
-    view.message = "Scattered Airstrike inbound.";
+    view.message = "Ataque Aéreo Disperso a caminho.";
   }
 }
 
@@ -45,8 +45,8 @@ function ownHQ() {
 }
 
 const AIRSTRIKE_PROMPT =
-  "Click the center of the run. Escape or right click cancels.";
-const AIRSTRIKE_CANCELLED = "Airstrike cancelled.";
+  "Clique no centro da área. Esc ou botão direito cancela.";
+const AIRSTRIKE_CANCELLED = "Ataque aéreo cancelado.";
 
 export function targetingAirstrike(): boolean {
   if (
@@ -134,7 +134,7 @@ export function handleAirstrikeClick(
       targets = next;
       view.message = scatteredPrompt();
     } else {
-      view.message = `Scattered Airstrike · ${targets.length}/3 · Choose a different tile within 7×7.`;
+      view.message = `Ataque Aéreo Disperso · ${targets.length}/3 · Escolha outro bloco dentro de 7×7.`;
     }
   } else if (button === 0 && !dragged) {
     if (
@@ -146,7 +146,7 @@ export function handleAirstrikeClick(
       })
     ) {
       cancelAirstrike();
-      view.message = "Airstrike inbound.";
+      view.message = "Ataque aéreo a caminho.";
     }
   }
   return true;

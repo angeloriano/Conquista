@@ -1,11 +1,14 @@
 import {
-  ARMOR_LABELS,
   DEFINITIONS,
   UNIT_KINDS,
-  WEAPON_LABELS,
   producerKindOf,
 } from "../../packages/content/src";
 import { describe, expect, it } from "vitest";
+import {
+  ARMOR_LABELS_PT,
+  WEAPON_LABELS_PT,
+} from "../../apps/web/src/ui/damage-class-text";
+import { entityDescriptionPt } from "../../apps/web/src/i18n/pt-br";
 import {
   productionBriefing,
   unitRoster,
@@ -34,7 +37,9 @@ describe("Field manual unit roster", () => {
   it("states each unit's armor and cost from its definition", () => {
     for (const { kind, text } of unitRoster()) {
       const def = DEFINITIONS[kind];
-      expect(text, kind).toContain(`${ARMOR_LABELS[def.armor]} armor`);
+      expect(text, kind).toContain(
+        `Blindagem ${ARMOR_LABELS_PT[def.armor].toLowerCase()}`,
+      );
       expect(text, kind).toContain(`◆ ${def.cost}`);
     }
   });
@@ -43,37 +48,37 @@ describe("Field manual unit roster", () => {
     for (const { kind, text } of unitRoster()) {
       const def = DEFINITIONS[kind];
       if (def.weapon)
-        expect(text, kind).toContain(WEAPON_LABELS[def.weapon.class]);
+        expect(text, kind).toContain(WEAPON_LABELS_PT[def.weapon.class]);
       expect(text, kind).toContain(
         producerKindOf(kind) === "port"
-          ? "at a Port."
-          : "at your headquarters.",
+          ? "em um Porto."
+          : "em seu Quartel-General.",
       );
     }
     // Fixed anchors, so a roster that labels every unit the same way or
     // always names the headquarters cannot pass by accident.
     const text = (kind: string) =>
       unitRoster().find((e) => e.kind === kind)!.text;
-    expect(text("grenadier")).toContain("Explosive");
-    expect(text("tank")).toContain("Cannon");
+    expect(text("grenadier")).toContain("Explosivo");
+    expect(text("tank")).toContain("Canhão");
     expect(text("soldier")).toContain("Rifle");
-    expect(text("gunboat")).toContain("at a Port.");
-    expect(text("gunboat")).not.toContain("at your headquarters");
+    expect(text("gunboat")).toContain("em um Porto.");
+    expect(text("gunboat")).not.toContain("em seu Quartel-General");
   });
 
   it("no longer calls the light-armored Shielded Sentinel heavy (#385)", () => {
     const sentinel = unitRoster().find((e) => e.kind === "shielded-sentinel")!;
     expect(DEFINITIONS["shielded-sentinel"].armor).toBe("light");
-    expect(DEFINITIONS["shielded-sentinel"].description).not.toMatch(/heavy/i);
-    expect(sentinel.text).not.toMatch(/heavy/i);
-    expect(sentinel.text).toContain("Light armor");
+    expect(entityDescriptionPt("shielded-sentinel")).not.toMatch(/pesad/i);
+    expect(sentinel.text).not.toMatch(/pesad/i);
+    expect(sentinel.text).toContain("Blindagem leve");
   });
 
   it("names the drone's impact instead of calling it unarmed", () => {
     const drone = unitRoster().find((e) => e.kind === "anti-tank-drone")!;
-    expect(drone.text).toContain("Single-use impact");
+    expect(drone.text).toContain("Impacto único");
     const harvester = unitRoster().find((e) => e.kind === "harvester")!;
-    expect(harvester.text).toContain("Unarmed");
+    expect(harvester.text).toContain("Desarmado");
   });
 });
 
@@ -84,7 +89,7 @@ describe("main menu briefing", () => {
         (DEFINITIONS[kind].producer ?? "headquarters") === "headquarters",
     ).length;
     expect(productionBriefing()).toBe(
-      `Produce Sentinels, Tanks and ${atHeadquarters - 2} more unit types at your headquarters.`,
+      `Produza Sentinelas, Tanques e mais ${atHeadquarters - 2} tipos de unidades no seu Quartel-General.`,
     );
   });
 });

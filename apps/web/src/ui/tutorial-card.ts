@@ -14,6 +14,7 @@ import type { BattleScene } from "../game/BattleScene";
 import { view } from "../game/session";
 import { $ } from "./dom";
 import { openPausingDialog } from "./settings-dialog";
+import { entityNamePt } from "../i18n/pt-br";
 import { selectedMenuBattlefield } from "./main-menu";
 import { TutorialCommandCue } from "./tutorial-command-cue";
 
@@ -29,72 +30,70 @@ interface StepText {
   running: string;
 }
 
-const name = (kind: keyof typeof DEFINITIONS) => DEFINITIONS[kind].name;
+const name = (kind: keyof typeof DEFINITIONS) => entityNamePt(kind);
 const HARVESTER = name(TUTORIAL_KINDS.harvester),
   UNIT = name(TUTORIAL_KINDS.unit),
   BUILDING = name(TUTORIAL_KINDS.building);
 // Selecting the headquarters is a click: its key only moves the camera.
-const SELECT_HQ = "Click your headquarters";
+const SELECT_HQ = "Clique no seu Quartel-General";
 const TRAIN_KEY = PRODUCTION_SHORTCUTS[TUTORIAL_KINDS.unit];
 
 /**
- * What each tutorial step says. Names, prices and keys come from the same
- * content and shortcut definitions as the game's own buttons, so the text
- * follows when they change; steps complete from the game state (#182).
+ * What each tutorial step says.
  */
 export const TUTORIAL_TEXT: Record<TutorialStep, StepText> = {
   gather: {
-    label: "Gather crystals",
-    title: "Gather crystals",
-    why: `Crystals are credits. Everything you build is paid for by your ${HARVESTER}.`,
-    how: `Click your <b>${HARVESTER}</b> beside your base, then <b>right-click the green crystals</b>.`,
-    running: `Your ${HARVESTER} is collecting. Watch it bring the load home.`,
+    label: "Coletar cristais",
+    title: "Coletar cristais",
+    why: `Cristais viram créditos. Tudo o que você constrói é pago pela sua ${HARVESTER}.`,
+    how: `Clique na sua <b>${HARVESTER}</b> perto da base e depois <b>clique com o botão direito nos cristais verdes</b>.`,
+    running: `Sua ${HARVESTER} está coletando. Observe-a trazer a carga de volta.`,
   },
   train: {
-    label: `Train a ${UNIT}`,
-    title: `Train a ${UNIT}`,
-    why: `Your headquarters trains your army. The ${UNIT} is its basic fighter.`,
-    how: `${SELECT_HQ}, then click <b>${UNIT}</b> under Base production${TRAIN_KEY ? ` or press <kbd>${TRAIN_KEY}</kbd>` : ""}.`,
-    running: `Training, sped up for the tutorial. The ${UNIT} will walk out of your base.`,
+    label: `Treinar um ${UNIT}`,
+    title: `Treinar um ${UNIT}`,
+    why: `Seu Quartel-General treina seu exército. O ${UNIT} é seu combatente básico.`,
+    how: `${SELECT_HQ} e clique em <b>${UNIT}</b> em Produção da base${TRAIN_KEY ? ` ou pressione <kbd>${TRAIN_KEY}</kbd>` : ""}.`,
+    running: `Treinando (acelerado para o tutorial). O ${UNIT} sairá da sua base.`,
   },
   build: {
-    label: `Build a ${BUILDING}`,
-    title: `Build a ${BUILDING}`,
-    why: `A ${BUILDING} guards your base on its own, even while your army is away.`,
-    how: `${SELECT_HQ}, click <b>Build ${BUILDING}</b>, then click open ground inside the ring.`,
-    running: `Construction under way, sped up for the tutorial. The ${BUILDING} works once it is finished.`,
+    label: `Construir uma ${BUILDING}`,
+    title: `Construir uma ${BUILDING}`,
+    why: `Uma ${BUILDING} protege sua base sozinha, mesmo com o exército longe.`,
+    how: `${SELECT_HQ}, clique em <b>Construir ${BUILDING}</b> e clique em terreno livre dentro do anel.`,
+    running: `Construção em andamento (acelerada para o tutorial). A ${BUILDING} começa a operar assim que terminar.`,
   },
   scout: {
-    label: "Scout the dark",
-    title: "Scout the dark",
-    why: "Dark ground is unexplored. You only see enemies where you have been.",
-    how: "<b>Drag a box</b> around your fighters, then <b>right-click the dark ground</b>.",
-    running: "Scouting… new ground lights up as your units arrive.",
+    label: "Explorar o escuro",
+    title: "Explorar o escuro",
+    why: "Terreno escuro ainda não foi explorado. Você só vê inimigos onde já esteve.",
+    how: "<b>Arraste uma caixa</b> ao redor dos combatentes e <b>clique com o botão direito no terreno escuro</b>.",
+    running: "Explorando… o terreno novo acende conforme suas unidades chegam.",
   },
   attack: {
-    label: "Attack an enemy",
-    title: "Attack the enemy",
-    why: "An enemy fighter has come to look for you. Deal with it as a group.",
-    how: "<b>Drag a box</b> around your fighters, then <b>right-click the red enemy</b>.",
-    running: "Engaging! Units in range keep firing until it falls.",
+    label: "Atacar um inimigo",
+    title: "Atacar o inimigo",
+    why: "Um combatente inimigo veio procurar você. Enfrente-o em grupo.",
+    how: "<b>Arraste uma caixa</b> ao redor dos seus combatentes e <b>clique com o botão direito no inimigo vermelho</b>.",
+    running: "Engajando! Unidades no alcance continuam atirando até abatê-lo.",
   },
   airstrike: {
-    label: "Call an airstrike",
-    title: "Call an airstrike",
-    why: "An airstrike hits anywhere on the map, even ground you can't see.",
-    how: `${SELECT_HQ}, click <b>Airstrike</b>, then click open ground <b>away from your own units</b>: missiles hit friend and foe alike.`,
-    running: "Plane inbound… missiles land in a row of three tiles.",
+    label: "Chamar ataque aéreo",
+    title: "Chamar ataque aéreo",
+    why: "Um ataque aéreo atinge qualquer ponto do mapa, mesmo áreas que você não vê.",
+    how: `${SELECT_HQ}, clique em <b>Ataque Aéreo</b> e clique em terreno aberto <b>longe das suas próprias unidades</b>: os mísseis atingem aliados e inimigos.`,
+    running: "Avião a caminho… mísseis atingem uma faixa de três blocos.",
   },
 };
 
 /** The enemy walking out before the attack step's card appears. */
-const APPROACHING = "An enemy is approaching…";
+const APPROACHING = "Um inimigo está se aproximando…";
 
 export function tutorialCard(): string {
   return `<section id="tutorial-card" class="tutorial-card" aria-label="Tutorial" hidden>
     <div id="tutorial-step-view">
-      <div class="tutorial-meta"><span class="eyebrow" id="tutorial-progress">STEP 1 OF ${TUTORIAL_STEPS.length}</span><span id="tutorial-status" class="tutorial-status"></span></div>
-      <p id="tutorial-intro" class="tutorial-intro" hidden>This is a safe place for learning, where you have infinite money and time to set up.</p>
+      <div class="tutorial-meta"><span class="eyebrow" id="tutorial-progress">PASSO 1 DE ${TUTORIAL_STEPS.length}</span><span id="tutorial-status" class="tutorial-status"></span></div>
+      <p id="tutorial-intro" class="tutorial-intro" hidden>Este é um espaço seguro para aprender, com créditos infinitos e tempo livre para se organizar.</p>
       <h2 id="tutorial-title" aria-live="polite"></h2>
       <p id="tutorial-why" class="tutorial-why"></p>
       <p id="tutorial-how" class="tutorial-how"></p>
@@ -104,12 +103,12 @@ export function tutorialCard(): string {
       ).join("")}</ol>
     </div>
     <div id="tutorial-done-view" hidden>
-      <span class="eyebrow">TUTORIAL COMPLETE</span>
-      <h2>You're ready, commander.</h2>
-      <p class="tutorial-why">You gathered, trained, built, scouted, fought and called in an airstrike. <b>From now on it's a real match:</b> your credits are back to the normal ◆ ${ORDINARY_CREDITS}, and the enemy trains an army and comes for your base. Destroy the red headquarters to win.</p>
-      <div class="tutorial-actions"><button id="tutorial-continue" class="primary-button">Keep playing this match <span>↗</span></button><button id="tutorial-skirmish" class="secondary-button">Start a fresh skirmish</button><button id="tutorial-manual" class="text-button">Field manual: every control</button></div>
+      <span class="eyebrow">TUTORIAL CONCLUÍDO</span>
+      <h2>Você está pronto, comandante.</h2>
+      <p class="tutorial-why">Você coletou, treinou, construiu, explorou, combateu e chamou um ataque aéreo. <b>A partir de agora é uma partida real:</b> seus créditos voltam ao padrão ◆ ${ORDINARY_CREDITS}, e o inimigo treina um exército para atacar sua base. Destrua o Quartel-General vermelho para vencer.</p>
+      <div class="tutorial-actions"><button id="tutorial-continue" class="primary-button">Continuar jogando esta partida <span>↗</span></button><button id="tutorial-skirmish" class="secondary-button">Iniciar nova escaramuça</button><button id="tutorial-manual" class="text-button">Manual de campo: todos os controles</button></div>
     </div>
-    <button id="tutorial-end" class="text-button tutorial-end">End tutorial</button>
+    <button id="tutorial-end" class="text-button tutorial-end">Encerrar tutorial</button>
   </section>`;
 }
 
@@ -190,7 +189,7 @@ export class TutorialCard {
       $("tutorial-title").textContent = text.title;
       $("tutorial-why").textContent = text.why;
       $("tutorial-progress").textContent =
-        `STEP ${tutorial.completed + 1} OF ${TUTORIAL_STEPS.length}`;
+        `PASSO ${tutorial.completed + 1} DE ${TUTORIAL_STEPS.length}`;
       card.classList.remove("tutorial-advanced");
       void card.offsetWidth;
       card.classList.add("tutorial-advanced");
@@ -199,7 +198,8 @@ export class TutorialCard {
     const blocked =
       waiting || tutorial.running ? null : tutorial.blocked(view.state);
     const how = $("tutorial-how");
-    if (blocked) how.textContent = `${blocked} Time runs until you can.`;
+    if (blocked)
+      how.textContent = `${blocked} O tempo avança até ficar disponível.`;
     else
       how.innerHTML = approaching
         ? APPROACHING
@@ -208,10 +208,10 @@ export class TutorialCard {
           : text.running;
     const status = $("tutorial-status");
     status.textContent = waiting
-      ? "YOUR MOVE"
+      ? "SUA VEZ"
       : blocked
-        ? "NOT YET"
-        : "IN PROGRESS";
+        ? "AGUARDE"
+        : "EM ANDAMENTO";
     card.dataset.waiting = String(waiting);
     for (const item of $("tutorial-checklist").querySelectorAll<HTMLElement>(
       "li",
@@ -274,7 +274,8 @@ export class TutorialCard {
    */
   private showCredits(unlimited: boolean): void {
     const label = $("credits").nextElementSibling;
-    if (unlimited) $("credits").textContent = "Unlimited";
-    if (label) label.textContent = unlimited ? "TUTORIAL CREDITS" : "CREDITS";
+    if (unlimited) $("credits").textContent = "Ilimitado";
+    if (label)
+      label.textContent = unlimited ? "CRÉDITOS DO TUTORIAL" : "CRÉDITOS";
   }
 }

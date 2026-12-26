@@ -1,5 +1,6 @@
 import type { UnitKind } from "@bac/shared";
-import { DEFINITIONS, isUnitKind } from "@bac/content";
+import { isUnitKind } from "@bac/content";
+import { entityDescriptionPt, entityNamePt } from "../i18n/pt-br";
 import { $, escapeHtml } from "./dom";
 import { phoneTouchPointer } from "./phone-mode-ui";
 import { settings } from "../settings";
@@ -12,7 +13,7 @@ import { settings } from "../settings";
  * (a disabled button cannot take keyboard focus).
  */
 
-const IDLE = "Point or tab to a unit for details.";
+const IDLE = "Aponte ou navegue até uma unidade para ver detalhes.";
 /** The tile the pointer is over, and the tile with keyboard focus. */
 let pointed: UnitKind | null = null;
 let focused: UnitKind | null = null;
@@ -85,7 +86,7 @@ export function idleMarkup(reasons: Readonly<Record<string, string>>): string {
     if (reason && isUnitKind(kind))
       byReason.set(reason, [
         ...(byReason.get(reason) ?? []),
-        DEFINITIONS[kind].name,
+        entityNamePt(kind),
       ]);
   if (byReason.size === 0) return IDLE;
   const all = Object.keys(reasons).length;
@@ -111,12 +112,11 @@ export function detailMarkup(
   shortfall = "",
 ): string {
   if (!kind) return IDLE;
-  const definition = DEFINITIONS[kind];
   const extra =
     reason && shortfall
       ? `<small class="credit-shortfall">${escapeHtml(shortfall)}</small>`
       : "";
-  return `<strong>${escapeHtml(definition.name)}</strong> ${escapeHtml(definition.description)}${reason ? `<em>${escapeHtml(reason)}</em>` : ""}${extra}`;
+  return `<strong>${escapeHtml(entityNamePt(kind))}</strong> ${escapeHtml(entityDescriptionPt(kind))}${reason ? `<em>${escapeHtml(reason)}</em>` : ""}${extra}`;
 }
 
 /**

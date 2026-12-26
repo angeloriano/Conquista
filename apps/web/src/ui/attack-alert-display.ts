@@ -1,5 +1,5 @@
 import type { GameState, Point } from "@bac/shared";
-import { DEFINITIONS } from "@bac/content";
+import { entityNamePt } from "../i18n/pt-br";
 import { headquarters } from "@bac/simulation";
 import { sound } from "../audio";
 import { alertLocation } from "../game/attack-alert-location";
@@ -12,9 +12,8 @@ import { view } from "../game/session";
 import { releasePointerFocus } from "../input/focused-control";
 import { $ } from "./dom";
 
-/** "Tank lost · north-east of HQ"; no place for headquarters or without one. */
 function describe(alert: AttackAlert, state: GameState): string {
-  const event = `${DEFINITIONS[alert.kind].name} ${alert.lost ? "lost" : "under attack"}`;
+  const event = `${entityNamePt(alert.kind)} ${alert.lost ? "perdido" : "sob ataque"}`;
   const home = headquarters(state, 0);
   if (alert.kind === "headquarters" || !home || home.health <= 0) return event;
   return `${event} · ${alertLocation(alert, home)}`;
@@ -90,7 +89,7 @@ export class AttackAlertDisplay {
   private show(alert: AttackAlert, text: string): void {
     const button = document.createElement("button");
     button.type = "button";
-    button.title = "Jump to where it happened";
+    button.title = "Ir para o local do incidente";
     button.textContent = text;
     button.addEventListener("click", () => this.jump(alert));
     // The battlefield suppresses the browser menu; so does the alert over it.

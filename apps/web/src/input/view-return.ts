@@ -10,7 +10,7 @@ import { selectHeadquarters } from "./selection";
 import { placingTunnel } from "./tunnels";
 
 /** Shown when a jump to headquarters leaves a view the player can return to. */
-export const RETURN_HINT = "Press B to return to your previous view.";
+export const RETURN_HINT = "Pressione B para voltar à visão anterior.";
 
 /**
  * Sets the status line unless a click-to-target action or attack-move is in
@@ -59,7 +59,7 @@ export function jumpToLatestAlert(camera: BattlefieldCamera): void {
   if (!view.started || view.state.outcome !== "playing") return;
   const alert = latestAlert(eventFeed.history(), view.state.tick);
   if (!alert) {
-    say("No attacks or losses in the last 30 seconds.");
+    say("Nenhum ataque ou perda nos últimos 30 segundos.");
     return;
   }
   const label = `${alert.text} (${formatMatchTime(alert.tick)}).`;
@@ -78,7 +78,7 @@ export function jumpToGroup(camera: BattlefieldCamera, at: Point): void {
 export function returnToPreviousView(camera: BattlefieldCamera): void {
   say(
     camera.returnToSavedView()
-      ? "Returned to your previous view."
-      : "No view to return to. H or the Headquarters button saves one.",
+      ? "Voltou para a visão anterior."
+      : "Nenhuma visão salva para retornar. H ou o botão do Quartel-General salva uma.",
   );
 }

@@ -39,7 +39,6 @@ installGlobalCrashHandlers(window, () =>
   view.started ? view.state.tick : null,
 );
 registerCombatSamples();
-ensureSamplesLoaded();
 initSettings();
 mountLayout(document.querySelector<HTMLDivElement>("#app")!);
 const game = startRenderer($("game"));
@@ -51,6 +50,7 @@ if (game) {
     $<HTMLButtonElement>("start").disabled = false;
     $<HTMLButtonElement>("start-laboratory").disabled = false;
     $<HTMLButtonElement>("home").disabled = false;
+    window.setTimeout(() => ensureSamplesLoaded(), 150);
   });
   $("game").querySelector("canvas")?.setAttribute("aria-label", "Battlefield");
   bindControls(battle);
@@ -82,11 +82,11 @@ if (game) {
       if (placingBuilding() || targetingAirstrike()) {
         if (placingBuilding()) {
           cancelPlacement();
-          view.message = "Construction cancelled.";
+          view.message = "Construção cancelada.";
         }
         if (targetingAirstrike()) {
           cancelAirstrike();
-          view.message = "Airstrike cancelled.";
+          view.message = "Ataque aéreo cancelado.";
         }
         return;
       }
@@ -119,7 +119,7 @@ if (game) {
   );
   let minimapFrame = 0;
   const drawMinimap = (now: number) => {
-    minimap.render(observed(), now);
+    if (view.started) minimap.render(observed(), now);
     minimapFrame = window.requestAnimationFrame(drawMinimap);
   };
   minimapFrame = window.requestAnimationFrame(drawMinimap);

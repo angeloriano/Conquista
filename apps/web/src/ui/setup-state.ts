@@ -24,27 +24,27 @@ export interface ModeMeta {
 export const GAME_MODES: readonly ModeMeta[] = [
   {
     id: "skirmish",
-    name: "Skirmish",
-    shortName: "Skirmish",
+    name: "Escaramuça",
+    shortName: "Escaramuça",
     icon: "⚔",
-    summary: "Classic base vs. base battle. Destroy red headquarters.",
-    ctaLabel: "Start skirmish",
+    summary: "Batalha clássica base contra base. Destrua o QG vermelho.",
+    ctaLabel: "Iniciar escaramuça",
   },
   {
     id: "survival",
-    name: "Survival",
-    shortName: "Survival",
+    name: "Sobrevivência",
+    shortName: "Sobrevivência",
     icon: "🛡",
-    summary: "Hold your base against three scheduled enemy waves.",
-    ctaLabel: "Start survival",
+    summary: "Defenda sua base contra três ondas inimigas programadas.",
+    ctaLabel: "Iniciar sobrevivência",
   },
   {
     id: "naval",
-    name: "Naval Warfare",
+    name: "Guerra Naval",
     shortName: "Naval",
     icon: "⚓",
-    summary: "Island channels · Build coastal Ports and Gunboat fleets.",
-    ctaLabel: "Start naval warfare",
+    summary: "Canais entre ilhas · Construa Portos costeiros e frotas navais.",
+    ctaLabel: "Iniciar guerra naval",
   },
   {
     id: "sandbox",
@@ -52,8 +52,8 @@ export const GAME_MODES: readonly ModeMeta[] = [
     shortName: "Sandbox",
     icon: "◈",
     summary:
-      "Practice freely · Unlimited credits and an opponent you control. Not recorded.",
-    ctaLabel: "Start sandbox",
+      "Pratique livremente · Créditos ilimitados e oponente sob seu controle. Não é registrado.",
+    ctaLabel: "Iniciar sandbox",
   },
 ];
 
@@ -152,29 +152,29 @@ export class GameSetupState {
   difficultyDescription(): string {
     if (this.mode === "sandbox") {
       return {
-        off: "No red base · Red units you place hold position.",
-        passive: "Red's base and units defend in place, never move.",
-        easy: "The relaxed Easy opponent · change it any time in the match.",
+        off: "Sem base vermelha · Unidades vermelhas mantêm posição.",
+        passive: "A base e as unidades vermelhas apenas defendem onde estão.",
+        easy: "Oponente Fácil padrão · altere quando quiser durante a partida.",
         normal:
-          "The ordinary Normal opponent · change it any time in the match.",
-        hard: "The ordinary Hard opponent · change it any time in the match.",
+          "Oponente Normal padrão · altere quando quiser durante a partida.",
+        hard: "Oponente Difícil padrão · altere quando quiser durante a partida.",
       }[this.sandboxOpponent];
     }
     if (this.mode === "survival") {
-      return "Fixed 3-wave schedule — difficulty applies to Skirmish and Naval Warfare.";
+      return "Cronograma fixo de 3 ondas — a dificuldade vale para Escaramuça e Guerra Naval.";
     }
     if (this.mode === "naval") {
       if (this.difficulty === "easy")
-        return "Relaxed naval pace · 1 Harvester and smaller 4-ship fleets.";
+        return "Ritmo naval tranquilo · 1 Colheitadeira e frotas menores de 4 navios.";
       return this.difficulty === "hard"
-        ? "2× faster AI · 3 Harvesters and larger 8-ship Gunboat fleets."
-        : "Balanced naval pace · 2 Harvesters and 6-ship Gunboat fleets.";
+        ? "IA 2× mais rápida · 3 Colheitadeiras e frotas maiores de 8 Lanchas."
+        : "Ritmo naval equilibrado · 2 Colheitadeiras e frotas de 6 Lanchas.";
     }
     if (this.difficulty === "easy")
-      return "Relaxed pace · 1 Harvester, slower decisions, and gentler ground waves.";
+      return "Ritmo tranquilo · 1 Colheitadeira, decisões mais lentas e ondas leves.";
     return this.difficulty === "hard"
-      ? "2× faster AI · Medics, Artillery, towers, mines, and economy raids."
-      : "Balanced pace · standard economy and periodic ground assaults.";
+      ? "IA 2× mais rápida · Médicos, Artilharia, torres, minas e ataques à economia."
+      : "Ritmo equilibrado · economia padrão e ataques terrestres periódicos.";
   }
 
   startButtonLabel(): string {
@@ -185,17 +185,24 @@ export class GameSetupState {
     const modeLabel = getModeMeta(this.mode).name;
     const mapLabel =
       this.battlefield === "random"
-        ? `Random #${this.seed}`
+        ? `Aleatório #${this.seed}`
         : getBattlefieldMeta(this.battlefield).name;
+    const sandboxLabels: Record<SandboxOpponentSetting, string> = {
+      off: "Desligado",
+      passive: "Passivo",
+      easy: "Fácil",
+      normal: "Normal",
+      hard: "Difícil",
+    };
     const diffLabel =
       this.mode === "sandbox"
-        ? `Opponent ${this.sandboxOpponent.charAt(0).toUpperCase()}${this.sandboxOpponent.slice(1)}`
+        ? `Oponente ${sandboxLabels[this.sandboxOpponent]}`
         : this.mode === "survival"
-          ? "3 Waves"
+          ? "3 Ondas"
           : this.difficulty === "easy"
-            ? "Easy"
+            ? "Fácil"
             : this.difficulty === "hard"
-              ? "Hard"
+              ? "Difícil"
               : "Normal";
     return `${modeLabel} · ${mapLabel} · ${diffLabel}`;
   }

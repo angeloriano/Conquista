@@ -18,7 +18,7 @@ vi.mock("../../apps/web/src/game/session", () => ({
   issue: vi.fn(),
 }));
 
-const READY_TITLE = `Reveals the whole battlefield, including enemy units, for ${SCAN_TICKS / TICKS_PER_SECOND} s. Permanent exploration, hidden mines, enemy credits and research are unchanged; Artillery still needs its own spotter.`;
+const READY_TITLE = `Revela todo o campo de batalha, incluindo unidades inimigas, por ${SCAN_TICKS / TICKS_PER_SECOND} s. Exploração permanente, minas ocultas e créditos inimigos não mudam; Artilharia ainda precisa de observador.`;
 
 function game(): { state: GameState; hq: number } {
   const state = createGame();
@@ -56,7 +56,7 @@ describe("map scan button view", () => {
     expect(scanButtonView(poor.state, poor.hq, false, true)).toMatchObject({
       disabled: true,
       status: `◆ ${SCAN_COST}`,
-      title: "Not enough credits.",
+      title: "Créditos insuficientes.",
     });
 
     const queued = game();
@@ -72,14 +72,14 @@ describe("map scan button view", () => {
     ).toBe(true);
     expect(scanButtonView(queued.state, queued.hq, false, true)).toMatchObject({
       disabled: true,
-      title: "Not enough credits.",
+      title: "Créditos insuficientes.",
     });
 
     const ended = game();
     ended.state.outcome = "red";
     expect(scanButtonView(ended.state, ended.hq, false, true)).toMatchObject({
       disabled: true,
-      title: "The match has ended.",
+      title: "A partida terminou.",
     });
   });
 
@@ -90,14 +90,14 @@ describe("map scan button view", () => {
       hidden: false,
       disabled: true,
       status: "5 s",
-      title: "A map scan is already queued.",
+      title: "Já há uma varredura na fila.",
     });
 
     step(state);
     expect(scanButtonView(state, hq, false, true)).toMatchObject({
       disabled: true,
       status: "5 s",
-      title: "A map scan is already active.",
+      title: "Já há uma varredura ativa.",
     });
     advance(state, 79); // tick 80: 20 ticks left
     expect(scanButtonView(state, hq, false, true).status).toBe("1 s");
@@ -114,7 +114,7 @@ describe("map scan button view", () => {
     const { state, hq } = game();
     expect(scanButtonView(state, hq, true, true)).toMatchObject({
       disabled: true,
-      title: "Resume the match to scan.",
+      title: "Retome a partida para varrer.",
     });
     expect(scanButtonView(state, hq, false, false).disabled).toBe(true);
   });

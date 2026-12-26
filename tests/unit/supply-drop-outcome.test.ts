@@ -115,34 +115,34 @@ describe("supplyOutcomeText", () => {
     const state = createGame(7);
     expect(isExplored(state, 0, site.tileX, site.tileY)).toBe(false);
     expect(supplyOutcomeText(captured(1), observe(state, 0))).toBe(
-      "Supply crate claimed",
+      "Caixa de suprimentos resgatada",
     );
     state.explored[0][site.tileY * state.map.width + site.tileX] = 1;
     expect(supplyOutcomeText(captured(1), observe(state, 0))).toBe(
-      "Red captured the supply crate",
+      "Vermelho capturou a caixa de suprimentos",
     );
   });
 
   it("reports Blue's own capture and expiry whatever Blue has explored", () => {
     const state = createGame(7);
     expect(supplyOutcomeText(captured(0), observe(state, 0))).toBe(
-      `Supply captured: +${SUPPLY_DROP.reward}`,
+      `Suprimentos capturados: +${SUPPLY_DROP.reward}`,
     );
     expect(
       supplyOutcomeText(
         { kind: "expired", tick: EXPIRY + 1 },
         observe(state, 0),
       ),
-    ).toBe("Supply crate expired");
+    ).toBe("Caixa de suprimentos expirou");
     state.explored[0][site.tileY * state.map.width + site.tileX] = 1;
     expect(supplyOutcomeText(captured(0), observe(state, 0))).toBe(
-      `Supply captured: +${SUPPLY_DROP.reward}`,
+      `Suprimentos capturados: +${SUPPLY_DROP.reward}`,
     );
   });
 
   it.each([
-    [false, "Supply crate claimed"],
-    [true, "Red captured the supply crate"],
+    [false, "Caixa de suprimentos resgatada"],
+    [true, "Vermelho capturou a caixa de suprimentos"],
   ] as const)(
     "follows a real hidden Red capture (Blue scouted the site: %s)",
     (scouted, text) => {

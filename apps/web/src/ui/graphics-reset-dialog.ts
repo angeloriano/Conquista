@@ -17,7 +17,7 @@ function createDialog(): HTMLDialogElement {
   dialog.setAttribute("aria-describedby", "graphics-reset-note");
   dialog.innerHTML = `<h2 id="graphics-reset-title"></h2>
     <p id="graphics-reset-note"></p>
-    <button id="graphics-reload" type="button" class="primary-button" hidden>Reload the game</button>
+    <button id="graphics-reload" type="button" class="primary-button" hidden>Recarregar o jogo</button>
     <p id="graphics-reload-note" class="graphics-reset-status" role="status" aria-live="polite"></p>`;
   document.body.append(dialog);
   return dialog;
@@ -38,23 +38,24 @@ export function bindGraphicsReset(game: Phaser.Game): void {
   const show = (status: GraphicsStatus) => {
     if (status === "running") {
       dialog.close();
-      if (heldMatch) view.message = "Graphics restored. Press Space to resume.";
+      if (heldMatch)
+        view.message = "Gráficos restaurados. Pressione Espaço para continuar.";
       heldMatch = false;
       return;
     }
     const stalled = status === "stalled";
     title.textContent = stalled
-      ? "The graphics did not come back"
-      : "Graphics are restarting…";
+      ? "Os gráficos não retornaram"
+      : "Reiniciando gráficos…";
     note.textContent = stalled
       ? view.started && !view.replay
-        ? "The browser has not restored the graphics. Reload the game to continue. Your match is saved first, so after reloading choose Recover previous match."
-        : "The browser has not restored the graphics. Reload the game to continue."
+        ? "O sistema não restaurou os gráficos. Recarregue o jogo para continuar. Sua partida será salva antes; após recarregar, escolha Recuperar partida anterior."
+        : "O sistema não restaurou os gráficos. Recarregue o jogo para continuar."
       : heldMatch
-        ? "The browser reset the graphics. Your match is paused and stays paused until you resume it."
-        : "The browser reset the graphics. This usually takes a few seconds.";
+        ? "Os gráficos foram reiniciados. Sua partida está pausada e continuará pausada até você retomar."
+        : "Os gráficos foram reiniciados. Isso costuma levar alguns segundos.";
     reload.hidden = !stalled;
-    reload.textContent = "Reload the game";
+    reload.textContent = "Recarregar o jogo";
     reloadNote.textContent = "";
     unsavedReloadConfirmed = false;
     if (!dialog.open) dialog.showModal();
@@ -89,9 +90,9 @@ export function bindGraphicsReset(game: Phaser.Game): void {
       return;
     }
     unsavedReloadConfirmed = true;
-    reload.textContent = "Reload without saving";
+    reload.textContent = "Recarregar sem salvar";
     reloadNote.textContent =
-      "This match could not be saved (it may be a practice match, or recovery is in use in another tab). Reloading loses progress since the last checkpoint.";
+      "Não foi possível salvar esta partida (pode ser uma partida de treino ou a recuperação está em uso em outra janela). Recarregar perderá o progresso desde o último ponto de recuperação.";
   });
 
   game.renderer.on(Phaser.Renderer.Events.LOSE_WEBGL, () => graphics.lost());

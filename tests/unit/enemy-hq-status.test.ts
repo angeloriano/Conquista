@@ -29,7 +29,7 @@ describe("enemy HQ status in the objective panel", () => {
     const state = createGame();
     const status = enemyHqStatus(observe(state, 0));
     expect(status).toEqual({ kind: "unknown" });
-    expect(enemyHqText(status)).toBe("Not yet located");
+    expect(enemyHqText(status)).toBe("Não localizado");
     expect(enemyHqPercent(status)).toBeUndefined();
   });
 
@@ -62,7 +62,7 @@ describe("enemy HQ status in the objective panel", () => {
     const status = enemyHqStatus(observe(state, 0));
     expect(status).toMatchObject({ kind: "located", health: 1820 });
     expect(enemyHqText(status)).toBe(
-      `${(1820).toLocaleString()} / ${hq.maxHealth.toLocaleString()}`,
+      `${(1820).toLocaleString("pt-BR")} / ${hq.maxHealth.toLocaleString("pt-BR")}`,
     );
     expect(enemyHqPercent(status)).toBeCloseTo((1820 / hq.maxHealth) * 100, 1);
   });
@@ -146,7 +146,7 @@ describe("enemy HQ status in the objective panel", () => {
         maxHealth: redHq(state).maxHealth,
       });
       expect(enemyHqText(status)).toBe(
-        `Last seen ${redHq(state).maxHealth.toLocaleString()}`,
+        `Visto por último: ${redHq(state).maxHealth.toLocaleString("pt-BR")}`,
       );
       expect(enemyHqPercent(status)).toBe(100);
     });
@@ -161,7 +161,9 @@ describe("enemy HQ status in the objective panel", () => {
       redHq(state).health = 1;
       status = play(state, 1, status);
       expect(status).toMatchObject({ kind: "last-seen", health: 1820 });
-      expect(enemyHqText(status)).toBe(`Last seen ${(1820).toLocaleString()}`);
+      expect(enemyHqText(status)).toBe(
+        `Visto por último: ${(1820).toLocaleString("pt-BR")}`,
+      );
     });
 
     it("returns to the live value when the HQ is seen again", () => {

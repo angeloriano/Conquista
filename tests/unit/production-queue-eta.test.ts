@@ -78,9 +78,9 @@ describe("production queue estimates", () => {
 
   it("does not promise completion with a blocked exit", () => {
     expect(productionQueueStatuses(queue(0, 400, 200))).toEqual([
-      "Exit blocked",
-      "Waiting for exit",
-      "Waiting for exit",
+      "Saída bloqueada",
+      "Aguardando saída",
+      "Aguardando saída",
     ]);
     expect(productionQueueStatuses(queue(1, 400))).toEqual([
       "1s",
@@ -104,8 +104,8 @@ describe("production queue estimates", () => {
     );
     // A ship that is finished but has no free water tile holds the others.
     expect(productionQueueStatuses([ship(1, 0), ship(2, full)])).toEqual([
-      "Exit blocked",
-      "Waiting for exit",
+      "Saída bloqueada",
+      "Aguardando saída",
     ]);
   });
 });

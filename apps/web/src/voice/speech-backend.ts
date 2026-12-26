@@ -28,7 +28,7 @@ export function browserSpeech(
     speak(text, volume, done) {
       try {
         const utterance = new Speech(text);
-        utterance.lang = "en-US";
+        utterance.lang = "pt-BR";
         utterance.volume = volume;
         utterance.rate = 1.05;
         utterance.onend = done;

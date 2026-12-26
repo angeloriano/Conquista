@@ -102,7 +102,7 @@ export function stimButtonHit(x: number, y: number): boolean {
 export function stimSelected(): void {
   const ids = squad(view.state).map((e) => e.id);
   if (!ids.length) {
-    view.message = "Select your units to boost them.";
+    view.message = "Selecione suas unidades para aplicar estímulo.";
     return;
   }
   const command = { type: "combat-stim" as const, entityIds: ids };
@@ -117,6 +117,6 @@ export function stimSelected(): void {
   }
   const { count } = stimOffer();
   if (issue(command))
-    view.message = `Combat Stim: ${count} unit${count === 1 ? "" : "s"} fire faster for ${STIM_TICKS / TICKS_PER_SECOND} s.`;
+    view.message = `Estímulo de Combate: ${count} ${count === 1 ? "unidade atira" : "unidades atiram"} mais rápido por ${STIM_TICKS / TICKS_PER_SECOND} s.`;
   closeStimButton();
 }

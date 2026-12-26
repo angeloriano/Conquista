@@ -26,25 +26,26 @@ export function objectivesHintText(
   mode: GameMode,
   setting: StrategicObjectivesSetting,
 ): string {
-  if (mode === "survival") return "Disabled in Survival (wave defense mode).";
+  if (mode === "survival")
+    return "Desativado em Sobrevivência (modo de defesa por ondas).";
   if (battlefield === "copper-spring" || battlefield === "alpine-spring")
-    return "Not supported on compact 40×28 battlefields — playing classic rules.";
+    return "Não suportado em mapas compactos 40×28 — usando regras clássicas.";
   if (setting === "disabled")
-    return "Objectives disabled — classic HQ and expansion-anchor construction.";
+    return "Objetivos desativados — construção clássica ao redor do QG e âncoras.";
   if (battlefield === "tidal-reach")
-    return "1 central island beachhead objective active.";
+    return "1 objetivo de praia na ilha central ativo.";
   if (battlefield === "random")
-    return "Up to 3 deterministic objectives (falls back to classic rules if terrain cannot fit them).";
-  return "3 strategic objectives active on Verdant Divide (A–C).";
+    return "Até 3 objetivos determinísticos (volta às regras clássicas se o terreno não comportar).";
+  return "3 objetivos estratégicos ativos em Vale Verdejante (A–C).";
 }
 
 export const OBJECTIVES_CHOICE_MARKUP = `<div id="objectives-section" class="setup-section">
               <div class="setup-label-row">
-                <span id="objectives-group-label" class="setup-label">Strategic objectives</span>
+                <span id="objectives-group-label" class="setup-label">Objetivos estratégicos</span>
                 <div class="setting-choices" role="group" aria-labelledby="objectives-group-label">
-                  <button id="objectives-recommended" type="button" class="difficulty-choice" data-objectives-setting="recommended" aria-pressed="true" title="Use the battlefield and mode default.">Recommended</button>
-                  <button id="objectives-enabled" type="button" class="difficulty-choice" data-objectives-setting="enabled" aria-pressed="false" title="Enable strategic objectives when supported by the battlefield.">Enabled</button>
-                  <button id="objectives-disabled" type="button" class="difficulty-choice" data-objectives-setting="disabled" aria-pressed="false" title="Play without strategic objectives using classic expansion anchors.">Disabled</button>
+                  <button id="objectives-recommended" type="button" class="difficulty-choice" data-objectives-setting="recommended" aria-pressed="true" title="Usar o padrão do mapa e modo.">Recomendado</button>
+                  <button id="objectives-enabled" type="button" class="difficulty-choice" data-objectives-setting="enabled" aria-pressed="false" title="Ativar objetivos estratégicos quando suportado pelo mapa.">Ativado</button>
+                  <button id="objectives-disabled" type="button" class="difficulty-choice" data-objectives-setting="disabled" aria-pressed="false" title="Jogar sem objetivos estratégicos usando âncoras clássicas.">Desativado</button>
                 </div>
               </div>
               <p id="objectives-hint" class="setup-hint"></p>

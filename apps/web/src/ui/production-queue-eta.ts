@@ -11,10 +11,10 @@ export function productionQueueStatuses(
   let remainingTicks = 0;
   let exitBlocked = false;
   return items.map((item, index) => {
-    if (exitBlocked) return "Waiting for exit";
+    if (exitBlocked) return "Aguardando saída";
     if (index === 0 && item.remaining === 0) {
       exitBlocked = true;
-      return "Exit blocked";
+      return "Saída bloqueada";
     }
     remainingTicks += index === 0 || item.started ? item.remaining : item.total;
     return `${Math.ceil(remainingTicks / TICKS_PER_SECOND)}s`;

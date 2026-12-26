@@ -66,7 +66,7 @@ describe("event feed and fog of war, with live sight", () => {
     expect(feed.visible(state.tick)).toMatchObject([
       {
         kind: "enemy-destroyed",
-        text: "Enemy Sentinel destroyed",
+        text: "Sentinela inimiga destruída",
         at: { x: enemy.x, y: enemy.y },
       },
     ]);

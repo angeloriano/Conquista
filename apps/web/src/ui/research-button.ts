@@ -12,6 +12,7 @@ import {
 } from "@bac/simulation";
 import { issue, view } from "../game/session";
 import { $ } from "./dom";
+import { translateReasonPt, upgradeNamePt } from "../i18n/pt-br";
 
 const WEAPONS = UPGRADES["sentinel-weapons"];
 const EFFICIENCY = UPGRADES["production-efficiency"];
@@ -19,9 +20,9 @@ const BONUS = WEAPONS.damageBonus;
 const BASE = DEFINITIONS.soldier.weapon!.damage;
 const READY_TITLES: Record<UpgradeKind, string> = {
   fortification:
-    "Headquarters gains 600 maximum and current health once, preserving missing health (1000/2400 becomes 1600/3000). Research takes 30 s alongside production. Bought once; no refund.",
-  "sentinel-weapons": `Sentinels and Shielded Sentinels deal +${BONUS} damage per shot (${BASE} → ${BASE + BONUS}). Researches in ${WEAPONS.researchTicks / TICKS_PER_SECOND} s alongside production. Bought once; no refund.`,
-  "production-efficiency": `New headquarters jobs take ${100 - EFFICIENCY.productionDurationPercent!}% less time, rounded up to a whole tick. Waiting jobs benefit when they start. Running jobs keep their timing. Researches in ${EFFICIENCY.researchTicks / TICKS_PER_SECOND} s alongside production. Bought once, with no refund.`,
+    "O Quartel-General ganha 600 de vida máxima e atual uma vez, preservando o dano sofrido (1000/2400 vira 1600/3000). Pesquisa leva 30 s em paralelo com a produção. Compra única; sem reembolso.",
+  "sentinel-weapons": `Sentinelas e Sentinelas Blindados causam +${BONUS} de dano por disparo (${BASE} → ${BASE + BONUS}). Pesquisa em ${WEAPONS.researchTicks / TICKS_PER_SECOND} s em paralelo com a produção. Compra única; sem reembolso.`,
+  "production-efficiency": `Novas ordens do Quartel-General levam ${100 - EFFICIENCY.productionDurationPercent!}% menos tempo. Ordens na fila aproveitam quando iniciarem. Pesquisa em ${EFFICIENCY.researchTicks / TICKS_PER_SECOND} s em paralelo. Compra única; sem reembolso.`,
 };
 
 export interface ResearchButtonView {
@@ -53,7 +54,7 @@ export function researchButtonView(
     (c) => c.type === "research" && c.playerId === 0 && c.upgrade === upgrade,
   );
   const status = researchComplete(state, 0, upgrade)
-    ? "Researched"
+    ? "Pesquisado"
     : readyTick !== undefined
       ? `${Math.ceil(researchRemaining(state, 0, upgrade) / TICKS_PER_SECOND)} s`
       : pending
@@ -66,9 +67,9 @@ export function researchButtonView(
     // Pausing only blocks research that could otherwise start; a reason such
     // as "already researched" stays more useful than asking to resume.
     title: !check.ok
-      ? check.reason
+      ? translateReasonPt(check.reason)
       : paused
-        ? "Resume the match to research."
+        ? "Retome a partida para pesquisar."
         : READY_TITLES[upgrade],
   };
 }
@@ -79,11 +80,10 @@ const UPGRADE_ART = `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 42
 export function researchButton(): string {
   return UPGRADE_KINDS.map((upgrade) => {
     const definition = UPGRADES[upgrade];
+    const name = upgradeNamePt(upgrade);
     const label =
-      definition.damageBonus > 0
-        ? `${definition.name} +${definition.damageBonus}`
-        : definition.name;
-    return `<button id="research-${upgrade}" class="production-button" hidden><span class="unit-symbol" aria-hidden="true">${UPGRADE_ART}</span><strong>${label}</strong><span class="unit-meta"><span id="research-${upgrade}-status" class="unit-cost">◆ ${definition.cost}</span><span class="unit-time">${definition.researchTicks / TICKS_PER_SECOND} sec</span></span></button>`;
+      definition.damageBonus > 0 ? `${name} +${definition.damageBonus}` : name;
+    return `<button id="research-${upgrade}" class="production-button" hidden><span class="unit-symbol" aria-hidden="true">${UPGRADE_ART}</span><strong>${label}</strong><span class="unit-meta"><span id="research-${upgrade}-status" class="unit-cost">◆ ${definition.cost}</span><span class="unit-time">${definition.researchTicks / TICKS_PER_SECOND} s</span></span></button>`;
   }).join("");
 }
 
@@ -92,7 +92,7 @@ export function bindResearchButton(): void {
     $(`research-${upgrade}`).addEventListener("click", () => {
       const hq = headquarters(view.state, 0);
       if (hq && issue({ type: "research", headquartersId: hq.id, upgrade }))
-        view.message = `${UPGRADES[upgrade].name} research started.`;
+        view.message = `Pesquisa "${upgradeNamePt(upgrade)}" iniciada.`;
     });
 }
 
@@ -109,8 +109,8 @@ export function updateResearchButton(): void {
       if (!observed.complete.has(upgrade))
         view.message =
           upgrade === "fortification"
-            ? `Fortification complete. Headquarters gained ${UPGRADES.fortification.headquartersHealthBonus} maximum and current health once, preserving missing health.`
-            : `${UPGRADES[upgrade].name} research complete.`;
+            ? `Fortificação concluída. Quartel-General ganhou +${UPGRADES.fortification.headquartersHealthBonus} de vida máxima e atual.`
+            : `Pesquisa "${upgradeNamePt(upgrade)}" concluída.`;
   observed = { state: view.state, complete };
   for (const upgrade of UPGRADE_KINDS) {
     const button = $<HTMLButtonElement>(`research-${upgrade}`);

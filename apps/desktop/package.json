@@ -1,0 +1,21 @@
+{
+  "name": "@conquista/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Native PC desktop client for Conquista (powered by Branch & Conquer upstream).",
+  "main": "dist/main.cjs",
+  "scripts": {
+    "build:main": "node scripts/build-main.mjs",
+    "prepare:web": "node scripts/prepare-web.mjs",
+    "generate:icon": "node scripts/generate-icon.mjs",
+    "dev": "pnpm --filter @bac/web build && pnpm build:main && electron .",
+    "package": "pnpm --filter @bac/web build && pnpm generate:icon && pnpm build:main && pnpm prepare:web && electron-builder --win portable nsis --config electron-builder.json",
+    "package:portable": "pnpm --filter @bac/web build && pnpm generate:icon && pnpm build:main && pnpm prepare:web && electron-builder --win portable --config electron-builder.json"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "esbuild": "0.28.2"
+  }
+}

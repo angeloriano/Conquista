@@ -11,7 +11,7 @@ import { keyShortcuts } from "./key-hint";
 import { CLEAR_OBSTACLE_ART, orderHotkey, orderSymbol } from "./order-art";
 
 export function clearObstacleButton(): string {
-  return `<button id="clear-obstacle" class="production-button order-tile" type="button" aria-pressed="false"${keyShortcuts("C")} hidden>${orderHotkey("C")}${orderSymbol(CLEAR_OBSTACLE_ART)}<strong>Clear obstacle</strong><span class="unit-meta"><span class="unit-time">Bulldoze</span></span></button>`;
+  return `<button id="clear-obstacle" class="production-button order-tile" type="button" aria-pressed="false"${keyShortcuts("C")} hidden>${orderHotkey("C")}${orderSymbol(CLEAR_OBSTACLE_ART)}<strong>Limpar obstáculo</strong><span class="unit-meta"><span class="unit-time">Abrir rota</span></span></button>`;
 }
 
 export function bindClearObstacleButton(): void {
@@ -25,7 +25,7 @@ export function updateClearObstacleButton(selected: Entity[]): void {
   );
   if (!hasBulldozer && targetingClearObstacle()) {
     cancelClearObstacle();
-    view.message = "Clear obstacle cancelled.";
+    view.message = "Limpeza de obstáculo cancelada.";
   }
   const targeting = targetingClearObstacle();
   button.hidden = !hasBulldozer;
@@ -35,7 +35,7 @@ export function updateClearObstacleButton(selected: Entity[]): void {
   button.disabled =
     !view.started || view.paused || view.state.outcome !== "playing";
   button.title = view.paused
-    ? "Resume the match to clear an obstacle."
-    : "Choose a rock obstacle or enemy trench to clear (or right-click it directly).";
+    ? "Retome a partida para limpar um obstáculo."
+    : "Escolha uma rocha ou trincheira inimiga para remover (ou clique direito nela diretamente).";
   button.setAttribute("aria-description", button.title);
 }

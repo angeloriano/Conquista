@@ -11,17 +11,17 @@ import type { RecoveryControls } from "./recovery-ui";
  */
 export function crashDialog(): string {
   return `<dialog id="crash-dialog" class="crash-dialog" closedby="none" aria-labelledby="crash-title" aria-describedby="crash-summary">
-    <h2 id="crash-title">The match stopped because of an error</h2>
+    <h2 id="crash-title">A partida foi interrompida por um erro</h2>
     <p id="crash-summary"></p>
     <p id="crash-checkpoint" class="crash-checkpoint"></p>
     <p class="crash-error"><code id="crash-message"></code></p>
     <div class="crash-actions">
-      <button id="crash-recover" type="button" class="primary-button">Load last checkpoint</button>
-      <button id="crash-menu" type="button" class="secondary-button">Return to main menu</button>
+      <button id="crash-recover" type="button" class="primary-button">Carregar último ponto de recuperação</button>
+      <button id="crash-menu" type="button" class="secondary-button">Voltar ao menu principal</button>
     </div>
     <div class="crash-support">
-      <button id="crash-diagnostics" type="button" class="text-button">Download diagnostics</button>
-      <a id="crash-report" href="#" target="_blank" rel="noopener noreferrer">Report a bug</a>
+      <button id="crash-diagnostics" type="button" class="text-button">Baixar diagnóstico</button>
+      <a id="crash-report" href="#" target="_blank" rel="noopener noreferrer">Reportar um erro</a>
     </div>
     <p id="crash-note" class="crash-note" role="status" aria-live="polite"></p>
   </dialog>`;
@@ -57,12 +57,12 @@ export function bindCrashDialog({
   const show = (report: CrashReport) => {
     const checkpoint = checkpointApplies() ? recovery.summary() : null;
     $("crash-summary").textContent = view.started
-      ? "The game hit an unexpected problem and paused the match so nothing else goes wrong. Your progress since the last automatic checkpoint may be lost."
-      : "The game hit an unexpected problem. Return to the main menu to keep playing.";
+      ? "O jogo encontrou um problema inesperado e pausou a partida para evitar mais falhas. O progresso desde o último ponto automático pode ter sido perdido."
+      : "O jogo encontrou um problema inesperado. Volte ao menu principal para continuar jogando.";
     $("crash-checkpoint").textContent = checkpoint
-      ? `Last automatic checkpoint: ${checkpoint}.`
+      ? `Último ponto de recuperação automático: ${checkpoint}.`
       : checkpointApplies()
-        ? "No usable automatic checkpoint is available for this match."
+        ? "Nenhum ponto automático utilizável está disponível para esta partida."
         : "";
     $("crash-message").textContent = `${report.name}: ${report.message}`;
     $<HTMLAnchorElement>("crash-report").href = bugReportUrl(report);
@@ -79,19 +79,19 @@ export function bindCrashDialog({
     if (busy) return;
     busy = true;
     recover.disabled = menu.disabled = true;
-    note.textContent = "Loading the checkpoint…";
+    note.textContent = "Carregando ponto de recuperação…";
     try {
       // The crashed session gives up its claim before the checkpoint loads.
       const failure = await recovery.recover();
       if (failure) {
-        note.textContent = `${failure} Return to the main menu instead.`;
+        note.textContent = `${failure} Volte ao menu principal.`;
         return;
       }
       crashGuard.clear();
       dialog.close();
     } catch {
       note.textContent =
-        "The checkpoint could not be loaded. Return to the main menu instead.";
+        "Não foi possível carregar o ponto de recuperação. Volte ao menu principal.";
     } finally {
       busy = false;
       recover.disabled = menu.disabled = false;

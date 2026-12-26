@@ -51,14 +51,14 @@ export function updateObjectiveStrip(state: GameState): void {
     btn.dataset.phase = phase;
     btn.title = `${spec.label} · ${spec.name} (${
       phase === "contested"
-        ? "Contested"
+        ? "Disputado"
         : obj.owner === 0
-          ? "Blue controlled"
+          ? "Controlado por Azul"
           : obj.owner === 1
-            ? "Red controlled"
+            ? "Controlado por Vermelho"
             : phase === "capturing"
-              ? `Capturing ${pct}%`
-              : "Neutral"
+              ? `Capturando ${pct}%`
+              : "Neutro"
     })`;
     btn.setAttribute("aria-label", btn.title);
 

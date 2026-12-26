@@ -3,10 +3,11 @@ import { validateCommand } from "@bac/simulation";
 import { issue, view } from "../game/session";
 import { $ } from "./dom";
 import { orderSymbol, REARM_ART } from "./order-art";
+import { translateReasonPt } from "../i18n/pt-br";
 
 /** Sends the selected UAVs home to rearm before they run out (#589). */
 export function rearmButton(): string {
-  return `<button id="rearm" class="production-button order-tile" type="button" hidden disabled>${orderSymbol(REARM_ART)}<strong>Rearm</strong><span class="unit-meta"><span id="rearm-detail" class="unit-time"></span></span></button>`;
+  return `<button id="rearm" class="production-button order-tile" type="button" hidden disabled>${orderSymbol(REARM_ART)}<strong>Recarregar</strong><span class="unit-meta"><span id="rearm-detail" class="unit-time"></span></span></button>`;
 }
 
 const uavIds = () =>
@@ -32,12 +33,17 @@ export function updateRearmButton(selected: readonly Entity[]): void {
     tick: view.state.tick,
     entityIds: uavs.map((e) => e.id),
   });
-  const reason = view.paused ? "Match paused" : result.ok ? "" : result.reason;
+  const reason = view.paused
+    ? "Partida pausada"
+    : result.ok
+      ? ""
+      : translateReasonPt(result.reason);
   const left = uavs.reduce((sum, e) => sum + e.uav!.munitions, 0);
-  const detail = reason || `${left} munitions left`;
+  const detail = reason || `${left} munições`;
   button.disabled = !view.started || !!reason;
   button.title =
-    reason || "Fly home to the headquarters, rearm to a full load and return.";
+    reason ||
+    "Voar de volta ao Quartel-General, recarregar toda a munição e retornar.";
   const label = $("rearm-detail");
   if (label.textContent !== detail) label.textContent = detail;
 }

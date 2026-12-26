@@ -13,7 +13,7 @@ import type { EnemyHqStatus } from "./enemy-hq-status";
  * naval and the laboratory have different goals.
  */
 export function nextStepsPanel(): string {
-  return `<section id="next-steps" class="next-steps" aria-labelledby="next-steps-heading" hidden><div class="next-steps-heading"><h2 id="next-steps-heading">NEXT STEP</h2><span id="next-steps-progress" class="next-steps-progress"></span><button id="hide-next-steps" type="button" class="next-steps-hide" title="Hide next steps (turn back on in Settings)" aria-label="Hide next steps">×</button></div><p id="next-steps-cue" class="next-steps-cue"><strong id="next-steps-label"></strong> <span id="next-steps-detail"></span></p></section><span id="next-steps-announce" class="next-steps-announce" role="status" aria-live="polite"></span>`;
+  return `<section id="next-steps" class="next-steps" aria-labelledby="next-steps-heading" hidden><div class="next-steps-heading"><h2 id="next-steps-heading">PRÓXIMO PASSO</h2><span id="next-steps-progress" class="next-steps-progress"></span><button id="hide-next-steps" type="button" class="next-steps-hide" title="Ocultar próximos passos (reative em Configurações)" aria-label="Ocultar próximos passos">×</button></div><p id="next-steps-cue" class="next-steps-cue"><strong id="next-steps-label"></strong> <span id="next-steps-detail"></span></p></section><span id="next-steps-announce" class="next-steps-announce" role="status" aria-live="polite"></span>`;
 }
 
 export function bindNextStepsPanel(): void {
@@ -47,7 +47,7 @@ function announce(step: NextStep | null): void {
   if (id === announced) return;
   announced = id;
   $("next-steps-announce").textContent = step
-    ? `Next step: ${step.label}. ${step.detail}`
+    ? `Próximo passo: ${step.label}. ${step.detail}`
     : "";
 }
 
@@ -79,7 +79,7 @@ export function updateNextStepsPanel(
     return;
   }
   const done = steps.filter((step) => step.done).length;
-  const progress = `${done}/${steps.length} done`;
+  const progress = `${done}/${steps.length} feitos`;
   const key = `${current.id}|${current.detail}|${progress}`;
   if (key === shown) return;
   shown = key;

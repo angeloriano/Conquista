@@ -14,11 +14,11 @@ import {
 } from "../../packages/simulation/src/index";
 import { describeOrder } from "../../apps/web/src/ui/labels";
 
-const ON_THE_WAY = `Slipping into the enemy Refinery · steals ${THIEF_STEAL_PERCENT}% of their credits, up to ${THIEF_STEAL_CAP} · waits if they have none`;
+const ON_THE_WAY = `Infiltrando Refinaria inimiga · rouba ${THIEF_STEAL_PERCENT}% dos créditos (até ${THIEF_STEAL_CAP}) · aguarda se vazia`;
 const WAITING =
-  "Waiting beside the enemy Refinery · steals as soon as there are credits to take";
+  "Aguardando ao lado da Refinaria inimiga · roubará assim que houver créditos";
 const CURTAIN =
-  "Waiting beside the enemy Refinery · the Iron Curtain protects it";
+  "Aguardando ao lado da Refinaria inimiga · protegida pela Cortina de Ferro";
 
 /**
  * A blue Thief ordered into a completed red Refinery, `gap` from its edge
@@ -48,7 +48,7 @@ test("a Thief under an infiltrate order says what it will take (#830)", () => {
   thief.order = { type: "infiltrate", refineryId: 1 };
   expect(describeOrder(thief, state)).toBe(ON_THE_WAY);
   expect(describeOrder(thief, state)).toContain("40%");
-  expect(describeOrder(thief, state)).toContain("up to 400");
+  expect(describeOrder(thief, state)).toContain("até 400");
 });
 
 test("a Thief still on its way keeps the infiltrate text (#867)", () => {
@@ -80,7 +80,9 @@ test("the waiting text ends with the order or the target (#867)", () => {
   // Order replaced.
   const other = scene(600);
   other.thief.order = { type: "idle" };
-  expect(describeOrder(other.thief, other.state)).not.toContain("Waiting");
+  expect(describeOrder(other.thief, other.state)).not.toContain(
+    "Aguardando ao lado",
+  );
 });
 
 test("the panel and the simulation agree on where the Thief arrives (#867)", () => {

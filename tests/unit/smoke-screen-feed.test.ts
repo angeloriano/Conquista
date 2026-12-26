@@ -37,7 +37,7 @@ function feedAfter(owner: PlayerId) {
 
 describe("Smoke Screens on the player's screen", () => {
   it("adds one feed line for the player's own cloud and one for the enemy's", () => {
-    expect(feedAfter(0)).toEqual(["Smoke Screen laid"]);
-    expect(feedAfter(1)).toEqual(["Enemy Smoke Screen laid"]);
+    expect(feedAfter(0)).toEqual(["Cortina de Fumaça lançada"]);
+    expect(feedAfter(1)).toEqual(["Cortina de Fumaça inimiga lançada"]);
   });
 });

@@ -291,7 +291,7 @@ test("the wordmark yields below 1366 px; below 1024 px the hint and its toggle h
 }) => {
   const hint = await startAt(page, "skirmish", 1366, 768);
   // The logo is the crest plus the wordmark (#760); the old "B" mark is gone.
-  const home = page.getByRole("link", { name: "Branch and Conquer home" });
+  const home = page.getByRole("link", { name: "Conquista home" });
   const crest = page.locator(".brand .brand-crest");
   const wordmark = page.locator(".brand .brand-wordmark");
   const toggle = page.locator("#toggle-control-hint");

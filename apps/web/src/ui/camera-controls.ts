@@ -15,13 +15,13 @@ const ICON_FOLLOW = `<svg viewBox="0 0 16 16" width="13" height="13" fill="none"
 const ICON_PAN = `<svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="pan-palm" d="M5 8.5V3.8a1 1 0 0 1 2 0V7.5M7 7V2.8a1 1 0 0 1 2 0V7M9 7V3.6a1 1 0 0 1 2 0V8M11 8V5.6a1 1 0 0 1 2 0v4.2a4.7 4.7 0 0 1-4.7 4.7h-.6a4.2 4.2 0 0 1-3.4-1.8L2.6 9.9a1 1 0 0 1 1.5-1.3L5 9.6"/></svg>`;
 
 export function cameraControlsMarkup(): string {
-  return `<div id="camera-controls" class="camera-controls" role="group" aria-label="Camera controls" hidden>
-    <button id="zoom-out" type="button" aria-label="Zoom out" title="Zoom out around the center of the view" aria-disabled="true">${ICON_ZOOM_OUT}</button>
-    <output id="zoom-level" aria-label="Zoom level" aria-live="polite" aria-atomic="true">100%</output>
-    <button id="zoom-in" type="button" aria-label="Zoom in" title="Zoom in around the center of the view" aria-disabled="true">${ICON_ZOOM_IN}</button>
-    <button id="fit-map" class="fit-map" type="button" aria-label="Fit map" title="Show the entire battlefield">${ICON_FIT_MAP}</button>
-    <button id="follow-unit" class="follow-unit" type="button" aria-label="Follow unit" aria-pressed="false" aria-disabled="true" title="Keep one selected unit in view">${ICON_FOLLOW}</button>
-    <button id="pan-mode" class="pan-mode" type="button" aria-label="Pan mode" aria-pressed="false" title="Pan mode: drag the battlefield with the left button (Esc to exit)">${ICON_PAN}</button>
+  return `<div id="camera-controls" class="camera-controls" role="group" aria-label="Controles da câmera" hidden>
+    <button id="zoom-out" type="button" aria-label="Afastar zoom" title="Afastar zoom ao redor do centro da visão" aria-disabled="true">${ICON_ZOOM_OUT}</button>
+    <output id="zoom-level" aria-label="Nível de zoom" aria-live="polite" aria-atomic="true">100%</output>
+    <button id="zoom-in" type="button" aria-label="Aproximar zoom" title="Aproximar zoom ao redor do centro da visão" aria-disabled="true">${ICON_ZOOM_IN}</button>
+    <button id="fit-map" class="fit-map" type="button" aria-label="Ajustar mapa" title="Mostrar todo o campo de batalha">${ICON_FIT_MAP}</button>
+    <button id="follow-unit" class="follow-unit" type="button" aria-label="Seguir unidade" aria-pressed="false" aria-disabled="true" title="Manter uma unidade selecionada na visão">${ICON_FOLLOW}</button>
+    <button id="pan-mode" class="pan-mode" type="button" aria-label="Modo mover câmera" aria-pressed="false" title="Modo mover câmera: arraste o campo com o botão esquerdo (Esc para sair)">${ICON_PAN}</button>
   </div>`;
 }
 
@@ -61,8 +61,8 @@ export class CameraControls {
     this.pan.addEventListener("click", () => {
       if (!this.activeCamera()) return;
       view.message = togglePanMode()
-        ? "Pan mode: drag the battlefield with the left button. Esc exits."
-        : "Pan mode off.";
+        ? "Modo mover câmera: arraste o campo com o botão esquerdo. Esc sai."
+        : "Modo mover câmera desativado.";
       this.update();
     });
     this.update();

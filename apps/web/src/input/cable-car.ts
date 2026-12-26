@@ -26,7 +26,7 @@ export function handleCableCarClick(at: Point, units: Entity[]): boolean {
   if (station === undefined) return false;
   const infantry = units.filter(canRideCableCar);
   if (infantry.length === 0) {
-    view.message = "Only infantry can board the cable car.";
+    view.message = "Apenas infantaria pode embarcar no teleférico.";
     return true;
   }
 
@@ -39,7 +39,7 @@ export function handleCableCarClick(at: Point, units: Entity[]): boolean {
   )
     view.message =
       infantry.length > CABLE_CAR_CAPACITY
-        ? "Four selected infantry are heading to the cable car."
-        : "Infantry are heading to the cable car.";
+        ? "Quatro soldados selecionados estão indo ao teleférico."
+        : "Infantaria indo ao teleférico.";
   return true;
 }

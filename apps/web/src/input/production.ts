@@ -1,5 +1,5 @@
 import type { Entity, UnitKind } from "@bac/shared";
-import { DEFINITIONS } from "@bac/content";
+import { entityNamePt, entityPluralPt } from "../i18n/pt-br";
 import { headquarters } from "@bac/simulation";
 import { sound } from "../audio";
 import { view, issue, refuse } from "../game/session";
@@ -67,14 +67,14 @@ export function produceUnits(kind: UnitKind, requested: number): number {
   }
   if (queued > 0) {
     sound("purchase");
-    const name = DEFINITIONS[kind].name;
-    const label = queued === 1 ? name : `${queued} ${name}s`;
+    const label =
+      queued === 1 ? entityNamePt(kind) : `${queued} ${entityPluralPt(kind)}`;
     view.message =
       targetCount > 1 && queued < targetCount && stopReason
-        ? `Queued ${label} (${stopReason.replace(/\.$/, "")}).`
+        ? `Na fila: ${label} (${stopReason.replace(/\.$/, "")}).`
         : targetCount > 1
-          ? `Queued ${label}.`
-          : "Order acknowledged.";
+          ? `Na fila: ${label}.`
+          : "Ordem confirmada.";
   } else if (stopReason) {
     sound("error");
   }

@@ -65,7 +65,7 @@ describe("latest alert (#641)", () => {
     feed.attack({ x: 9000, y: 9000, kind: "tank", health: 50 }, 20);
     expect(latestAlert(feed.history(), 30)).toMatchObject({
       kind: "under-attack",
-      text: "Tank under attack",
+      text: "Tanque sob ataque",
       at: { x: 9000, y: 9000 },
     });
   });

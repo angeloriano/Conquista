@@ -46,8 +46,8 @@ export function markDividerHintSeen(
 /** The divider's permanent description and its once-only visual hint. */
 export function dividerHintMarkup(): string {
   return (
-    `<span id="sidebar-divider-help" hidden>Drag, or press the Left and Right arrow keys to resize the command panel. Hold Shift for bigger steps. Home or a double-click restores the default width.</span>` +
-    `<span id="sidebar-divider-hint" class="sidebar-divider-hint" aria-hidden="true" hidden>Drag or <kbd>←</kbd><kbd>→</kbd> to resize · <kbd>Home</kbd> resets</span>`
+    `<span id="sidebar-divider-help" hidden>Arraste ou pressione as setas Esquerda e Direita para redimensionar o painel de comando. Segure Shift para passos maiores. Home ou clique duplo restaura a largura padrão.</span>` +
+    `<span id="sidebar-divider-hint" class="sidebar-divider-hint" aria-hidden="true" hidden>Arraste ou <kbd>←</kbd><kbd>→</kbd> para redimensionar · <kbd>Home</kbd> restaura</span>`
   );
 }
 

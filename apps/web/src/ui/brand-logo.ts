@@ -1,5 +1,5 @@
 /**
- * Tactical Branch & Conquer emblem: an armored hex-shield framing a branching
+ * Tactical Conquista emblem: an armored hex-shield framing a branching
  * command chevron converging into an upward tactical spearhead.
  */
 const BRAND_CREST_SVG = `<svg class="brand-crest" viewBox="0 0 40 40" aria-hidden="true">
@@ -24,10 +24,10 @@ const BRAND_CREST_SVG = `<svg class="brand-crest" viewBox="0 0 40 40" aria-hidde
 
 /** Compact horizontal lockup used in the 48px match top bar. */
 export function topbarBrand(): string {
-  return `<a class="brand" href="/" aria-label="Branch and Conquer home">${BRAND_CREST_SVG}<span class="brand-wordmark">BRANCH <i>&amp;</i> CONQUER</span></a>`;
+  return `<a class="brand" href="/" aria-label="Início do Conquista">${BRAND_CREST_SVG}<span class="brand-wordmark">CONQUISTA</span></a>`;
 }
 
 /** Full tactical lockup used in the Start Screen header. */
 export function startScreenBrand(): string {
-  return `<div class="start-brand">${BRAND_CREST_SVG}<div class="start-brand-text"><span class="start-brand-title">BRANCH <i>&amp;</i> CONQUER</span><span class="start-brand-sub">REAL-TIME STRATEGY</span></div></div>`;
+  return `<div class="start-brand">${BRAND_CREST_SVG}<div class="start-brand-text"><span class="start-brand-title">CONQUISTA</span><span class="start-brand-sub">ESTRATÉGIA EM TEMPO REAL</span></div></div>`;
 }

@@ -48,7 +48,9 @@ describe("the screen after a capture", () => {
     const lines = feed
       .visible(state.tick)
       .filter((l) => l.kind === "building-captured");
-    expect(lines.map((l) => l.text)).toEqual(["Turret captured by the enemy"]);
+    expect(lines.map((l) => l.text)).toEqual([
+      "Torreta capturada pelo inimigo",
+    ]);
   });
 
   it("tells the player they captured an enemy building", () => {
@@ -56,7 +58,7 @@ describe("the screen after a capture", () => {
     const lines = feed
       .visible(state.tick)
       .filter((l) => l.kind === "building-captured");
-    expect(lines.map((l) => l.text)).toEqual(["Enemy Turret captured"]);
+    expect(lines.map((l) => l.text)).toEqual(["Torreta inimiga capturada"]);
   });
 
   it("adds no line for a building the player had never seen before the capture", () => {

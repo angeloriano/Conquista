@@ -12,7 +12,7 @@ import { $ } from "./dom";
 import { AMBUSH_ART, CANCEL_AMBUSH_ART, orderSymbol } from "./order-art";
 
 export function ambushButtons(): string {
-  return `<button id="set-ambush" class="production-button order-tile" type="button" aria-pressed="false" hidden>${orderSymbol(AMBUSH_ART)}<strong>Set ambush</strong><span class="unit-meta"><span class="unit-time">Trap</span></span></button><button id="cancel-ambush" class="production-button order-tile" type="button" hidden>${orderSymbol(CANCEL_AMBUSH_ART)}<strong>Cancel ambush</strong><span class="unit-meta"><span class="unit-time">Stand down</span></span></button>`;
+  return `<button id="set-ambush" class="production-button order-tile" type="button" aria-pressed="false" hidden>${orderSymbol(AMBUSH_ART)}<strong>Armar emboscada</strong><span class="unit-meta"><span class="unit-time">Armadilha</span></span></button><button id="cancel-ambush" class="production-button order-tile" type="button" hidden>${orderSymbol(CANCEL_AMBUSH_ART)}<strong>Cancelar emboscada</strong><span class="unit-meta"><span class="unit-time">Recuar</span></span></button>`;
 }
 
 export function bindAmbushButtons(): void {
@@ -40,7 +40,7 @@ export function updateAmbushPanel(selected: Entity[]): void {
   set.setAttribute("aria-pressed", String(targetingAmbush()));
   set.classList.toggle("active", targetingAmbush());
   set.title =
-    "Hold position and fire until a visible legal enemy enters the two-tile zone. Each weapon keeps its normal range and cooldown.";
+    "Mantém posição e segura fogo até um inimigo visível entrar na zona de 2 blocos. Cada arma mantém seu alcance e recarga normais.";
   const cancel = $<HTMLButtonElement>("cancel-ambush");
   cancel.hidden = armed === 0;
   cancel.disabled = !active;
@@ -56,8 +56,8 @@ export function updateAmbushPanel(selected: Entity[]): void {
       ? "armed"
       : "triggered";
   status.textContent = targetingAmbush()
-    ? "Mark a two-tile zone · Esc / right click cancels"
+    ? "Marque uma zona de 2 blocos · Esc / clique direito cancela"
     : armed
-      ? `${armed} / ${eligible.length} armed · holding position and fire`
-      : "Ambush triggered · squad released";
+      ? `${armed} / ${eligible.length} armadas · mantendo posição e fogo`
+      : "Emboscada disparada · esquadrão liberado";
 }

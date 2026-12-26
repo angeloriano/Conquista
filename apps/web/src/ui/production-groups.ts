@@ -17,10 +17,10 @@ export interface ProductionGroup {
 }
 
 const GROUP_ORDER: readonly { id: ProductionGroupId; label: string }[] = [
-  { id: "infantry", label: "Infantry" },
-  { id: "vehicles", label: "Vehicles & Siege" },
-  { id: "support", label: "Support & Economy" },
-  { id: "ships", label: "Ships" },
+  { id: "infantry", label: "Infantaria" },
+  { id: "vehicles", label: "Veículos e Cerco" },
+  { id: "support", label: "Suporte e Economia" },
+  { id: "ships", label: "Embarcações" },
 ];
 
 /** Classifies a trainable unit into its sidebar production category. */

@@ -1,5 +1,6 @@
 import { expect, it } from "vitest";
 import { droneCounterNames } from "../../apps/web/src/ui/drone-counters";
+import { entityNamePt } from "../../apps/web/src/i18n/pt-br";
 import { DEFINITIONS, tileCenter } from "../../packages/content/src";
 import type { EntityKind } from "../../packages/shared/src";
 import { createGame, spawnEntity } from "../../packages/simulation/src";
@@ -13,17 +14,17 @@ it("the manual's drone counters match the simulation for every ready kind", () =
     const entity = spawnEntity(state, kind, 0, tileCenter(12, 12));
     entity.construction = 0;
     entity.movedAt = 0;
-    if (interceptor(state, entity)) expected.push(DEFINITIONS[kind].name);
+    if (interceptor(state, entity)) expected.push(entityNamePt(kind));
   }
   expect(droneCounterNames()).toEqual(expected);
   expect(expected).toEqual(
     expect.arrayContaining([
-      "Shielded Sentinel",
-      "Flak Truck",
-      "Machine Gunner",
-      "Iron Dome",
+      "Sentinela Blindado",
+      "Caminhão Antiaéreo",
+      "Metralhador",
+      "Domo de Ferro",
     ]),
   );
-  expect(expected).not.toContain(DEFINITIONS.aircraft.name);
-  expect(expected).not.toContain(DEFINITIONS.tank.name);
+  expect(expected).not.toContain(entityNamePt("aircraft"));
+  expect(expected).not.toContain(entityNamePt("tank"));
 });

@@ -1,7 +1,6 @@
 import { RALLY_CATEGORIES } from "@bac/content";
 import type { Entity, RallyCategory } from "@bac/shared";
 import {
-  RALLY_LABELS,
   clearCategoryRally,
   targetingCategoryRally,
   toggleCategoryRally,
@@ -30,11 +29,16 @@ export function rallyFlagArt(category: RallyCategory, clear = false): string {
  * The headquarters' per-category rally buttons (#544): one to aim each
  * category's point and one to clear it, each with its flag as artwork.
  */
+const RALLY_LABELS_PT: Record<RallyCategory, string> = {
+  infantry: "Infantaria",
+  vehicles: "Veículos",
+};
+
 export function categoryRallyButtons(): string {
   return RALLY_CATEGORIES.map(
     (category) =>
-      `<button id="rally-${category}" class="production-button" type="button" aria-pressed="false" hidden><span class="unit-symbol" aria-hidden="true">${rallyFlagArt(category)}</span><strong>${RALLY_LABELS[category]} rally</strong><span class="unit-meta"><span id="rally-${category}-state" class="unit-time"></span></span></button>` +
-      `<button id="clear-rally-${category}" class="production-button" type="button" hidden><span class="unit-symbol" aria-hidden="true">${rallyFlagArt(category, true)}</span><strong>Clear ${RALLY_LABELS[category].toLowerCase()} rally</strong><span class="unit-meta"><span class="unit-time">Reset</span></span></button>`,
+      `<button id="rally-${category}" class="production-button" type="button" aria-pressed="false" hidden><span class="unit-symbol" aria-hidden="true">${rallyFlagArt(category)}</span><strong>Ponto: ${RALLY_LABELS_PT[category]}</strong><span class="unit-meta"><span id="rally-${category}-state" class="unit-time"></span></span></button>` +
+      `<button id="clear-rally-${category}" class="production-button" type="button" hidden><span class="unit-symbol" aria-hidden="true">${rallyFlagArt(category, true)}</span><strong>Limpar ${RALLY_LABELS_PT[category].toLowerCase()}</strong><span class="unit-meta"><span class="unit-time">Padrão</span></span></button>`,
   ).join("");
 }
 
@@ -50,8 +54,8 @@ export function bindCategoryRallyButtons(): void {
 }
 
 const DESCRIPTIONS: Record<RallyCategory, string> = {
-  infantry: "Sentinels and other foot soldiers",
-  vehicles: "Tanks, Artillery and Flak Trucks",
+  infantry: "Sentinelas e demais soldados a pé",
+  vehicles: "Tanques, Artilharias e Caminhões Antiaéreos",
 };
 
 export function updateCategoryRallyButtons(selected: readonly Entity[]): void {
@@ -71,17 +75,17 @@ export function updateCategoryRallyButtons(selected: readonly Entity[]): void {
     button.setAttribute("aria-pressed", String(active));
     button.classList.toggle("active", active);
     button.disabled = !playing && !active;
-    const state = set ? "Own point" : "Default";
+    const state = set ? "Próprio" : "Padrão";
     const label = $(`rally-${category}-state`);
     if (label.textContent !== state) label.textContent = state;
-    button.title = `${DESCRIPTIONS[category]} gather here. ${
+    button.title = `${DESCRIPTIONS[category]} reúnem-se aqui. ${
       set
-        ? "Click to move the point."
-        : "They use the default rally until you set one."
+        ? "Clique para mover o ponto."
+        : "Usam o ponto padrão até você definir outro."
     }`;
     clear.disabled = !set || !playing;
     clear.title = set
-      ? `${DESCRIPTIONS[category]} go to the default rally again.`
-      : "No point is set.";
+      ? `${DESCRIPTIONS[category]} voltam ao ponto padrão.`
+      : "Nenhum ponto definido.";
   }
 }

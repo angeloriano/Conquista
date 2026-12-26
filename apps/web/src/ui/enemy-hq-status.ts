@@ -83,16 +83,16 @@ export class EnemyHqMemory {
  * panel at its narrowest (#188); the bar still shows its share of the maximum.
  */
 export function enemyHqText(status: EnemyHqStatus): string {
-  if (status.kind === "unknown") return "Not yet located";
+  if (status.kind === "unknown") return "Não localizado";
   if (status.kind === "last-seen")
-    return `Last seen ${status.health.toLocaleString()}`;
-  return `${status.health.toLocaleString()} / ${status.maxHealth.toLocaleString()}`;
+    return `Visto por último: ${status.health.toLocaleString("pt-BR")}`;
+  return `${status.health.toLocaleString("pt-BR")} / ${status.maxHealth.toLocaleString("pt-BR")}`;
 }
 
 /** The meter's spoken value: a remembered value says it may be out of date. */
 function enemyHqSpokenText(status: EnemyHqStatus): string {
   if (status.kind !== "last-seen") return enemyHqText(status);
-  return `${status.health.toLocaleString()} / ${status.maxHealth.toLocaleString()} (last seen)`;
+  return `${status.health.toLocaleString("pt-BR")} / ${status.maxHealth.toLocaleString("pt-BR")} (visto por último)`;
 }
 
 /** Fill of the health bar, 0–100; `undefined` while there is nothing to show. */
@@ -108,7 +108,7 @@ export function enemyHqPercent(status: EnemyHqStatus): number | undefined {
  * HQ is unknown so it never announces a value the player cannot see.
  */
 export function enemyHqStatusMarkup(): string {
-  return `<div id="enemy-hq" class="enemy-hq" data-status="unknown"><div class="enemy-hq-row"><span>Enemy HQ</span><span id="enemy-hq-value">Not yet located</span></div><div id="enemy-hq-meter" class="enemy-hq-track" role="meter" aria-label="Enemy HQ health" aria-valuemin="0" aria-hidden="true"><span id="enemy-hq-fill"></span></div></div>`;
+  return `<div id="enemy-hq" class="enemy-hq" data-status="unknown"><div class="enemy-hq-row"><span>QG Inimigo</span><span id="enemy-hq-value">Não localizado</span></div><div id="enemy-hq-meter" class="enemy-hq-track" role="meter" aria-label="Vida do QG inimigo" aria-valuemin="0" aria-hidden="true"><span id="enemy-hq-fill"></span></div></div>`;
 }
 
 /**

@@ -15,7 +15,7 @@ import { $ } from "./dom";
 import { orderSymbol } from "./order-art";
 
 export function pontoonButton(): string {
-  return `<button id="build-pontoon" class="production-button order-tile" type="button" aria-pressed="false" hidden>${orderSymbol(`<canvas id="order-portrait-pontoon"></canvas>`)}<strong id="build-pontoon-label">Build Pontoon</strong><span class="unit-meta"><span class="unit-cost">◆ ${PONTOON_COST}</span><span class="unit-time">Bridge</span></span></button>`;
+  return `<button id="build-pontoon" class="production-button order-tile" type="button" aria-pressed="false" hidden>${orderSymbol(`<canvas id="order-portrait-pontoon"></canvas>`)}<strong id="build-pontoon-label">Ponte Flutuante</strong><span class="unit-meta"><span class="unit-cost">◆ ${PONTOON_COST}</span><span class="unit-time">Ponte</span></span></button>`;
 }
 
 export function bindPontoonButton(): void {
@@ -29,7 +29,7 @@ export function updatePontoonButton(selected: Entity[]): void {
   );
   if (!hasBuilder && targetingPontoon()) {
     cancelPontoonPlacement();
-    view.message = "Pontoon placement cancelled.";
+    view.message = "Construção de ponte flutuante cancelada.";
   }
   const targeting = targetingPontoon();
   button.hidden = !hasBuilder;
@@ -50,15 +50,15 @@ export function updatePontoonButton(selected: Entity[]): void {
     (!targeting && (!creditsOk || !capOk));
 
   const label = building
-    ? `Deploying (${Math.round((building.progress / building.buildTicks) * 100)}%)`
-    : `Build Pontoon (${activeCount}/${MAX_ACTIVE_PONTOONS_PER_PLAYER})`;
+    ? `Implantando (${Math.round((building.progress / building.buildTicks) * 100)}%)`
+    : `Ponte Flut. (${activeCount}/${MAX_ACTIVE_PONTOONS_PER_PLAYER})`;
   $("build-pontoon-label").textContent = label;
   button.title = view.paused
-    ? "Resume the match to build a pontoon bridge."
+    ? "Retome a partida para construir uma ponte flutuante."
     : !capOk
-      ? `Maximum of ${MAX_ACTIVE_PONTOONS_PER_PLAYER} active pontoon bridges reached.`
+      ? `Máximo de ${MAX_ACTIVE_PONTOONS_PER_PLAYER} pontes flutuantes ativas atingido.`
       : !creditsOk
-        ? `Need ${PONTOON_COST} credits to deploy a pontoon bridge.`
-        : `Deploy a floating bridge across up to 5 water tiles on flat banks (◆ ${PONTOON_COST}).`;
+        ? `Precisa de ${PONTOON_COST} créditos para construir uma ponte flutuante.`
+        : `Implanta uma ponte flutuante sobre até 5 blocos de água em margens planas (◆ ${PONTOON_COST}).`;
   button.setAttribute("aria-description", button.title);
 }

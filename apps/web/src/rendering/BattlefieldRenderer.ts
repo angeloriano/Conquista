@@ -94,6 +94,9 @@ export class BattlefieldRenderer {
   private readonly garrisons: GarrisonRenderer;
   private readonly pontoons = new PontoonRenderer();
   private readonly salvage: SalvageRenderer;
+  private readonly reducedMotion = window.matchMedia?.(
+    "(prefers-reduced-motion: reduce)",
+  );
   constructor(private readonly scene: Phaser.Scene) {
     createEntityTextures(scene);
     this.ground = createGround(scene, drawnMap(view.state), view.state.seed);
@@ -138,9 +141,7 @@ export class BattlefieldRenderer {
     // remembered buildings; see `observed` (#358).
     const state = observed(),
       g = this.overlays;
-    const reduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
+    const reduced = this.reducedMotion?.matches ?? false;
     g.clear();
     this.groundMarks.clear();
     // Persistent battle scars & movement wakes sit on the ground under units,
@@ -382,7 +383,7 @@ export class BattlefieldRenderer {
       this.groundMarks,
       state,
       state.tick + interpolation,
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+      reduced,
     );
     this.drones.render(g, state, interpolation);
     this.recons.render(g, state, interpolation);

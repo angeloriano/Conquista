@@ -30,14 +30,14 @@ export interface VoiceLineRule {
 
 export const VOICE_LINES: Readonly<Record<VoiceLine, VoiceLineRule>> = {
   "base-under-attack": {
-    text: "Our base is under attack!",
+    text: "Nossa base está sob ataque!",
     priority: 3,
     cooldownMs: 15_000,
     maxWaitMs: 3_000,
     interrupts: true,
   },
   "insufficient-funds": {
-    text: "Insufficient funds",
+    text: "Créditos insuficientes",
     priority: 2,
     cooldownMs: 2_500,
     // Feedback to a click is only useful right away.
@@ -45,14 +45,14 @@ export const VOICE_LINES: Readonly<Record<VoiceLine, VoiceLineRule>> = {
     interrupts: false,
   },
   "construction-complete": {
-    text: "Construction complete",
+    text: "Construção concluída",
     priority: 1,
     cooldownMs: 1_500,
     maxWaitMs: 6_000,
     interrupts: false,
   },
   "unit-ready": {
-    text: "Unit ready",
+    text: "Unidade pronta",
     priority: 0,
     cooldownMs: 2_000,
     maxWaitMs: 4_000,

@@ -17,7 +17,7 @@ export function drawnPins(): readonly DrawnPin[] {
 
 /** "PINNED 3s": whole seconds left, rounded up, never 0 while pinned. */
 export function pinLabel(ticksLeft: number): string {
-  return `PINNED ${Math.ceil(ticksLeft / TICKS_PER_SECOND)}s`;
+  return `IMOBILIZADO ${Math.ceil(ticksLeft / TICKS_PER_SECOND)}s`;
 }
 
 /**

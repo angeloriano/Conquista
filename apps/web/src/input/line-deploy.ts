@@ -93,7 +93,7 @@ function commitLineDeployment(
     (e) => !isAttackMove || DEFINITIONS[e.kind].behavior !== "intercept",
   );
   if (!units.length) {
-    view.message = "Select units before issuing a line deployment.";
+    view.message = "Selecione unidades antes de ordenar formação em linha.";
     return false;
   }
   const type = isAttackMove ? "attack-move" : "move";
@@ -106,8 +106,8 @@ function commitLineDeployment(
   });
   if (accepted) {
     view.message = isAttackMove
-      ? "Attack-move line deployment ordered."
-      : "Line deployment ordered.";
+      ? "Formação em linha com ataque em movimento ordenada."
+      : "Formação em linha ordenada.";
   }
   return accepted;
 }
@@ -122,7 +122,7 @@ export function handleLineDeployClick(
   if (phase !== "armed" && phase !== "picking-end") return false;
   if (button === 2) {
     cancelLineDeploy();
-    view.message = "Line deployment cancelled.";
+    view.message = "Formação em linha cancelada.";
     return true;
   }
   if (button === 0 && !dragging) {

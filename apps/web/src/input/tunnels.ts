@@ -34,7 +34,7 @@ export function tunnelPlacement() {
 export function toggleTunnelPlacement(): void {
   if (placingTunnel()) {
     cancelTunnelPlacement();
-    view.message = "Tunnel construction cancelled.";
+    view.message = "Construção de túnel cancelada.";
     return;
   }
   const ready = tunnelReadiness(view.state, 0);
@@ -45,7 +45,7 @@ export function toggleTunnelPlacement(): void {
   enterTargeting("tunnel");
   active = true;
   view.message =
-    "Choose a tunnel entrance near headquarters. Both sides can use it. Escape or right click cancels.";
+    "Escolha uma entrada de túnel perto do Quartel-General. Ambos os lados podem usar. Esc ou botão direito cancela.";
 }
 
 export function updateTunnelHover(world: Point | undefined): void {
@@ -63,15 +63,15 @@ export function updateTunnelHover(world: Point | undefined): void {
       hover.tileY,
     );
     view.message = site.ok
-      ? "Click the first entrance. Tunnel costs 20 credits per underground block."
+      ? "Clique na primeira entrada. O túnel custa 20 créditos por bloco subterrâneo."
       : site.reason;
   } else {
     const quote = tunnelQuote(view.state, 0, start, hover);
     view.message =
       quote.ok && "cost" in quote
-        ? `${quote.tiles} underground blocks · ${quote.cost} credits · ${quote.buildTicks / TICKS_PER_SECOND}s build. Click to build. Shared with the opponent.`
+        ? `${quote.tiles} blocos subterrâneos · ${quote.cost} créditos · ${quote.buildTicks / TICKS_PER_SECOND}s de obra. Clique para construir. Compartilhado com o oponente.`
         : quote.ok
-          ? "Choose the opposite entrance."
+          ? "Escolha a entrada oposta."
           : quote.reason;
   }
 }
@@ -84,7 +84,7 @@ export function handleTunnelPlacementClick(
   if (!placingTunnel()) return false;
   if (button === 2) {
     cancelTunnelPlacement();
-    view.message = "Tunnel construction cancelled.";
+    view.message = "Construção de túnel cancelada.";
   } else if (button === 0 && !dragged) {
     const tile = {
       tileX: Math.floor(destination.x / TILE),
@@ -102,7 +102,7 @@ export function handleTunnelPlacementClick(
       else {
         start = tile;
         view.message =
-          "Choose the opposite entrance to preview the total price.";
+          "Escolha a entrada oposta para visualizar o preço total.";
       }
     } else {
       const quote = tunnelQuote(view.state, 0, start, tile);
@@ -110,8 +110,8 @@ export function handleTunnelPlacementClick(
         cancelTunnelPlacement();
         view.message =
           quote.ok && "buildTicks" in quote
-            ? `Shared tunnel building for ${quote.buildTicks / TICKS_PER_SECOND}s. Both entrances are protected from enemy attacks until finished.`
-            : "Shared tunnel construction ordered.";
+            ? `Túnel compartilhado em construção por ${quote.buildTicks / TICKS_PER_SECOND}s. Ambas as entradas ficam protegidas de ataques até terminar.`
+            : "Construção de túnel compartilhado solicitada.";
       }
     }
   }

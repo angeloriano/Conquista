@@ -38,7 +38,7 @@ export function toggleAmbush(): void {
   if (!view.started || view.paused || view.state.outcome !== "playing") return;
   if (targetingAmbush()) {
     cancelAmbushTargeting();
-    view.message = "Ambush targeting cancelled.";
+    view.message = "Mira de emboscada cancelada.";
     return;
   }
   const units = selectedUnits();
@@ -47,13 +47,14 @@ export function toggleAmbush(): void {
     units.length !== view.selected.length ||
     !units.every(canAmbush)
   ) {
-    view.message = "Select only your armed surface combat units.";
+    view.message = "Selecione apenas suas unidades armadas de superfície.";
     return;
   }
   enterTargeting("ambush");
   participants = units.map((unit) => unit.id);
   planningFor = view.state;
-  view.message = "Click an explored ambush zone. Esc or right click cancels.";
+  view.message =
+    "Clique em uma zona explorada para emboscada. Esc ou botão direito cancela.";
 }
 
 export function cancelSelectedAmbush(): void {
@@ -62,7 +63,7 @@ export function cancelSelectedAmbush(): void {
     .filter((unit) => unit.ambush)
     .map((unit) => unit.id);
   if (ids.length && issue({ type: "cancel-ambush", entityIds: ids }))
-    view.message = "Ambush cancelled. Units resume normal combat.";
+    view.message = "Emboscada cancelada. Unidades retomam o combate normal.";
 }
 
 export function handleAmbushClick(
@@ -74,13 +75,13 @@ export function handleAmbushClick(
   if (!targetingAmbush()) return false;
   if (button !== 0 || dragged) {
     cancelAmbushTargeting();
-    view.message = "Ambush targeting cancelled.";
+    view.message = "Mira de emboscada cancelada.";
     return true;
   }
   if (issue({ type: "set-ambush", entityIds: [...participants], center })) {
     cancelAmbushTargeting();
     view.message =
-      "Ambush ordered. Squad holds position and fire until a visible enemy enters the zone.";
+      "Emboscada ordenada. O esquadrão mantém posição e fogo até um inimigo visível entrar na zona.";
   }
   return true;
 }

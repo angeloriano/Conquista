@@ -318,7 +318,7 @@ describe("Batch Production (×1 | ×5 & Shift+Click)", () => {
     step(state);
     expect(hq.queue.length).toBe(3);
     expect(state.players[0].credits).toBe(0);
-    expect(view.message).toContain("Queued 3 Sentinels");
+    expect(view.message).toContain("Na fila: 3 Sentinelas");
 
     // Refill credits and trigger Shift+Click while selector is ×1 -> fills remaining 2 slots up to QUEUE_LIMIT (5)
     resetProductionBatch();

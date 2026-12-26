@@ -18,7 +18,6 @@ import {
   PRODUCTION_CAPACITY_REASON,
 } from "@bac/simulation";
 import {
-  DEFINITIONS,
   availableInMode,
   UNIT_KINDS,
   QUEUE_LIMIT,
@@ -35,6 +34,11 @@ import { crystalIncome } from "../game/crystal-income";
 import { productionQueueStatuses } from "./production-queue-eta";
 import { productionGroupOf } from "./production-groups";
 import { activateProductionTab } from "./command-tabs";
+import {
+  entityDescriptionPt,
+  entityNamePt,
+  translateReasonPt,
+} from "../i18n/pt-br";
 function createQueueRow(kind: Production["kind"]) {
   const element = document.createElement("div");
   element.className = "queue-item";
@@ -52,19 +56,14 @@ function createQueueRow(kind: Production["kind"]) {
     HTMLElement,
   ];
   const [name, quantity] = [...label.children] as [HTMLElement, HTMLElement];
-  name.textContent = DEFINITIONS[kind].name;
+  const ptName = entityNamePt(kind);
+  name.textContent = ptName;
   cancel.title =
-    "Cancel the newest order in this row. The refund is based on progress when the cancellation is processed.";
+    "Cancelar a ordem mais recente desta linha. O reembolso acompanha o progresso restante.";
   const up = actions.querySelector<HTMLButtonElement>(".queue-up")!;
   const down = actions.querySelector<HTMLButtonElement>(".queue-down")!;
-  up.setAttribute(
-    "aria-label",
-    `Move ${DEFINITIONS[kind].name} earlier in queue`,
-  );
-  down.setAttribute(
-    "aria-label",
-    `Move ${DEFINITIONS[kind].name} later in queue`,
-  );
+  up.setAttribute("aria-label", `Mover ${ptName} para antes na fila`);
+  down.setAttribute("aria-label", `Mover ${ptName} para depois na fila`);
   return {
     element,
     number,
@@ -152,8 +151,8 @@ export class ProductionPanel {
     }
     this.atPort = atPort;
     $("production-title").textContent = atPort
-      ? "Port production"
-      : "Base production";
+      ? "Produção do porto"
+      : "Produção da base";
     const batch = productionBatchSize();
     const batch1 = $<HTMLButtonElement>("batch-1");
     const batch5 = $<HTMLButtonElement>("batch-5");
@@ -176,13 +175,14 @@ export class ProductionPanel {
         headquartersId: hq?.id,
         kind,
       });
-      const reason = !view.started
-        ? "Start the match to produce units."
+      const rawReason = !view.started
+        ? "Inicie a partida para produzir unidades."
         : view.paused
-          ? "Resume the match to produce units."
+          ? "Retome a partida para produzir unidades."
           : validation.ok
             ? ""
             : validation.reason;
+      const reason = translateReasonPt(rawReason);
       const button = $<HTMLButtonElement>(`produce-${kind}`);
       button.hidden =
         !availableInMode(kind, state.mode) ||
@@ -190,11 +190,11 @@ export class ProductionPanel {
       const choice = button.closest<HTMLElement>(".production-choice");
       if (choice) choice.hidden = button.hidden;
       button.disabled = !!reason;
-      button.classList.toggle("no-credits", reason === "Not enough credits.");
+      button.classList.toggle("no-credits", rawReason === NOT_ENOUGH_CREDITS);
       const duration = productionDuration(state, hq, kind) / TICKS_PER_SECOND;
       button.querySelector<HTMLElement>(".unit-time")!.textContent =
-        `${duration} sec`;
-      const description = DEFINITIONS[kind].description;
+        `${duration} s`;
+      const description = entityDescriptionPt(kind);
       const stats = pieceStatsText(kind);
       // Harvest units grow dearer beyond the first two (#278).
       const price = productionPrice(state, 0, kind, pendingHarvests);
@@ -202,10 +202,11 @@ export class ProductionPanel {
       if (isHarvester(kind) && cost && cost.textContent !== `◆ ${price}`)
         cost.textContent = `◆ ${price}`;
       const priced = isHarvester(kind) ? ` · ◆ ${price}` : "";
-      const timing = `${duration} sec training`;
+      const timing = `${duration} s de treino`;
+      const ptName = entityNamePt(kind);
       button.title =
         reason ||
-        `Produce ${DEFINITIONS[kind].name}${priced} · ${timing} · ${stats} · Shift+click: ×5`;
+        `Produzir ${ptName}${priced} · ${timing} · ${stats} · Shift+clique: ×5`;
       button.setAttribute(
         "aria-description",
         reason
@@ -220,9 +221,7 @@ export class ProductionPanel {
         repeat.disabled =
           disabled || hq?.kind !== "headquarters" || hq.health <= 0;
         repeat.setAttribute("aria-pressed", String(active));
-        repeat.title = active
-          ? "Stop repeat production"
-          : `Repeat ${DEFINITIONS[kind].name}`;
+        repeat.title = active ? "Parar produção contínua" : `Repetir ${ptName}`;
       }
       // The detail line speaks only for the tiles shown: ships at a port,
       // everything else at the headquarters (#347).
@@ -233,7 +232,7 @@ export class ProductionPanel {
           : productionGroupOf(kind) !== "ships")
       ) {
         reasons[kind] = reason;
-        if (reason === NOT_ENOUGH_CREDITS)
+        if (rawReason === NOT_ENOUGH_CREDITS)
           shortfalls[kind] = shortfallText(price - credits, crystalIncome.rate);
       }
       const feedback = $(`unavailable-${kind}`);
@@ -268,13 +267,13 @@ export class ProductionPanel {
     const element = $("repeat-status");
     let status = "";
     if (hq?.repeat) {
-      status = `Repeating ${DEFINITIONS[hq.repeat].name}`;
+      status = `Repetindo ${entityNamePt(hq.repeat)}`;
       if (hq.queue.length === 0) {
         const check = productionCheck(state, hq, hq.repeat);
         if (!check.ok && check.reason === PRODUCTION_CREDIT_REASON)
-          status += ": waiting for credits";
+          status += ": aguardando créditos";
         if (!check.ok && check.reason === PRODUCTION_CAPACITY_REASON)
-          status += ": waiting for unit capacity";
+          status += ": aguardando capacidade";
       }
     }
     element.hidden = !status;
@@ -324,7 +323,7 @@ export class ProductionPanel {
     if (!items.length) {
       if (!queue.firstElementChild)
         queue.innerHTML =
-          '<p class="empty-queue">Queue a unit to reinforce your base.</p>';
+          '<p class="empty-queue">Enfileire uma unidade para reforçar sua base.</p>';
       return;
     }
     queue.querySelector(".empty-queue")?.remove();
@@ -356,10 +355,10 @@ export class ProductionPanel {
       const cancelTarget = String(newest.id);
       if (row.cancel.dataset.productionId !== cancelTarget)
         row.cancel.dataset.productionId = cancelTarget;
-      const name = DEFINITIONS[kind].name;
-      const targetName = count > 1 ? `newest ${name}` : name;
+      const name = entityNamePt(kind);
+      const targetName = count > 1 ? `${name} mais recente` : name;
       const refund = productionRefund(newest);
-      const refundLabel = `Cancel ${targetName}${repeating ? " and stop repeat" : ""} · Refund ${refund} credits`;
+      const refundLabel = `Cancelar ${targetName}${repeating ? " e parar repetição" : ""} · Reembolso de ${refund} créditos`;
       if (row.cancel.getAttribute("aria-label") !== refundLabel)
         row.cancel.setAttribute("aria-label", refundLabel);
       if (row.cancel.title !== refundLabel) row.cancel.title = refundLabel;

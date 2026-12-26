@@ -55,27 +55,27 @@ describe("voice lines", () => {
         VOICE_LINES[line].text,
       ]),
     ).toEqual([
-      ["base-under-attack", "Our base is under attack!"],
-      ["insufficient-funds", "Insufficient funds"],
-      ["construction-complete", "Construction complete"],
-      ["unit-ready", "Unit ready"],
+      ["base-under-attack", "Nossa base está sob ataque!"],
+      ["insufficient-funds", "Créditos insuficientes"],
+      ["construction-complete", "Construção concluída"],
+      ["unit-ready", "Unidade pronta"],
     ]);
     for (const line of Object.keys(VOICE_LINES) as VoiceLine[]) {
       announcer.request(line);
       speech.finish();
     }
     expect(speech.texts).toEqual([
-      "Our base is under attack!",
-      "Insufficient funds",
-      "Construction complete",
-      "Unit ready",
+      "Nossa base está sob ataque!",
+      "Créditos insuficientes",
+      "Construção concluída",
+      "Unidade pronta",
     ]);
   });
 
   it("speaks at the master volume", () => {
     announcer.configure(true, 0.35);
     announcer.request("unit-ready");
-    expect(speech.said).toEqual([{ text: "Unit ready", volume: 0.35 }]);
+    expect(speech.said).toEqual([{ text: "Unidade pronta", volume: 0.35 }]);
   });
 });
 
@@ -149,9 +149,9 @@ describe("priority", () => {
     speech.finish();
     speech.finish();
     expect(speech.texts).toEqual([
-      "Unit ready",
-      "Insufficient funds",
-      "Construction complete",
+      "Unidade pronta",
+      "Créditos insuficientes",
+      "Construção concluída",
     ]);
   });
 
@@ -165,9 +165,9 @@ describe("priority", () => {
     // The cut-off line is dropped, the waiting one still follows.
     speech.finish();
     expect(speech.texts).toEqual([
-      "Construction complete",
-      "Our base is under attack!",
-      "Unit ready",
+      "Construção concluída",
+      "Nossa base está sob ataque!",
+      "Unidade pronta",
     ]);
   });
 
@@ -203,7 +203,7 @@ describe("priority", () => {
     announcer.request("insufficient-funds");
     now = 1600; // over its 1.5 s limit while "Unit ready" is still playing
     speech.finish();
-    expect(speech.texts).toEqual(["Unit ready"]);
+    expect(speech.texts).toEqual(["Unidade pronta"]);
   });
 });
 
@@ -217,7 +217,7 @@ describe("stopping", () => {
     expect(announcer.pending).toEqual([]);
     expect(announcer.request("insufficient-funds")).toBe(false);
     announcer.configure(true, 0.8);
-    expect(speech.texts).toEqual(["Construction complete"]);
+    expect(speech.texts).toEqual(["Construção concluída"]);
   });
 
   it("is silent at volume 0", () => {
@@ -237,7 +237,7 @@ describe("stopping", () => {
     now = 8000;
     announcer.request("unit-ready");
     expect(speech.cancels).toBe(1);
-    expect(speech.texts).toEqual(["Construction complete", "Unit ready"]);
+    expect(speech.texts).toEqual(["Construção concluída", "Unidade pronta"]);
   });
 });
 

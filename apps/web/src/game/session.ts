@@ -8,6 +8,7 @@ import type { Battlefield, GameState, PlayerCommand } from "@bac/shared";
 import { sound } from "../audio";
 import { recordCommand } from "../diagnostics";
 import type { ReplayPlayback } from "../replay/playback";
+import { translateReasonPt } from "../i18n/pt-br";
 import { matchRecorder } from "../replay/record";
 import { matchSeed } from "./match-seed";
 export interface GameView {
@@ -85,7 +86,7 @@ export const view: GameView = {
   started: false,
   attackMode: false,
   patrolMode: false,
-  message: "Select your headquarters to produce units.",
+  message: "Selecione seu Quartel-General para produzir unidades.",
   practice: false,
   replay: null,
   resumedFromSave: false,
@@ -118,7 +119,7 @@ const refusalListeners = new Set<RefusalListener>();
  * voice announcer.
  */
 export function refuse(reason: string): void {
-  view.message = reason;
+  view.message = translateReasonPt(reason);
   for (const listener of refusalListeners) listener(reason);
 }
 
@@ -170,7 +171,7 @@ export function issue(
   // Both laboratory squads play themselves, so a rerun is the same fight.
   if (view.state.mode === "laboratory") {
     view.message =
-      "Combat laboratory: both squads fight on their own. Use Rerun to compare.";
+      "Laboratório de combate: ambos os esquadrões lutam sozinhos. Use Jogar de novo para comparar.";
     sound("error");
     return false;
   }
@@ -188,7 +189,7 @@ export function issue(
   } else {
     recordCommand(input);
     matchRecorder.add(view.state.tick, input);
-    view.message = "Order acknowledged.";
+    view.message = "Ordem confirmada.";
     // The cash register for anything that spends credits; a beep otherwise.
     if (!options?.silent)
       sound(

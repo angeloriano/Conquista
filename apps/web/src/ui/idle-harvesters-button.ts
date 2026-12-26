@@ -7,7 +7,7 @@ import { idleHarvesters, nextIdleHarvester } from "../input/idle-harvesters";
 import { $ } from "./dom";
 
 export function idleHarvestersButton(): string {
-  return `<button id="idle-harvesters" class="small-button" type="button" title="Select the next idle Harvester" hidden disabled>Idle Harvesters <span id="idle-harvester-count">0</span></button>`;
+  return `<button id="idle-harvesters" class="small-button" type="button" title="Selecionar a próxima Colheitadeira ociosa" hidden disabled>Colheit. ociosas <span id="idle-harvester-count">0</span></button>`;
 }
 
 function canSelect(): boolean {

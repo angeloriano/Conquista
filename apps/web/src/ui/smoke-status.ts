@@ -14,7 +14,7 @@ export function smokeStatus(
   const left = own
     ? own.startTick + SMOKE_SCREEN_COOLDOWN_TICKS - state.tick
     : 0;
-  if (left <= 0) return "Cover";
+  if (left <= 0) return "Cobertura";
   const seconds = Math.ceil(left / TICKS_PER_SECOND);
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 }

@@ -30,7 +30,7 @@ export interface MatchTip {
  * The browser's locale, exactly like the summary table in `result-screen.ts`,
  * so the tip and the table never show the same number differently.
  */
-const format = (value: number) => value.toLocaleString();
+const format = (value: number) => value.toLocaleString("pt-BR");
 
 const productionGap = (you: PlayerState, red: PlayerState) =>
   red.produced >= PRODUCTION_GAP_RATIO * you.produced &&
@@ -42,8 +42,8 @@ const productionGap = (you: PlayerState, red: PlayerState) =>
  */
 const producedAgainst = (you: PlayerState, red: PlayerState, joiner: string) =>
   you.produced === 0
-    ? `Red produced ${format(red.produced)} units ${joiner} you produced none`
-    : `Red produced ${format(red.produced)} units to your ${format(you.produced)}`;
+    ? `o Vermelho produziu ${format(red.produced)} unidades ${joiner} você não produziu nenhuma`
+    : `o Vermelho produziu ${format(red.produced)} unidades contra ${format(you.produced)} suas`;
 
 /**
  * One coaching tip for the result screen, chosen from Blue's (`players[0]`)
@@ -65,13 +65,13 @@ export function matchTip(state: GameState): MatchTip | null {
   if (outProduced && you.credits >= UNSPENT_CREDITS_MIN)
     return {
       rule: "unspent-credits",
-      text: `Next match, turn banked credits into units: you ended with ${format(you.credits)} credits while ${producedAgainst(you, red, "and")}.`,
+      text: `Na próxima partida, transforme créditos acumulados em unidades: você terminou com ${format(you.credits)} créditos enquanto ${producedAgainst(you, red, "e")}.`,
     };
 
   if (outProduced)
     return {
       rule: "production-gap",
-      text: `Next match, keep your headquarters producing: ${producedAgainst(you, red, "while")}.`,
+      text: `Na próxima partida, mantenha seu Quartel-General produzindo: ${producedAgainst(you, red, "enquanto")}.`,
     };
 
   // Skipped after a victory: winning on less income is not a gap to repair.
@@ -83,13 +83,13 @@ export function matchTip(state: GameState): MatchTip | null {
   )
     return {
       rule: "economy-gap",
-      text: `Next match, train extra Harvesters early: Red gathered ${format(red.gathered)} credits to your ${format(you.gathered)}.`,
+      text: `Na próxima partida, treine Colheitadeiras extras mais cedo: o Vermelho coletou ${format(red.gathered)} créditos contra ${format(you.gathered)} seus.`,
     };
 
   if (you.lost >= LOSSES_RATIO * red.lost && you.lost >= LOSSES_MIN)
     return {
       rule: "losses",
-      text: `Next match, attack in groups and pull damaged units back: you lost ${format(you.lost)} units and buildings to Red's ${format(red.lost)}.`,
+      text: `Na próxima partida, ataque em grupos e recue unidades feridas: você perdeu ${format(you.lost)} unidades e construções contra ${format(red.lost)} do Vermelho.`,
     };
 
   return null;

@@ -22,7 +22,7 @@ function card(entry: AlmanacEntry): string {
       <h4 id="almanac-${entry.kind}-name">${escapeHtml(entry.name)}</h4>
       <p class="almanac-role">${escapeHtml(entry.role)}</p>
       ${stats(entry.headline, "almanac-headline")}
-      ${entry.details.length ? `<details><summary>More stats</summary>${stats(entry.details, "almanac-details")}${entry.note ? `<p class="almanac-note">${escapeHtml(entry.note)}</p>` : ""}</details>` : ""}
+      ${entry.details.length ? `<details><summary>Mais atributos</summary>${stats(entry.details, "almanac-details")}${entry.note ? `<p class="almanac-note">${escapeHtml(entry.note)}</p>` : ""}</details>` : ""}
     </div>
   </article>`;
 }
@@ -30,13 +30,15 @@ function card(entry: AlmanacEntry): string {
 /** The troop and building guide, generated from the game's definitions. */
 export function almanacDialog(): string {
   const entries = almanacEntries();
+  const groupTitle = (group: AlmanacEntry["group"]) =>
+    group === "Troops" ? "Tropas" : "Construções";
   const section = (group: AlmanacEntry["group"]) => {
     const list = entries.filter((e) => e.group === group);
     return list.length
-      ? `<section class="almanac-section" aria-labelledby="almanac-${group.toLowerCase()}"><h3 id="almanac-${group.toLowerCase()}">${group}</h3><div class="almanac-grid">${list.map(card).join("")}</div></section>`
+      ? `<section class="almanac-section" aria-labelledby="almanac-${group.toLowerCase()}"><h3 id="almanac-${group.toLowerCase()}">${groupTitle(group)}</h3><div class="almanac-grid">${list.map(card).join("")}</div></section>`
       : "";
   };
-  return `<dialog id="almanac-dialog" aria-labelledby="almanac-title"><form method="dialog"><div class="section-heading"><h2 id="almanac-title">Almanac</h2><button class="icon-button" aria-label="Close almanac">×</button></div><p class="almanac-intro">What each troop and building is for, and the numbers that matter when you decide what to buy.</p><p id="almanac-loading" class="almanac-loading" role="status">Loading unit artwork…</p>${section("Troops")}${section("Buildings")}</form></dialog>`;
+  return `<dialog id="almanac-dialog" aria-labelledby="almanac-title"><form method="dialog"><div class="section-heading"><h2 id="almanac-title">Almanaque</h2><button class="icon-button" aria-label="Fechar almanaque">×</button></div><p class="almanac-intro">Para que serve cada tropa e construção, e os números que importam na hora de decidir o que produzir.</p><p id="almanac-loading" class="almanac-loading" role="status">Carregando arte das unidades…</p>${section("Troops")}${section("Buildings")}</form></dialog>`;
 }
 
 /**

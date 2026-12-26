@@ -1,5 +1,5 @@
-import type { Entity, Point } from "@bac/shared";
-import { DEFINITIONS } from "@bac/content";
+import type { Entity, EntityKind, Point } from "@bac/shared";
+import { entityNamePt, entityPluralPt } from "../i18n/pt-br";
 import { setSelection, view } from "../game/session";
 import type { SavedControlGroups } from "../saved-game";
 import {
@@ -59,9 +59,6 @@ export function controlGroupSlot(event: KeyboardEvent): number | null {
   return match ? Number(match[1]) : null;
 }
 
-const plural = (count: number, word: string) =>
-  `${count} ${word}${count === 1 || word.endsWith("s") ? "" : "s"}`;
-
 function ownedEntities(ids: readonly number[]): Entity[] {
   const byId = new Map(view.state.entities.map((e) => [e.id, e]));
   const seen = new Set<number>();
@@ -108,24 +105,17 @@ export function assignControlGroup(slot: number): void {
   const members = ownedEntities(view.selected);
   if (!members.length) {
     view.message = groups.delete(slot)
-      ? `Group ${slot} cleared.`
-      : `Group ${slot} is already empty.`;
+      ? `Grupo ${slot} limpo.`
+      : `Grupo ${slot} já está vazio.`;
     return;
   }
   groups.set(
     slot,
     members.map((e) => e.id),
   );
-  view.message = `Group ${slot} set: ${plural(members.length, "unit")}.`;
+  view.message = `Grupo ${slot} definido: ${members.length} ${members.length === 1 ? "unidade" : "unidades"}.`;
 }
 
-/**
- * Selects a group's surviving members; an empty group leaves the selection
- * alone. On the second press of a double press (#438) it also returns where
- * the camera should centre; the caller moves the camera. A third quick press
- * starts a new pair. `at` is the press's event time, so the window measures
- * the player's presses rather than when a frame handled them.
- */
 export function recallControlGroup(
   slot: number,
   at = performance.now(),
@@ -135,11 +125,11 @@ export function recallControlGroup(
   lastPress = double ? undefined : { slot, at };
   const members = controlGroupMembers(slot);
   if (!members.length) {
-    view.message = `Group ${slot} is empty. Select units and press Shift+${slot} to set it.`;
+    view.message = `Grupo ${slot} está vazio. Selecione unidades e pressione Shift+${slot} para definir.`;
     return undefined;
   }
   setSelection(members.map((e) => e.id));
-  view.message = `Group ${slot} selected: ${plural(members.length, "unit")}.`;
+  view.message = `Grupo ${slot} selecionado: ${members.length} ${members.length === 1 ? "unidade" : "unidades"}.`;
   return double ? groupFocus(members) : undefined;
 }
 
@@ -191,17 +181,19 @@ export function controlGroupSummaries(): ControlGroupSummary[] {
   return CONTROL_GROUP_SLOTS.flatMap((slot) => {
     const members = controlGroupMembers(slot);
     if (!members.length) return [];
-    const counts = new Map<string, number>();
+    const counts = new Map<EntityKind, number>();
     for (const e of members) {
-      const name = DEFINITIONS[e.kind].name;
-      counts.set(name, (counts.get(name) ?? 0) + 1);
+      counts.set(e.kind, (counts.get(e.kind) ?? 0) + 1);
     }
     return [
       {
         slot,
         count: members.length,
         description: [...counts]
-          .map(([name, count]) => plural(count, name))
+          .map(
+            ([kind, count]) =>
+              `${count} ${count === 1 ? entityNamePt(kind) : entityPluralPt(kind)}`,
+          )
           .join(", "),
         selected:
           members.length === selected.size &&

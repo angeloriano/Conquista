@@ -69,6 +69,7 @@ import { updateDamageStat } from "./selection-damage";
 import { updateClassesStat } from "./selection-classes";
 import { updateUnitTypeFilter } from "./unit-type-filter";
 import { visualUpgradeFor } from "../rendering/upgrade-look";
+import { translateReasonPt, translateTerrainPt } from "../i18n/pt-br";
 export class SelectionPanel {
   private portraitKey = "";
   private statsKind?: Entity["kind"];
@@ -78,14 +79,14 @@ export class SelectionPanel {
       .querySelector(".selection-panel")
       ?.classList.toggle("is-empty", selected.length === 0);
     const team = document.querySelector<HTMLElement>(".portrait-team");
-    if (team) team.textContent = "BLUE";
+    if (team) team.textContent = "AZUL";
     const first = selected[0];
     $("selection-title").textContent =
       selected.length > 1
-        ? `${selected.length} units selected`
+        ? `${selected.length} unidades selecionadas`
         : first
           ? unitName(first)
-          : "Your forces";
+          : "Suas forças";
     $("selection-count").textContent = String(selected.length).padStart(2, "0");
     let firstTerrain: string | null = null;
     if (
@@ -95,9 +96,10 @@ export class SelectionPanel {
       domainOf(first.kind) === "ground"
     ) {
       const { tileX, tileY } = tileOf(first);
-      firstTerrain = terrainLabel(
+      const rawTerrain = terrainLabel(
         view.state.map.terrain[tileY * view.state.map.width + tileX] ?? 0,
       );
+      firstTerrain = rawTerrain ? translateTerrainPt(rawTerrain) : null;
     }
     const ambushing = selected.filter(
       (entity) => entity.owner === 0 && entity.ambush,
@@ -111,22 +113,22 @@ export class SelectionPanel {
     $("selection-description").textContent = first
       ? selected.length > 1
         ? selected.every((e) => e.tunnel)
-          ? "Underground squad · fights en route and exits automatically"
+          ? "Esquadrão subterrâneo · luta no trajeto e sai automaticamente"
           : ambushing > 0
-            ? `${ambushing} of ${selected.length} holding ambush · waiting for zone contact.`
+            ? `${ambushing} de ${selected.length} em emboscada · aguardando contato.`
             : holding > 0 && holding === selected.length
-              ? `All ${selected.length} units holding position.`
+              ? `Todas as ${selected.length} unidades mantendo posição.`
               : holding > 0
-                ? `${holding} of ${selected.length} units holding position.`
+                ? `${holding} de ${selected.length} unidades mantendo posição.`
                 : patrolling > 0
-                  ? `${patrolling} of ${selected.length} units patrolling.`
-                  : "Move together. Right click an enemy to engage."
+                  ? `${patrolling} de ${selected.length} unidades patrulhando.`
+                  : "Movam juntas. Clique direito em um inimigo para atacar."
         : isEntrenched(view.state, first)
-          ? `${describeOrder(first, view.state)} · Entrenched (−35% damage)`
+          ? `${describeOrder(first, view.state)} · Entrincheirada (−35% de dano)`
           : firstTerrain
             ? `${describeOrder(first, view.state)}${crippledNote(first)} · ${firstTerrain}`
             : `${describeOrder(first, view.state)}${crippledNote(first)}`
-      : "Select a unit on the battlefield, or return to your headquarters.";
+      : "Selecione uma unidade no campo de batalha ou volte ao Quartel-General.";
     const terrainBadge = $("selection-terrain");
     if (!first) {
       terrainBadge.hidden = true;
@@ -138,21 +140,21 @@ export class SelectionPanel {
       const vantage = hasVantageBonus(view.state, first);
       if (vantage) {
         terrainBadge.hidden = false;
-        terrainBadge.textContent = "⌖ VANTAGE (+2 RNG · +15% DMG)";
+        terrainBadge.textContent = "⌖ MIRANTE (+2 ALC · +15% DANO)";
         terrainBadge.title =
-          "Controlled Vantage Point: +2 tile range, +15% downhill damage, and 3-tile forward turret construction.";
+          "Ponto Estratégico Controlado: +2 de alcance, +15% de dano para baixo e construção de torretas até 3 blocos à frente.";
         terrainBadge.classList.remove("valley");
       } else if (elev > 0) {
         terrainBadge.hidden = false;
-        terrainBadge.textContent = "▲ HIGH GROUND (+1 RNG · +15% DMG)";
+        terrainBadge.textContent = "▲ TERRENO ALTO (+1 ALC · +15% DANO)";
         terrainBadge.title =
-          "High Ground: +1 tile range and +15% damage against lower targets.";
+          "Terreno Elevado: +1 bloco de alcance e +15% de dano contra alvos mais baixos.";
         terrainBadge.classList.remove("valley");
       } else if (elev < 0) {
         terrainBadge.hidden = false;
-        terrainBadge.textContent = "▼ VALLEY (-20% UPHILL)";
+        terrainBadge.textContent = "▼ VALE (-20% MORRO ACIMA)";
         terrainBadge.title =
-          "Valley Floor: -0.5 tile range and -20% damage when firing uphill.";
+          "Fundo de Vale: -0,5 de alcance e -20% de dano ao atirar para cima.";
         terrainBadge.classList.add("valley");
       } else {
         terrainBadge.hidden = true;
@@ -171,7 +173,7 @@ export class SelectionPanel {
     }
     const health = selected.reduce((sum, e) => sum + e.health, 0),
       maxHealth = selected.reduce((sum, e) => sum + e.maxHealth, 0);
-    $("health-label").textContent = first ? "INTEGRITY" : "NO SELECTION";
+    $("health-label").textContent = first ? "INTEGRIDADE" : "SEM SELEÇÃO";
     $("health-value").textContent = first ? `${health} / ${maxHealth}` : "—";
     $("health-fill").style.width =
       `${maxHealth ? (health / maxHealth) * 100 : 0}%`;
@@ -184,7 +186,7 @@ export class SelectionPanel {
       "depleted",
       hasShield && shield === 0,
     );
-    $("shield-label").textContent = hasShield ? "SHIELD" : "NO SHIELD";
+    $("shield-label").textContent = hasShield ? "ESCUDO" : "SEM ESCUDO";
     $("shield-value").textContent = hasShield
       ? `${shield} / ${maxShield}`
       : "—";
@@ -241,10 +243,10 @@ export class SelectionPanel {
       });
       mine.disabled = !view.started || view.paused || !result.ok;
       mine.title = view.paused
-        ? "Resume the match to place a mine."
+        ? "Retome a partida para plantar uma mina."
         : result.ok
-          ? "Place a visible crystal mine on this tile."
-          : result.reason;
+          ? "Plantar uma mina de cristal visível neste bloco."
+          : translateReasonPt(result.reason);
       mine.setAttribute("aria-description", mine.title);
     }
     const hq = headquarters(view.state, 0);
@@ -259,7 +261,8 @@ export class SelectionPanel {
       !view.started || view.paused || view.state.outcome !== "playing";
     fill.setAttribute("aria-pressed", String(filling));
     fill.classList.toggle("active", filling);
-    fill.title = "Fill an adjacent friendly trench and recover half its cost.";
+    fill.title =
+      "Preencher uma trincheira aliada adjacente e recuperar metade do custo.";
     trench.setAttribute("aria-pressed", String(digging));
     trench.classList.toggle("active", digging);
     if (!trench.hidden && first) {
@@ -270,10 +273,10 @@ export class SelectionPanel {
         view.state.outcome !== "playing" ||
         (!digging && !ready.ok);
       trench.title = view.paused
-        ? "Resume the match to dig a trench."
+        ? "Retome a partida para cavar uma trincheira."
         : ready.ok
-          ? "Dig a trench on or within 2 tiles: friendly infantry gain 35% cover inside while enemy units and vehicles are blocked."
-          : ready.reason;
+          ? "Cavar trincheira em até 2 blocos: infantaria ganha 35% de cobertura dentro dela enquanto inimigos e veículos são bloqueados."
+          : translateReasonPt(ready.reason);
       trench.setAttribute("aria-description", trench.title);
     }
     const airstrike = $<HTMLButtonElement>("airstrike");
@@ -314,12 +317,12 @@ export class SelectionPanel {
         view.state.outcome !== "playing" ||
         (!scattered && !ready.ok);
       scatteredButton.title = ready.ok
-        ? "Select three distinct tiles within a 7×7 area."
-        : ready.reason;
+        ? "Selecione três blocos distintos dentro de uma área 7×7."
+        : translateReasonPt(ready.reason);
     }
     const count = scatteredTargets().length;
     $("scattered-airstrike-actions").hidden = !scattered;
-    $("scattered-airstrike-count").textContent = `${count}/3 targets`;
+    $("scattered-airstrike-count").textContent = `${count}/3 alvos`;
     $<HTMLButtonElement>("confirm-scattered-airstrike").disabled =
       count !== 3 || view.paused;
     airstrike.setAttribute("aria-pressed", String(standard));
@@ -332,8 +335,8 @@ export class SelectionPanel {
         view.state.outcome !== "playing" ||
         (!standard && !ready.ok);
       airstrike.title = ready.ok
-        ? "Choose the center of a three-tile flyover."
-        : ready.reason;
+        ? "Escolha o centro de um bombardeio de três blocos."
+        : translateReasonPt(ready.reason);
       airstrike.setAttribute("aria-description", airstrike.title);
     }
     // The Smoke Screen (#630), beside the airstrike.
@@ -350,8 +353,8 @@ export class SelectionPanel {
         view.state.outcome !== "playing" ||
         (!smoking && !ready.ok);
       smokeButton.title = ready.ok
-        ? "Lay a 15-second cloud on explored ground: ground units and buildings cannot fire directly across its edge, either way. Aircraft and area damage are unaffected."
-        : ready.reason;
+        ? "Lança uma nuvem por 15 segundos em terreno explorado: unidades terrestres e estruturas não atiram através da borda. Aeronaves e dano em área não são afetados."
+        : translateReasonPt(ready.reason);
       smokeButton.setAttribute("aria-description", smokeButton.title);
       $("smoke-screen-status").textContent = smokeStatus(view.state, 0);
     }
@@ -369,8 +372,8 @@ export class SelectionPanel {
         view.state.outcome !== "playing" ||
         (!shielding && !ready.ok);
       curtainButton.title = ready.ok
-        ? `Click explored ground: your units and buildings whose centre is within ${IRON_CURTAIN_RADIUS / TILE} tiles take no damage for ${IRON_CURTAIN_TICKS / TICKS_PER_SECOND} seconds, and still move and fight. A protected building cannot be captured.`
-        : ready.reason;
+        ? `Clique em terreno explorado: unidades e estruturas em até ${IRON_CURTAIN_RADIUS / TILE} blocos ficam invulneráveis por ${IRON_CURTAIN_TICKS / TICKS_PER_SECOND} segundos, podendo mover e lutar.`
+        : translateReasonPt(ready.reason);
       curtainButton.setAttribute("aria-description", curtainButton.title);
       $("iron-curtain-status").textContent = ironCurtainStatus(view.state, 0);
     }
@@ -429,7 +432,7 @@ export class SelectionPanel {
     fallBack.disabled = fallBackReason !== undefined;
     fallBack.title =
       fallBackReason ??
-      "Move selected ground combat units toward your headquarters.";
+      "Recuar unidades de combate selecionadas em direção ao Quartel-General.";
     refreshFreezeShotButton(selected);
     const holdButton = $<HTMLButtonElement>("hold-position");
     const holdEligible = selected.filter(canHoldPosition);
@@ -450,8 +453,8 @@ export class SelectionPanel {
       view.paused ||
       view.state.outcome !== "playing";
     holdButton.title = onlyUavs
-      ? "UAVs circle their loiter point and cannot hold position."
-      : "Hold position (Shift+X): stay anchored and fire only at enemies in range (excludes UAVs and non-combat units).";
+      ? "VANTs circulam o ponto de patrulha e não podem manter posição."
+      : "Manter posição (Shift+X): ficar parado e atirar apenas nos inimigos ao alcance.";
     holdButton.setAttribute(
       "aria-pressed",
       allHolding ? "true" : partialHolding ? "mixed" : "false",

@@ -41,7 +41,7 @@ describe("Command panel divider hint (#788)", () => {
   it("keeps the description for assistive technology and hides the visual copy from it", () => {
     const markup = dividerHintMarkup();
     expect(markup).toContain('id="sidebar-divider-help"');
-    expect(markup).toMatch(/Home or a double-click restores/);
+    expect(markup).toMatch(/Home ou clique duplo restaura/);
     expect(markup).toMatch(/id="sidebar-divider-hint"[^>]*aria-hidden="true"/);
     expect(markup).not.toContain("aria-live");
   });

@@ -11,7 +11,7 @@ import { enterReplayView } from "./replay-bar";
 /** "Open replay file" on the main menu (#740). */
 export function replayFileButton(className = "secondary-button"): string {
   const role = className.includes("start-menu-item") ? ' role="menuitem"' : "";
-  return `<button id="open-replay" type="button" class="${className}"${role} disabled title="Watch a match saved with Download replay.">Open replay file</button>
+  return `<button id="open-replay" type="button" class="${className}"${role} disabled title="Assistir a uma partida salva com Baixar replay.">Abrir arquivo de replay</button>
     <input id="replay-file-input" type="file" accept="${REPLAY_FILE_EXTENSION},application/json" hidden />`;
 }
 
@@ -42,14 +42,14 @@ export function bindReplayFile(battle: BattleScene): void {
     if (!file) return;
     // Refuse an oversized file before reading any of it.
     if (file.size > MAX_REPLAY_FILE_SIZE) {
-      note.textContent = "This replay file is too large.";
+      note.textContent = "Este arquivo de replay é grande demais.";
       return;
     }
     let text: string;
     try {
       text = await file.text();
     } catch {
-      note.textContent = "The replay file could not be read.";
+      note.textContent = "Não foi possível ler o arquivo de replay.";
       return;
     }
     const result = parseReplayFile(text, BUILD_INFO.revision);

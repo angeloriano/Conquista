@@ -82,7 +82,7 @@ it("draws both fronts, cues a new loss first, then announces a subsequent raid",
   attackAlerts.record({ kind: "soldier", x: 10500, y: 500, health: 40 }, 1);
   draw(2);
   expect(canvas.arc).toHaveBeenCalledTimes(2);
-  expect(status.textContent).toContain("Harvester lost");
+  expect(status.textContent).toContain("Colheitadeira perdido");
   expect(sound).toHaveBeenCalledExactlyOnceWith("loss-alert");
   draw(3);
   expect(sound).toHaveBeenCalledTimes(1);
@@ -91,7 +91,7 @@ it("draws both fronts, cues a new loss first, then announces a subsequent raid",
     3,
   );
   draw(4);
-  expect(status.textContent).toContain("Headquarters under attack");
+  expect(status.textContent).toContain("Quartel-General sob ataque");
   expect(sound).toHaveBeenLastCalledWith("attack-alert");
   draw(90);
   expect(status.textContent).toBe("");
@@ -117,7 +117,7 @@ it("offers the shown incident as a button that jumps to it (#752)", () => {
   const east = { x: hq.x + 20_000, y: hq.y };
   attackAlerts.record({ kind: "tank", ...east, health: 0 }, 1);
   draw(2);
-  expect(status.textContent).toBe("Tank lost · east of HQ");
+  expect(status.textContent).toBe("Tanque perdido · ao leste do QG");
   const button = status.child!;
   expect(button.type).toBe("button");
   button.fire("click");
@@ -134,7 +134,7 @@ it("offers the shown incident as a button that jumps to it (#752)", () => {
   draw(4);
   const newer = status.child!;
   expect(newer).not.toBe(button);
-  expect(status.textContent).toBe("Harvester under attack · near HQ");
+  expect(status.textContent).toBe("Colheitadeira sob ataque · perto do QG");
   button.fire("click");
   expect(jump).toHaveBeenLastCalledWith(expect.objectContaining(east));
   newer.fire("click");
@@ -168,19 +168,19 @@ it("adds no direction for the headquarters itself or without one (#752)", () => 
     1,
   );
   draw(2);
-  expect(status.textContent).toBe("Headquarters under attack");
+  expect(status.textContent).toBe("Quartel-General sob ataque");
 
   // A destroyed headquarters is no landmark any more.
   attackAlerts.reset();
   hq.health = 0;
   attackAlerts.record({ kind: "tank", x: 500, y: 500, health: 0 }, 3);
   draw(4);
-  expect(status.textContent).toBe("Tank lost");
+  expect(status.textContent).toBe("Tanque perdido");
 
   // A combat laboratory has no headquarters to measure from.
   state.entities = state.entities.filter((e) => e.kind !== "headquarters");
   attackAlerts.reset();
   attackAlerts.record({ kind: "harvester", x: 500, y: 500, health: 0 }, 5);
   draw(6);
-  expect(status.textContent).toBe("Harvester lost");
+  expect(status.textContent).toBe("Colheitadeira perdido");
 });

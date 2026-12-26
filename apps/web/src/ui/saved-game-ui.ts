@@ -1,4 +1,3 @@
-import { BATTLEFIELDS } from "@bac/content";
 import type { Difficulty, GameMode } from "@bac/shared";
 import type { BattleScene } from "../game/BattleScene";
 import { view } from "../game/session";
@@ -19,38 +18,39 @@ import {
 } from "../saved-game";
 import { loadedSaveUnchanged, saveCheckpoint } from "../save-checkpoint";
 import { $ } from "./dom";
+import { battlefieldNamePt } from "../i18n/pt-br";
 import { formatMatchTime } from "./match-summary";
 import { closeDialogsOnEscape } from "./settings-dialog";
 import { disarmRestart } from "./restart-confirmation";
 
 /** Names the menu shows for a saved match's mode and difficulty (#572). */
 const MODE_NAMES: Record<GameMode, string> = {
-  skirmish: "Skirmish",
-  survival: "Survival",
-  naval: "Naval Warfare",
-  laboratory: "Combat Laboratory",
+  skirmish: "Escaramuça",
+  survival: "Sobrevivência",
+  naval: "Guerra Naval",
+  laboratory: "Laboratório de Combate",
   sandbox: "Sandbox",
 };
 const DIFFICULTY_NAMES: Record<Difficulty, string> = {
-  easy: "Easy",
+  easy: "Fácil",
   normal: "Normal",
-  hard: "Hard",
+  hard: "Difícil",
 };
 
 type SavedSummary = NonNullable<ReturnType<typeof peekSavedGame>>;
 let loaded: { slot: Slot; contents: string } | null = null;
 
 function summary(saved: SavedSummary): string {
-  const when = new Date(saved.savedAt).toLocaleString(undefined, {
+  const when = new Date(saved.savedAt).toLocaleString("pt-BR", {
     dateStyle: "medium",
     timeStyle: "short",
   });
   return [
     MODE_NAMES[saved.mode],
     saved.difficulty && DIFFICULTY_NAMES[saved.difficulty],
-    BATTLEFIELDS[saved.battlefield].name,
+    battlefieldNamePt(saved.battlefield),
     formatMatchTime(saved.tick),
-    `saved ${when}`,
+    `salvo em ${when}`,
   ]
     .filter(Boolean)
     .join(" · ");
@@ -73,7 +73,7 @@ export function refreshContinue(): void {
   $("continue-summary").textContent = saved
     ? ` ${summary(saved)}`
     : occupied.length === 2
-      ? " 2 saves"
+      ? " 2 jogos salvos"
       : "";
 }
 
@@ -92,13 +92,13 @@ const SLOT_DIALOG = "save-slots-dialog";
 export function saveSlotsDialog(): string {
   const options = SLOTS.map(
     (slot) =>
-      `<div class="save-slot-row"><button id="save-slot-${slot}" class="secondary-button" type="button"><strong>Slot ${slot}</strong> <span id="save-slot-summary-${slot}"></span></button><button id="delete-save-slot-${slot}" class="secondary-button save-slot-delete" type="button" aria-label="Delete Slot ${slot}" hidden>Delete</button></div>`,
+      `<div class="save-slot-row"><button id="save-slot-${slot}" class="secondary-button" type="button"><strong>Espaço ${slot}</strong> <span id="save-slot-summary-${slot}"></span></button><button id="delete-save-slot-${slot}" class="secondary-button save-slot-delete" type="button" aria-label="Excluir Espaço ${slot}" hidden>Excluir</button></div>`,
   ).join("");
   return `<dialog id="${SLOT_DIALOG}" aria-labelledby="save-slots-title">
     <div class="section-heading"><h2 id="save-slots-title"></h2></div>
     <form method="dialog"><div class="save-slot-options">${options}</div>
     <p id="save-slots-note" role="status"></p>
-    <button id="save-slots-cancel" class="secondary-button" type="button">Cancel</button></form>
+    <button id="save-slots-cancel" class="secondary-button" type="button">Cancelar</button></form>
   </dialog>`;
 }
 
@@ -113,7 +113,7 @@ function confirmationDialog(
     <div class="section-heading"><h2 id="${name}-title">${title}</h2></div>
     <p id="${name}-note">${note}</p>
     <form method="dialog">
-      <button class="secondary-button" autofocus>Cancel</button>
+      <button class="secondary-button" autofocus>Cancelar</button>
       <button class="primary-button" id="${name}-confirm" type="button">${confirm}</button>
     </form>
   </dialog>`;
@@ -124,16 +124,21 @@ const REPLACE_DIALOG = "replace-save-dialog";
 export function replaceSaveDialog(): string {
   return confirmationDialog(
     "replace-save",
-    "Replace saved match?",
-    "Saving this match will replace the saved match on this device.",
-    "Replace and leave",
+    "Substituir partida salva?",
+    "Salvar esta partida substituirá o registro salvo neste dispositivo.",
+    "Substituir e sair",
   );
 }
 
 const DELETE_DIALOG = "delete-save-dialog";
 
 export function deleteSaveDialog(): string {
-  return confirmationDialog("delete-save", "Delete saved match?", "", "Delete");
+  return confirmationDialog(
+    "delete-save",
+    "Excluir partida salva?",
+    "",
+    "Excluir",
+  );
 }
 
 /** What the delete confirmation says about a slot's current text. */
@@ -144,8 +149,8 @@ function deleteQuestion(slot: Slot, contents: string): string {
     removeItem: () => {},
   });
   return saved
-    ? `Delete Slot ${slot} — ${summary(saved)}? This can't be undone.`
-    : `Delete Slot ${slot}? Its saved match can't be read. This can't be undone.`;
+    ? `Excluir Espaço ${slot} — ${summary(saved)}? Isso não pode ser desfeito.`
+    : `Excluir Espaço ${slot}? Não foi possível ler esta partida salva. Isso não pode ser desfeito.`;
 }
 
 function readSlot(slot: Slot): string | null | undefined {
@@ -197,7 +202,8 @@ export function bindSavedGame(battle: BattleScene, toMenu: () => void): void {
     const contents = readSlot(slot);
     const message = picker.open ? pickerNote : $("continue-note");
     if (contents === undefined) {
-      message.textContent = "Saved games are not available in this browser.";
+      message.textContent =
+        "Jogos salvos não estão disponíveis neste ambiente.";
       return;
     }
     const result = parseSavedGame(contents);
@@ -225,7 +231,7 @@ export function bindSavedGame(battle: BattleScene, toMenu: () => void): void {
       return;
     }
     view.message =
-      "Could not save: browser storage is full or unavailable, or this match cannot be restored. The match continues.";
+      "Não foi possível salvar: o armazenamento está cheio ou indisponível, ou esta partida não pode ser restaurada. A partida continua.";
   };
 
   const saveAndStay = (slot: Slot) => {
@@ -238,9 +244,9 @@ export function bindSavedGame(battle: BattleScene, toMenu: () => void): void {
     );
     if (result.ok) {
       checkpoint = { state: view.state, slot, contents: result.contents };
-      view.message = `Saved to Slot ${slot} at ${formatMatchTime(result.tick)}.`;
+      view.message = `Salvo no Espaço ${slot} em ${formatMatchTime(result.tick)}.`;
     } else {
-      view.message = `Could not save to Slot ${slot}: browser storage is full or unavailable, or this match cannot be restored. Your previous save is unchanged.`;
+      view.message = `Não foi possível salvar no Espaço ${slot}: o armazenamento está cheio ou indisponível, ou esta partida não pode ser restaurada. Seu salvamento anterior foi mantido.`;
     }
     checkpointButton.focus();
   };
@@ -262,11 +268,11 @@ export function bindSavedGame(battle: BattleScene, toMenu: () => void): void {
     if (contents && !sameSave(slot, contents)) {
       pending = { state: view.state, slot, contents, leave: leaving };
       note.textContent = leaving
-        ? `Saving this match will replace Slot ${slot} on this device.`
-        : `Saving this match will replace Slot ${slot} on this device. You stay in this paused match.`;
+        ? `Salvar esta partida substituirá o Espaço ${slot} neste dispositivo.`
+        : `Salvar esta partida substituirá o Espaço ${slot} neste dispositivo. Você continuará nesta partida pausada.`;
       $("replace-save-confirm").textContent = leaving
-        ? "Replace and leave"
-        : "Replace and save";
+        ? "Substituir e sair"
+        : "Substituir e salvar";
       dialog.showModal();
       return;
     }
@@ -280,8 +286,8 @@ export function bindSavedGame(battle: BattleScene, toMenu: () => void): void {
       $(`save-slot-summary-${slot}`).textContent = saved
         ? summary(saved)
         : occupied
-          ? "Unreadable save"
-          : "Empty";
+          ? "Arquivo ilegível"
+          : "Vazio";
       $<HTMLButtonElement>(`save-slot-${slot}`).disabled =
         choosing === "continue" && !saved;
       // Deleting is a main menu action, not part of saving a match (#721).
@@ -292,7 +298,7 @@ export function bindSavedGame(battle: BattleScene, toMenu: () => void): void {
   let pickerOpener: HTMLElement | null = null;
   const openPicker = (
     action: typeof choosing,
-    title = action === "save" ? "Choose a save slot" : "Continue a saved match",
+    title = action === "save" ? "Escolha um espaço" : "Continuar partida salva",
   ) => {
     if (picker.open) return;
     choosing = action;
@@ -327,14 +333,14 @@ export function bindSavedGame(battle: BattleScene, toMenu: () => void): void {
   let deleting: { slot: Slot; contents: string } | null = null;
   const askDelete = (slot: Slot, contents: string, changed = false) => {
     deleteNote.textContent =
-      (changed ? `Slot ${slot} changed. ` : "") +
+      (changed ? `O Espaço ${slot} foi alterado. ` : "") +
       deleteQuestion(slot, contents);
-    deleteConfirm.textContent = `Delete Slot ${slot}`;
+    deleteConfirm.textContent = `Excluir Espaço ${slot}`;
   };
   const unavailable = (slot: Slot) =>
-    `Could not delete Slot ${slot}: browser storage is unavailable. Your saves are unchanged.`;
+    `Não foi possível excluir o Espaço ${slot}: o armazenamento está indisponível. Seus jogos salvos foram mantidos.`;
   const slotGone = (slot: Slot) => {
-    pickerNote.textContent = `Slot ${slot} is already empty.`;
+    pickerNote.textContent = `O Espaço ${slot} já está vazio.`;
     showSlots();
     refreshContinue();
   };
@@ -375,7 +381,7 @@ export function bindSavedGame(battle: BattleScene, toMenu: () => void): void {
     } else if (result === "unavailable") {
       pickerNote.textContent = unavailable(slot);
     } else {
-      pickerNote.textContent = `Slot ${slot} deleted.`;
+      pickerNote.textContent = `Espaço ${slot} excluído.`;
       showSlots();
       refreshContinue();
     }
@@ -402,7 +408,7 @@ export function bindSavedGame(battle: BattleScene, toMenu: () => void): void {
     else continueFrom(occupied[0] ?? 1);
   });
   manageButton.addEventListener("click", () =>
-    openPicker("continue", "Saved matches"),
+    openPicker("continue", "Partidas salvas"),
   );
   saveButton.addEventListener("click", () => {
     startSave(true, saveButton);
@@ -421,8 +427,8 @@ export function bindSavedGame(battle: BattleScene, toMenu: () => void): void {
     } else if (occupiedSlots().length) {
       if (leave) openPicker("save");
       else {
-        openPicker("save", "Save this match");
-        pickerNote.textContent = "You stay in this paused match.";
+        openPicker("save", "Salvar esta partida");
+        pickerNote.textContent = "Você permanece nesta partida pausada.";
       }
     } else {
       chooseSaveSlot(1);
@@ -438,7 +444,7 @@ export function bindSavedGame(battle: BattleScene, toMenu: () => void): void {
     if (contents && contents !== pending.contents) {
       pending.contents = contents;
       note.textContent =
-        "The saved match changed. Confirm again to replace the current save.";
+        "A partida salva mudou. Confirme novamente para substituir o registro atual.";
       return;
     }
     dialog.close();

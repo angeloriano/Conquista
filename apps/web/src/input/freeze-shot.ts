@@ -17,7 +17,7 @@ export function targetingFreezeShot(): boolean {
 export function cancelFreezeShot(): boolean {
   if (armed === undefined) return false;
   armed = undefined;
-  view.message = "Freeze Shot cancelled.";
+  view.message = "Disparo Congelante cancelado.";
   return true;
 }
 
@@ -36,7 +36,7 @@ export function toggleFreezeShot(): void {
   enterTargeting("freeze-shot");
   armed = unit.id;
   view.message =
-    "Click an enemy ground unit in the blue ring to stop and fire. Esc cancels.";
+    "Clique em uma unidade terrestre inimiga no anel azul para parar e congelar. Esc cancela.";
 }
 
 export function fireFreezeShotAt(target: Entity | undefined): boolean {
@@ -46,8 +46,9 @@ export function fireFreezeShotAt(target: Entity | undefined): boolean {
     issue({ type: "freeze-shot", trooperId: armed, targetId: target.id })
   ) {
     cancelFreezeShot();
-    view.message = "Freeze Shot launched.";
-  } else if (!target) view.message = "Choose a visible enemy ground unit.";
+    view.message = "Disparo Congelante disparado.";
+  } else if (!target)
+    view.message = "Escolha uma unidade terrestre inimiga visível.";
   return true;
 }
 

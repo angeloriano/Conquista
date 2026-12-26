@@ -18,7 +18,7 @@ let dragging = false;
 
 /** Describe the slider's selected time, including a drag preview or pending seek. */
 function updateSeekValueText(seek: HTMLInputElement, length: number): void {
-  const text = `${formatMatchTime(Number(seek.value))} of ${formatMatchTime(length)}`;
+  const text = `${formatMatchTime(Number(seek.value))} de ${formatMatchTime(length)}`;
   if (seek.getAttribute("aria-valuetext") !== text)
     seek.setAttribute("aria-valuetext", text);
 }
@@ -29,15 +29,15 @@ export function replayBar(): string {
     (speed) =>
       `<button type="button" class="small-button" data-replay-speed="${speed}" aria-pressed="${speed === 1}">${speed}×</button>`,
   ).join("");
-  return `<section id="replay-bar" class="replay-bar" aria-label="Match replay" hidden>
+  return `<section id="replay-bar" class="replay-bar" aria-label="Replay da partida" hidden>
     <span class="eyebrow">REPLAY</span>
-    <button id="replay-toggle" type="button" class="small-button"${keyShortcuts("Space")}>Pause <kbd>SPACE</kbd></button>
-    <button id="replay-back" type="button" class="small-button" aria-label="Back 10 seconds" title="Back 10 seconds">−10s</button>
-    <button id="replay-forward" type="button" class="small-button" aria-label="Forward 10 seconds" title="Forward 10 seconds">+10s</button>
-    <input id="replay-seek" type="range" min="0" max="1" step="1" value="0" aria-label="Replay position" />
+    <button id="replay-toggle" type="button" class="small-button"${keyShortcuts("Space")}>Pausar <kbd>ESPAÇO</kbd></button>
+    <button id="replay-back" type="button" class="small-button" aria-label="Voltar 10 segundos" title="Voltar 10 segundos">−10s</button>
+    <button id="replay-forward" type="button" class="small-button" aria-label="Avançar 10 segundos" title="Avançar 10 segundos">+10s</button>
+    <input id="replay-seek" type="range" min="0" max="1" step="1" value="0" aria-label="Posição do replay" />
     <span id="replay-time" class="replay-time" aria-hidden="true">00:00 / 00:00</span>
-    <span class="replay-speeds" role="group" aria-label="Replay speed">${speeds}</span>
-    <button id="replay-close" type="button" class="small-button" title="Back to results (Escape)">Back to results</button>
+    <span class="replay-speeds" role="group" aria-label="Velocidade do replay">${speeds}</span>
+    <button id="replay-close" type="button" class="small-button" title="Voltar aos resultados (Esc)">Voltar aos resultados</button>
     <span id="replay-status" class="replay-status" role="status" aria-live="polite"></span>
   </section>`;
 }
@@ -89,8 +89,8 @@ function resultButton(id: string, text: string): HTMLButtonElement {
  * main menu rather than to a result card.
  */
 export function bindReplay(battle: BattleScene, toMenu: () => void): void {
-  const watch = resultButton("watch-replay", "Watch replay");
-  resultButton("download-replay", "Download replay").addEventListener(
+  const watch = resultButton("watch-replay", "Assistir replay");
+  resultButton("download-replay", "Baixar replay").addEventListener(
     "click",
     downloadReplay,
   );
@@ -169,11 +169,12 @@ export function updateReplayUi(): void {
   const bar = $("replay-bar");
   bar.hidden = !replay;
   if (!replay) return;
-  const closeLabel = replay.origin === "file" ? "Main menu" : "Back to results";
+  const closeLabel =
+    replay.origin === "file" ? "Menu principal" : "Voltar aos resultados";
   const closeButton = $("replay-close");
   if (closeButton.textContent !== closeLabel) {
     closeButton.textContent = closeLabel;
-    closeButton.title = `${closeLabel} (Escape)`;
+    closeButton.title = `${closeLabel} (Esc)`;
   }
   const seek = $<HTMLInputElement>("replay-seek");
   if (seek.max !== String(replay.length)) seek.max = String(replay.length);
@@ -185,7 +186,7 @@ export function updateReplayUi(): void {
     $("replay-time").textContent =
       `${formatMatchTime(replay.tick)} / ${formatMatchTime(replay.length)}`;
   $("replay-toggle").innerHTML =
-    `${replay.paused ? "Play" : "Pause"} <kbd>SPACE</kbd>`;
+    `${replay.paused ? "Reproduzir" : "Pausar"} <kbd>ESPAÇO</kbd>`;
   for (const button of document.querySelectorAll<HTMLElement>(
     "[data-replay-speed]",
   ))
@@ -195,15 +196,15 @@ export function updateReplayUi(): void {
     );
   const status = $("replay-status");
   const text = replay.problem
-    ? `${replay.problem} The replay was stopped.`
+    ? `${replay.problem} O replay foi interrompido.`
     : replay.seeking
-      ? `Jumping to ${formatMatchTime(replay.seekTarget ?? 0)}…`
+      ? `Indo para ${formatMatchTime(replay.seekTarget ?? 0)}…`
       : replay.ended
-        ? "End of the match. This replay matches the recorded match."
+        ? "Fim da partida. Este replay corresponde à partida gravada."
         : // A file is only known to reproduce its match once it reaches the
           // recorded end hash (#740).
           replay.origin === "file"
-          ? "Unverified until it reaches the end of the match."
+          ? "Não verificado até chegar ao fim da partida."
           : "";
   if (status.textContent !== text) status.textContent = text;
   status.dataset.problem = String(!!replay.problem);

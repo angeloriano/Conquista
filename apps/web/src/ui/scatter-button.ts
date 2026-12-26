@@ -5,10 +5,11 @@ import { issue, view } from "../game/session";
 import { $ } from "./dom";
 import { keyShortcuts } from "./key-hint";
 import { orderHotkey, orderSymbol, SCATTER_ART } from "./order-art";
+import { translateReasonPt } from "../i18n/pt-br";
 
 /** The Scatter order button (#756), shown while eligible infantry is selected. */
 export function scatterButton(): string {
-  return `<button id="scatter" class="production-button order-tile" type="button"${keyShortcuts(SCATTER_SHORTCUT)} hidden title="Scatter (${SCATTER_SHORTCUT}): spread the selected infantry apart, each at most two tiles from where it stands.">${orderHotkey(SCATTER_SHORTCUT)}${orderSymbol(SCATTER_ART)}<strong>Scatter</strong><span class="unit-meta" aria-hidden="true"><span class="unit-time">Spread</span></span></button>`;
+  return `<button id="scatter" class="production-button order-tile" type="button"${keyShortcuts(SCATTER_SHORTCUT)} hidden title="Dispersar (${SCATTER_SHORTCUT}): espalha a infantaria selecionada em até dois blocos de distância.">${orderHotkey(SCATTER_SHORTCUT)}${orderSymbol(SCATTER_ART)}<strong>Dispersar</strong><span class="unit-meta" aria-hidden="true"><span class="unit-time">Espalhar</span></span></button>`;
 }
 
 /** The player's selected units a scatter command would consider. */
@@ -24,16 +25,16 @@ function selectedIds(): number[] {
  */
 export function scatterBlocked(): string {
   if (!view.started || view.state.outcome !== "playing") return "";
-  if (view.paused) return "Resume the match to scatter.";
+  if (view.paused) return "Retome a partida para dispersar.";
   const ids = selectedIds();
-  if (!ids.length) return "Select infantry that can scatter.";
+  if (!ids.length) return "Selecione infantaria capaz de dispersar.";
   const result = validateCommand(view.state, {
     type: "scatter",
     playerId: 0,
     tick: view.state.tick,
     entityIds: ids,
   });
-  return result.ok ? "" : result.reason;
+  return result.ok ? "" : translateReasonPt(result.reason);
 }
 
 /** Spreads the selected infantry apart: the button and the key call this. */
@@ -45,7 +46,7 @@ export function useScatter(): void {
     return;
   }
   if (issue({ type: "scatter", entityIds: selectedIds() }))
-    view.message = "Scattering.";
+    view.message = "Dispersando.";
 }
 
 export function bindScatterButton(): void {

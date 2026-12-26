@@ -68,40 +68,40 @@ export function nextSteps(
   return [
     {
       id: "harvesters",
-      label: "Keep Harvesters busy",
+      label: "Mantenha as Colheitadeiras ativas",
       detail: idleHarvesters
-        ? `${idleHarvesters} idle. Right-click crystals to send ${idleHarvesters === 1 ? "it" : "them"} back.`
-        : "Every Harvester is working.",
+        ? `${idleHarvesters} ${idleHarvesters === 1 ? "ociosa" : "ociosas"}. Clique direito nos cristais para enviar.`
+        : "Todas as Colheitadeiras estão trabalhando.",
       done: idleHarvesters === 0,
     },
     {
       id: "credits",
-      label: "Spend your credits",
+      label: "Gaste seus créditos",
       detail: creditsPiling
-        ? `${credits.toLocaleString()} credits unused. Train units or build a Turret.`
+        ? `${credits.toLocaleString("pt-BR")} créditos parados. Treine unidades ou construa uma Torreta.`
         : producing
-          ? "Production is running."
-          : "No credits piling up.",
+          ? "Produção em andamento."
+          : "Nenhum crédito acumulado.",
       done: !creditsPiling,
     },
     {
       id: "scout",
-      label: "Find the enemy HQ",
+      label: "Encontre o QG inimigo",
       detail: hqFound
-        ? "Enemy HQ located."
-        : "Send a unit out to scout the map.",
+        ? "QG inimigo localizado."
+        : "Envie uma unidade para explorar o mapa.",
       done: hqFound,
     },
     {
       id: "attack",
-      label: "Attack",
+      label: "Atacar",
       detail: attacking
-        ? "Your army is on the attack."
+        ? "Seu exército está atacando."
         : !hqFound
-          ? "Find the enemy HQ first."
+          ? "Encontre o QG inimigo primeiro."
           : army.length < ARMY_READY
-            ? `Build up your army (${army.length} / ${ARMY_READY}).`
-            : "Army ready. Select it and Attack move (E) toward red HQ.",
+            ? `Reforce seu exército (${army.length} / ${ARMY_READY}).`
+            : "Exército pronto. Selecione-o e use Atacar mov. (E) rumo ao QG vermelho.",
       done: attacking,
     },
   ];
@@ -152,7 +152,7 @@ export class NextStepCue {
     if (!this.attacked) return [...steps];
     return steps.map((step) =>
       step.id === "attack" && !step.done
-        ? { ...step, done: true, detail: "You've launched an attack." }
+        ? { ...step, done: true, detail: "Você lançou um ataque." }
         : step,
     );
   }

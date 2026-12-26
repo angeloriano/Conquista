@@ -14,6 +14,11 @@ import {
 import { issue, view } from "../game/session";
 import { $ } from "./dom";
 import { orderSymbol } from "./order-art";
+import {
+  UNIT_UPGRADE_TEXT_PT,
+  translateReasonPt,
+  unitUpgradeNamePt,
+} from "../i18n/pt-br";
 
 const buttonId = (upgrade: UnitUpgradeKind): string => `upgrade-${upgrade}`;
 
@@ -54,7 +59,8 @@ export function unitUpgradeButtonView(
   );
   const buyable = summary.ids.length > 0;
   let note = "";
-  let title = `${definition.description} (${base} → ${base + definition.damageBonus} damage per shot). Installs in ${definition.upgradeTicks / TICKS_PER_SECOND} s while the unit keeps fighting. Bought per unit; no refund.`;
+  const ptUpgrade = UNIT_UPGRADE_TEXT_PT[upgrade];
+  let title = `${ptUpgrade.description} (${base} → ${base + definition.damageBonus} de dano por tiro). Instala em ${definition.upgradeTicks / TICKS_PER_SECOND} s enquanto a unidade continua lutando. Comprado por unidade; sem reembolso.`;
   let affordable = true;
   if (buyable) {
     const check = validateCommand(state, {
@@ -66,8 +72,8 @@ export function unitUpgradeButtonView(
     });
     if (!check.ok) {
       affordable = false;
-      note = check.reason;
-      title = check.reason;
+      note = translateReasonPt(check.reason);
+      title = note;
     }
   } else {
     // Nothing to buy: say whether the selection is done, installing or
@@ -75,26 +81,26 @@ export function unitUpgradeButtonView(
     const waiting = own.filter((e) => !unitUpgradeComplete(state, e));
     const installing = waiting.filter((e) => e.upgradeReadyTick !== undefined);
     note = installing.length
-      ? `Installing · ${Math.ceil(
+      ? `Instalando · ${Math.ceil(
           Math.min(...installing.map((e) => unitUpgradeRemaining(state, e))) /
             TICKS_PER_SECOND,
         )} s`
       : waiting.length
-        ? "Ordered"
-        : "Installed";
-    title = summary.reason ?? note;
+        ? "Na fila"
+        : "Instalado";
+    title = summary.reason ? translateReasonPt(summary.reason) : note;
   }
-  if (state.outcome !== "playing") title = "The match is over.";
+  if (state.outcome !== "playing") title = "A partida terminou.";
   else if (!active && buyable && affordable)
-    title = `${view.started ? "Resume the match" : "Start the match"} to upgrade.`;
+    title = `${view.started ? "Retome a partida" : "Inicie a partida"} para melhorar.`;
   return {
     hidden,
     disabled: !active || !buyable || !affordable,
     // In a larger selection, say how many of its units the price covers.
     label:
       buyable && selected.length > 1
-        ? `${definition.name} ${bonus} ×${summary.ids.length}`
-        : `${definition.name} ${bonus}`,
+        ? `${ptUpgrade.name} ${bonus} ×${summary.ids.length}`
+        : `${ptUpgrade.name} ${bonus}`,
     cost: buyable ? `◆ ${summary.cost}` : null,
     note,
     title,
@@ -127,7 +133,7 @@ export function bindUnitUpgradeButtons(): void {
         return;
       }
       if (issue({ type: "upgrade-unit", upgrade, entityIds: buttonView.ids }))
-        view.message = `${UNIT_UPGRADES[upgrade].name} ordered for ${buttonView.ids.length} ${buttonView.ids.length === 1 ? "unit" : "units"}.`;
+        view.message = `${unitUpgradeNamePt(upgrade)} solicitado para ${buttonView.ids.length} ${buttonView.ids.length === 1 ? "unidade" : "unidades"}.`;
     });
 }
 

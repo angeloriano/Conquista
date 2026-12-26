@@ -14,25 +14,25 @@ it.each(["tank", "harvester", "anti-tank-drone"] as const)(
     const def = DEFINITIONS[kind];
     const stats = pieceStats(kind);
     expect(stats.slice(0, 2)).toEqual([
-      { label: "Health", value: String(def.health) },
+      { label: "Vida", value: String(def.health) },
       kind === "anti-tank-drone"
         ? {
-            label: "Impact damage",
-            value: `${ANTI_TANK_DRONE_IMPACT_FRACTION * 100}% of Tank max health`,
+            label: "Dano de impacto",
+            value: `${ANTI_TANK_DRONE_IMPACT_FRACTION * 100}% da vida máx. do Tanque`,
           }
         : {
-            label: "Base damage per shot",
-            value: def.weapon ? String(def.weapon.damage) : "No attack",
+            label: "Dano base por disparo",
+            value: def.weapon ? String(def.weapon.damage) : "Sem ataque",
           },
     ]);
     expect(almanacEntry(kind).headline.slice(0, stats.length)).toEqual(stats);
-    expect(pieceStatsText(kind)).toContain(`Max health: ${def.health}`);
+    expect(pieceStatsText(kind)).toContain(`Vida máxima: ${def.health}`);
   },
 );
 it("distinguishes ordered abilities from a normal weapon", () => {
   expect(pieceStatsText("headquarters")).toContain(
-    `No attack · Airstrike damage: ${AIRSTRIKE_DAMAGE}`,
+    `Sem ataque · Dano do ataque aéreo: ${AIRSTRIKE_DAMAGE}`,
   );
-  expect(pieceStatsText("soldier")).toContain(`Mine damage: ${MINE_DAMAGE}`);
+  expect(pieceStatsText("soldier")).toContain(`Dano da mina: ${MINE_DAMAGE}`);
   expect(pieceStats("harvester")).toHaveLength(2);
 });

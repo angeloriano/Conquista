@@ -1,18 +1,18 @@
 import { showCommandTab } from "../ui/command-tabs";
 import { TILE, type ConstructibleKind, type Point } from "@bac/shared";
-import { DEFINITIONS } from "@bac/content";
+import { entityNamePt, translateReasonPt } from "../i18n/pt-br";
 
 /** What the status line says while a site is chosen. */
 function siteHint(kind: ConstructibleKind): string {
   if (kind === "refinery")
-    return "Choose explored ground near active crystals. Escape or right click cancels.";
+    return "Escolha terreno explorado perto de cristais ativos. Esc ou botão direito cancela.";
   if (kind === "observation-tower")
-    return "Choose a site in your territory; the dotted ring shows what it will reveal once built. Escape or right click cancels.";
+    return "Escolha um local no seu território; o anel pontilhado mostra o que será revelado ao concluir. Esc ou botão direito cancela.";
   if (kind === "crystal-extractor")
-    return "Choose a site within 2 tiles of a crystal field no extractor mines yet; the ringed field is the one it will mine. Escape or right click cancels.";
+    return "Escolha um local a até 2 blocos de um campo de cristais sem outro extrator; o campo marcado é o que será extraído. Esc ou botão direito cancela.";
   return kind === "port"
-    ? "Choose a site for the Port on a river bank. Escape or right click cancels."
-    : `Choose a site for the ${DEFINITIONS[kind].name} near your headquarters. Escape or right click cancels.`;
+    ? "Escolha um local para o Porto na margem de água. Esc ou botão direito cancela."
+    : `Escolha um local para ${entityNamePt(kind)} perto do Quartel-General. Esc ou botão direito cancela.`;
 }
 import { buildReadiness, reachableWater, siteCheck } from "@bac/simulation";
 import { issue, refuse, view } from "../game/session";
@@ -54,7 +54,7 @@ registerTargeting(
 export function togglePlacement(kind: ConstructibleKind): void {
   if (placing === kind) {
     cancelPlacement();
-    view.message = "Construction cancelled.";
+    view.message = "Construção cancelada.";
     sound("cancel");
     return;
   }
@@ -80,7 +80,7 @@ export function togglePlacement(kind: ConstructibleKind): void {
 export function buildFromShortcut(kind: ConstructibleKind): void {
   const decision = buildShortcutDecision(view);
   if (!decision.ok) {
-    if (decision.reason) view.message = decision.reason;
+    if (decision.reason) view.message = translateReasonPt(decision.reason);
     return;
   }
   showCommandTab("buildings");
@@ -95,8 +95,8 @@ function reachNote(kind: ConstructibleKind, tileX: number, tileY: number) {
   if (kind !== "port") return "";
   const tiles = reachableWater(view.state, tileX, tileY);
   return tiles < SMALL_WATER_TILES
-    ? ` Its ships stay in this small lake of ${tiles} water tiles.`
-    : ` Its ships can sail ${tiles} water tiles from here.`;
+    ? ` Os navios ficam neste pequeno lago de ${tiles} blocos de água.`
+    : ` Os navios alcançam ${tiles} blocos de água a partir daqui.`;
 }
 
 /** Below this, the water is a lake or canal that does not lead anywhere. */
@@ -116,8 +116,8 @@ export function updatePlacementHover(world: Point | undefined): void {
   if (!kind) return;
   const site = siteCheck(view.state, 0, kind, tileX, tileY);
   const message = site.ok
-    ? `Left click to build the ${DEFINITIONS[kind].name}.${reachNote(kind, tileX, tileY)}`
-    : site.reason;
+    ? `Clique esquerdo para construir ${entityNamePt(kind)}.${reachNote(kind, tileX, tileY)}`
+    : translateReasonPt(site.reason);
   if (
     hover?.tileX !== tileX ||
     hover.tileY !== tileY ||
@@ -138,7 +138,7 @@ export function handlePlacementClick(
   if (!kind) return false;
   if (button === 2) {
     cancelPlacement();
-    view.message = "Construction cancelled.";
+    view.message = "Construção cancelada.";
     sound("cancel");
   } else if (button === 0 && !dragged) {
     if (
@@ -150,7 +150,7 @@ export function handlePlacementClick(
       })
     ) {
       cancelPlacement();
-      view.message = `${DEFINITIONS[kind].name} under construction.`;
+      view.message = `${entityNamePt(kind)} em construção.`;
     }
   }
   return true;

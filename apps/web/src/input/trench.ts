@@ -43,10 +43,10 @@ function selectedSentinel(): Entity | undefined {
 }
 
 const TRENCH_PROMPT =
-  "Click an open tile within 2 tiles to dig a trench. Escape or right click cancels.";
-const TRENCH_CANCELLED = "Trench digging cancelled.";
+  "Clique em um bloco livre a até 2 blocos para cavar uma trincheira. Esc ou botão direito cancela.";
+const TRENCH_CANCELLED = "Escavação de trincheira cancelada.";
 const fillPrompt = () =>
-  `Click an adjacent friendly trench to fill it for a ${Math.floor(TRENCH_COST / 2)}-credit refund. Escape or right click cancels.`;
+  `Clique em uma trincheira aliada adjacente para aterrar com reembolso de ${Math.floor(TRENCH_COST / 2)} créditos. Esc ou botão direito cancela.`;
 
 /** Active Sentinel ID while aiming a trench, or undefined when not targeting. */
 export function targetingTrench(): number | undefined {
@@ -61,7 +61,9 @@ export function targetingTrench(): number | undefined {
     // tile, but keep any newer message, such as the match result.
     if (view.message === TRENCH_PROMPT || view.message === fillPrompt())
       view.message =
-        mode === "fill" ? "Trench filling cancelled." : TRENCH_CANCELLED;
+        mode === "fill"
+          ? "Aterramento de trincheira cancelado."
+          : TRENCH_CANCELLED;
   }
   return diggingSentinel;
 }
@@ -81,8 +83,8 @@ export function toggleTrench(nextMode: "dig" | "fill" = "dig"): void {
     cancelTrench();
     view.message =
       mode === "fill"
-        ? "Trench filling cancelled."
-        : "Trench digging cancelled.";
+        ? "Aterramento de trincheira cancelado."
+        : "Escavação de trincheira cancelada.";
     return;
   }
   const sentinel = selectedSentinel();
@@ -118,8 +120,8 @@ export function handleTrenchClick(
     cancelTrench();
     view.message =
       mode === "fill"
-        ? "Trench filling cancelled."
-        : "Trench digging cancelled.";
+        ? "Aterramento de trincheira cancelado."
+        : "Escavação de trincheira cancelada.";
     return true;
   }
   if (button === 0 && !dragged) {
@@ -143,8 +145,8 @@ export function handleTrenchClick(
     ) {
       view.message =
         mode === "fill"
-          ? `Trench filled; ${Math.floor(TRENCH_COST / 2)} credits refunded.`
-          : "Trench dug.";
+          ? `Trincheira aterrada; ${Math.floor(TRENCH_COST / 2)} créditos reembolsados.`
+          : "Trincheira cavada.";
       cancelTrench();
     }
     return true;

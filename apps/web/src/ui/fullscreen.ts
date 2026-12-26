@@ -9,9 +9,9 @@ export function fullscreenButton(
   options?: { icon?: boolean },
 ): string {
   if (options?.icon) {
-    return `<button id="${id}" class="${className} ${BUTTON_CLASS} ${ICON_CLASS}" type="button" aria-pressed="false" aria-label="Full screen" title="Full screen">⛶</button>`;
+    return `<button id="${id}" class="${className} ${BUTTON_CLASS} ${ICON_CLASS}" type="button" aria-pressed="false" aria-label="Tela cheia" title="Tela cheia">⛶</button>`;
   }
-  return `<button id="${id}" class="${className} ${BUTTON_CLASS}" type="button" aria-pressed="false">Full screen</button>`;
+  return `<button id="${id}" class="${className} ${BUTTON_CLASS}" type="button" aria-pressed="false">Tela cheia</button>`;
 }
 
 export function isFullscreen(): boolean {
@@ -30,7 +30,7 @@ export async function toggleFullscreen(): Promise<void> {
 
 function updateButtons(): void {
   const active = isFullscreen();
-  const label = active ? "Exit full screen" : "Full screen";
+  const label = active ? "Sair da tela cheia" : "Tela cheia";
   for (const button of document.querySelectorAll<HTMLButtonElement>(
     `.${BUTTON_CLASS}`,
   )) {

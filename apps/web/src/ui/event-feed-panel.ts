@@ -9,7 +9,7 @@ import { $ } from "./dom";
 export function eventFeedSection(): string {
   return `<section id="event-feed" class="event-feed" aria-labelledby="event-feed-heading" hidden>
     <details id="event-feed-details" open>
-      <summary id="event-feed-heading">Events</summary>
+      <summary id="event-feed-heading">Eventos</summary>
       <ol id="event-feed-list" class="event-feed-list"></ol>
     </details>
   </section>`;
@@ -18,21 +18,21 @@ export function eventFeedSection(): string {
 /** Top-bar History popup for the full match log (#939). */
 export function eventHistorySection(): string {
   return `<div id="event-history-popover" class="event-history-popover" hidden>
-    <section id="event-history" class="event-history" aria-label="Event history">
+    <section id="event-history" class="event-history" aria-label="Histórico de eventos">
       <div class="event-history-heading">
-        <h2 id="event-history-title">Event history</h2>
-        <button id="event-history-close" type="button" class="icon-button" aria-label="Close event history">×</button>
+        <h2 id="event-history-title">Histórico de eventos</h2>
+        <button id="event-history-close" type="button" class="icon-button" aria-label="Fechar histórico de eventos">×</button>
       </div>
       <div class="event-history-body">
-        <label class="event-history-filter" for="event-history-filter">Show
+        <label class="event-history-filter" for="event-history-filter">Mostrar
           <select id="event-history-filter">
-            <option value="all">All</option>
-            <option value="combat">Combat</option>
-            <option value="economy">Economy</option>
-            <option value="production">Production</option>
+            <option value="all">Todos</option>
+            <option value="combat">Combate</option>
+            <option value="economy">Economia</option>
+            <option value="production">Produção</option>
           </select>
         </label>
-        <p id="event-history-empty" hidden>No events in this category.</p>
+        <p id="event-history-empty" hidden>Nenhum evento nesta categoria.</p>
         <ol id="event-history-list" class="event-feed-list"></ol>
       </div>
     </section>
@@ -152,7 +152,7 @@ function lineItem(line: FeedLine): HTMLLIElement {
   button.type = "button";
   button.dataset.line = String(line.id);
   button.dataset.kind = line.kind;
-  button.title = "Jump to where it happened";
+  button.title = "Ir para o local do evento";
   time.textContent = formatMatchTime(line.tick);
   text.textContent = line.text;
   button.append(time, text);

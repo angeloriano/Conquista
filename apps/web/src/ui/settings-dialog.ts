@@ -18,15 +18,15 @@ import { $ } from "./dom";
 import { bindGameSpeed, gameSpeedSetting } from "./game-speed";
 
 const PAN_LABELS: Record<PanSpeed, string> = {
-  slow: "Slow",
+  slow: "Lenta",
   normal: "Normal",
-  fast: "Fast",
+  fast: "Rápida",
 };
 
 const TERRITORY_LABELS: Record<TerritoryDisplay, string> = {
-  standard: "Standard",
-  minimal: "Minimal",
-  hidden: "Hidden",
+  standard: "Padrão",
+  minimal: "Mínimo",
+  hidden: "Oculto",
 };
 
 /** One slider per volume setting; the master volume scales the other three. */
@@ -39,25 +39,25 @@ const VOLUME_SLIDERS: readonly {
   {
     setting: "volume",
     id: "setting-volume",
-    label: "Master volume",
+    label: "Volume geral",
     apply: setVolume,
   },
   {
     setting: "musicVolume",
     id: "setting-music-volume",
-    label: "Music",
+    label: "Música",
     apply: (percent) => setCategoryVolume("music", percent),
   },
   {
     setting: "combatVolume",
     id: "setting-combat-volume",
-    label: "Combat sounds",
+    label: "Sons de combate",
     apply: (percent) => setCategoryVolume("combat", percent),
   },
   {
     setting: "interfaceVolume",
     id: "setting-interface-volume",
-    label: "Interface sounds",
+    label: "Sons da interface",
     apply: (percent) => setCategoryVolume("interface", percent),
   },
 ];
@@ -75,13 +75,13 @@ export function settingsDialog(): string {
     ({ id, label }) =>
       `<div class="setting-row setting-volume"><span><label for="${id}">${label}</label> <output id="${id}-value" for="${id}"></output></span><input id="${id}" type="range" min="0" max="100" step="5"/></div>`,
   ).join("");
-  const edgeScroll = `<label class="setting-row"><span>Edge scrolling</span><input id="setting-edge-scroll" type="checkbox"/></label>`;
-  const teamMarkers = `<label class="setting-row"><span>High-contrast team markers</span><input id="setting-team-markers" type="checkbox" aria-describedby="team-marker-legend"/></label><p class="settings-note" id="team-marker-legend">Circle for your forces. Diamond for the opponent.</p>`;
-  const attackRangeRings = `<label class="setting-row"><span>Show attack range rings</span><input id="setting-attack-range-rings" type="checkbox" aria-describedby="attack-range-rings-legend"/></label><p class="settings-note" id="attack-range-rings-legend">For selected units and the observed enemy under the pointer.</p>`;
-  const territoryDisplay = `<fieldset class="setting-row setting-pan" aria-describedby="territory-display-legend"><legend>Territory display</legend><div class="setting-choices">${territoryOptions}</div></fieldset><p class="settings-note" id="territory-display-legend">Battlefield overlay only; ownership and the minimap stay the same.</p>`;
-  const phoneMode = `<label class="setting-row"><span>Phone mode</span><input id="setting-phone-mode" type="checkbox" aria-describedby="phone-mode-legend"/></label><p class="settings-note" id="phone-mode-legend">Touch controls: tap to select, tap the ground or an enemy to order, pinch to zoom.</p>`;
-  const hudInterface = `<section class="settings-group" aria-labelledby="settings-hud-title"><h3 id="settings-hud-title">HUD &amp; interface</h3><label class="setting-row"><span>Show live events</span><input id="setting-live-events" type="checkbox" aria-describedby="live-events-legend"/></label><p class="settings-note" id="live-events-legend">Brief match events over the battlefield. Event history stays available when a match is running.</p><label class="setting-row"><span>Show next steps in skirmish</span><input id="setting-next-steps" type="checkbox" aria-describedby="next-steps-legend"/></label><p class="settings-note" id="next-steps-legend">A short checklist of what to do next in a match.</p><label class="setting-row"><span>Show control hints</span><input id="setting-control-hints" type="checkbox" aria-describedby="control-hints-legend"/></label><p class="settings-note" id="control-hints-legend">Top-bar guidance for the current selection or targeting mode.</p><label class="setting-row"><span>Show detailed objectives</span><input id="setting-detailed-objectives" type="checkbox" aria-describedby="detailed-objectives-legend"/></label><p class="settings-note" id="detailed-objectives-legend">The second objective line under the match title.</p><label class="setting-row"><span>Show extended unit details</span><input id="setting-extended-unit-details" type="checkbox" aria-describedby="extended-unit-details-legend"/></label><p class="settings-note" id="extended-unit-details-legend">Selection description, ability line, damage, and class rows.</p><button id="restore-hud-defaults" type="button" class="secondary-button">Restore default HUD settings</button></section>`;
-  return `<dialog id="settings-dialog" aria-labelledby="settings-title"><form method="dialog"><div class="section-heading"><h2 id="settings-title">Settings</h2><button class="icon-button" aria-label="Close settings">×</button></div><p class="settings-note">Changes apply immediately and are remembered on this device.</p><div class="settings-columns"><section class="settings-group" aria-labelledby="settings-audio-title"><h3 id="settings-audio-title">Audio</h3><label class="setting-row"><span>Sound</span><input id="setting-sound" type="checkbox"/></label><label class="setting-row"><span>Voice announcer</span><input id="setting-voice" type="checkbox" aria-describedby="voice-note"/></label><p class="settings-note" id="voice-note">Spoken alerts for your own base, units and funds. Uses the master volume.</p>${sliders}</section><section class="settings-group" aria-labelledby="settings-controls-title"><h3 id="settings-controls-title">Controls &amp; display</h3><fieldset class="setting-row setting-pan"><legend>Camera pan speed</legend><div class="setting-choices">${panOptions}</div></fieldset>${edgeScroll}${gameSpeedSetting()}${teamMarkers}${attackRangeRings}${territoryDisplay}${phoneMode}</section>${hudInterface}</div><button class="primary-button" value="done">Done <span>✓</span></button></form></dialog>`;
+  const edgeScroll = `<label class="setting-row"><span>Rolagem nas bordas</span><input id="setting-edge-scroll" type="checkbox"/></label>`;
+  const teamMarkers = `<label class="setting-row"><span>Marcadores de equipe em alto contraste</span><input id="setting-team-markers" type="checkbox" aria-describedby="team-marker-legend"/></label><p class="settings-note" id="team-marker-legend">Círculo para suas forças. Losango para o oponente.</p>`;
+  const attackRangeRings = `<label class="setting-row"><span>Mostrar anéis de alcance de ataque</span><input id="setting-attack-range-rings" type="checkbox" aria-describedby="attack-range-rings-legend"/></label><p class="settings-note" id="attack-range-rings-legend">Para unidades selecionadas e para o inimigo sob o cursor.</p>`;
+  const territoryDisplay = `<fieldset class="setting-row setting-pan" aria-describedby="territory-display-legend"><legend>Exibição de território</legend><div class="setting-choices">${territoryOptions}</div></fieldset><p class="settings-note" id="territory-display-legend">Apenas sobreposição no campo; posse e minimapa continuam iguais.</p>`;
+  const phoneMode = `<label class="setting-row"><span>Modo toque</span><input id="setting-phone-mode" type="checkbox" aria-describedby="phone-mode-legend"/></label><p class="settings-note" id="phone-mode-legend">Controles por toque: toque para selecionar, toque no chão ou inimigo para ordenar, pinça para zoom.</p>`;
+  const hudInterface = `<section class="settings-group" aria-labelledby="settings-hud-title"><h3 id="settings-hud-title">HUD e interface</h3><label class="setting-row"><span>Mostrar eventos ao vivo</span><input id="setting-live-events" type="checkbox" aria-describedby="live-events-legend"/></label><p class="settings-note" id="live-events-legend">Eventos rápidos da partida sobre o campo. O histórico completo fica disponível durante a partida.</p><label class="setting-row"><span>Mostrar próximos passos na escaramuça</span><input id="setting-next-steps" type="checkbox" aria-describedby="next-steps-legend"/></label><p class="settings-note" id="next-steps-legend">Lista rápida do que fazer a seguir na partida.</p><label class="setting-row"><span>Mostrar dicas de controle</span><input id="setting-control-hints" type="checkbox" aria-describedby="control-hints-legend"/></label><p class="settings-note" id="control-hints-legend">Orientação na barra superior para a seleção ou modo atual.</p><label class="setting-row"><span>Mostrar objetivos detalhados</span><input id="setting-detailed-objectives" type="checkbox" aria-describedby="detailed-objectives-legend"/></label><p class="settings-note" id="detailed-objectives-legend">A segunda linha de objetivo abaixo do título da partida.</p><label class="setting-row"><span>Mostrar detalhes extras das unidades</span><input id="setting-extended-unit-details" type="checkbox" aria-describedby="extended-unit-details-legend"/></label><p class="settings-note" id="extended-unit-details-legend">Descrição da seleção, linha de habilidade, dano e classes.</p><button id="restore-hud-defaults" type="button" class="secondary-button">Restaurar padrões de HUD</button></section>`;
+  return `<dialog id="settings-dialog" aria-labelledby="settings-title"><form method="dialog"><div class="section-heading"><h2 id="settings-title">Configurações</h2><button class="icon-button" aria-label="Fechar configurações">×</button></div><p class="settings-note">As alterações são aplicadas imediatamente e salvas neste dispositivo.</p><div class="settings-columns"><section class="settings-group" aria-labelledby="settings-audio-title"><h3 id="settings-audio-title">Áudio</h3><label class="setting-row"><span>Som</span><input id="setting-sound" type="checkbox"/></label><label class="setting-row"><span>Narrador por voz</span><input id="setting-voice" type="checkbox" aria-describedby="voice-note"/></label><p class="settings-note" id="voice-note">Alertas falados sobre base, unidades e créditos. Usa o volume geral.</p>${sliders}</section><section class="settings-group" aria-labelledby="settings-controls-title"><h3 id="settings-controls-title">Controles e exibição</h3><fieldset class="setting-row setting-pan"><legend>Velocidade da câmera</legend><div class="setting-choices">${panOptions}</div></fieldset>${edgeScroll}${gameSpeedSetting()}${teamMarkers}${attackRangeRings}${territoryDisplay}${phoneMode}</section>${hudInterface}</div><button class="primary-button" value="done">Concluir <span>✓</span></button></form></dialog>`;
 }
 
 /** Opens a modal dialog, pausing the match until it closes. */
@@ -143,7 +143,7 @@ export function bindSettings(): void {
   const voice = $<HTMLInputElement>("setting-voice");
   if (!voiceAnnouncer.available)
     $("voice-note").textContent =
-      "Spoken alerts are not available in this browser.";
+      "Alertas falados não estão disponíveis neste dispositivo.";
   voice.addEventListener("change", () =>
     updateSettings({ voiceAnnouncer: voice.checked }),
   );
@@ -253,6 +253,6 @@ export function bindSettings(): void {
     const button = $("audio");
     button.setAttribute("aria-pressed", String(current.sound));
     button.textContent = current.sound ? "♪" : "♩";
-    button.title = current.sound ? "Sound on" : "Sound off";
+    button.title = current.sound ? "Som ligado" : "Som desligado";
   });
 }

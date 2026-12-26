@@ -1,13 +1,17 @@
 import { TICKS_PER_SECOND, type UnitKind } from "@bac/shared";
 import {
-  ARMOR_LABELS,
   DEFINITIONS,
-  WEAPON_LABELS,
   producerKindOf,
   THIEF_STEAL_CAP,
   THIEF_STEAL_PERCENT,
 } from "@bac/content";
 import { escapeHtml } from "./dom";
+import {
+  entityDescriptionPt,
+  entityNamePt,
+  entityPluralPt,
+} from "../i18n/pt-br";
+import { ARMOR_LABELS_PT, WEAPON_LABELS_PT } from "./damage-class-text";
 import { groupProductionUnits } from "./production-groups";
 
 const TANK_ARMOR = DEFINITIONS.tank.directionalArmor!;
@@ -20,25 +24,25 @@ const DOG_PIN = DEFINITIONS["attack-dog"].pin!;
  * missing from the manual (#346).
  */
 export const TIPS: Partial<Record<UnitKind, string>> = {
-  tank: `It costs more and takes longer to build than a Sentinel, but hits harder. Its armor depends on where a direct shot comes from: it takes ${TANK_ARMOR.front}% from the front, ${TANK_ARMOR.side}% from the sides and ${TANK_ARMOR.rear}% from the rear. The white chevron at its front edge shows which way the chassis points; it turns only when the Tank moves, not when it aims. Splash and other area damage ignore the direction.`,
+  tank: `Custa mais e demora mais para construir que um Sentinela, mas causa muito mais dano. Sua blindagem depende de onde vem o tiro direto: recebe ${TANK_ARMOR.front}% pela frente, ${TANK_ARMOR.side}% pelos lados e ${TANK_ARMOR.rear}% pela traseira. A divisa branca na frente mostra para onde o chassi aponta; ela só gira quando o Tanque se move, não ao mirar. Dano em área ignora a direção.`,
   engineer:
-    "With Engineers selected, right-click an enemy building other than the headquarters or a tunnel entrance. At half health or more, Engineers wait beside it. Below half health, the first Engineer to reach it is used up and the building becomes yours with its remaining health. A building captured on enemy ground can only be sold once that ground is yours. Weaken the building with your army and escort your Engineers.",
+    "Com Engenheiros selecionados, clique com o botão direito em uma construção inimiga (exceto Quartel-General ou entrada de túnel). Com metade da vida ou mais, eles aguardam ao lado. Abaixo da metade da vida, o primeiro Engenheiro que chegar é consumido e a construção passa para você com a vida restante. Uma construção capturada em território inimigo só pode ser vendida quando o terreno passar a ser seu. Enfraqueça o alvo antes e escolte os Engenheiros.",
   // The Thief (#830).
-  thief: `With Thieves selected, right-click a completed enemy Refinery. Each Thief that reaches it takes ${THIEF_STEAL_PERCENT}% of that player's credits, up to ${THIEF_STEAL_CAP}, and is used up; if they have none, it waits beside the Refinery. It is unarmed and fragile, so any armed unit or an Attack Dog stops it: slip it past their army, and guard your own Refineries. It cannot capture buildings; send Engineers for that.`,
-  "attack-dog": `Fragile and bites only enemy infantry. Its bite pins the target for ${DOG_PIN.ticks / TICKS_PER_SECOND} seconds: it keeps firing but cannot move. A red ring and a PINNED countdown mark the target. Afterward, no dog can pin it again for ${DOG_PIN.immunityTicks / TICKS_PER_SECOND} seconds.`,
+  thief: `Com Ladrões selecionados, clique com o botão direito em uma Refinaria inimiga concluída. Cada Ladrão que chega lá rouba ${THIEF_STEAL_PERCENT}% dos créditos daquele jogador, até ${THIEF_STEAL_CAP}, e é consumido; se não houver créditos, aguarda ao lado da Refinaria. É desarmado e frágil, então qualquer unidade armada ou Cão de Ataque o detém: passe longe do exército inimigo e proteja suas próprias Refinarias. Ele não captura construções; use Engenheiros para isso.`,
+  "attack-dog": `Frágil e morde apenas infantaria inimiga. A mordida imobiliza o alvo por ${DOG_PIN.ticks / TICKS_PER_SECOND} segundos: ele continua atirando, mas não pode se mover. Um anel vermelho e um contador IMOBILIZADO marcam o alvo. Depois disso, nenhum cão pode imobilizá-lo novamente por ${DOG_PIN.immunityTicks / TICKS_PER_SECOND} segundos.`,
   "rpg-soldier":
-    "Its rockets hit enemy Tanks, Artillery and Harvesters, and buildings you order it to attack, but never infantry. Right-clicking enemy infantry with RPG soldiers selected sends them along with the rest of your selection without firing at it.",
+    "Seus foguetes atingem Tanques, Artilharias e Colheitadeiras inimigas, além de construções quando você ordenar, mas nunca atiram em infantaria. Clicar com o botão direito em infantaria inimiga com Soldados RPG selecionados faz com que acompanhem o grupo sem atirar nela.",
   grenadier:
-    "Each grenade bursts on its target and damages units and buildings on the ground alike, but never your own or anything flying. It reloads more slowly than a Sentinel, so use it against groups.",
+    "Cada granada explode no alvo e causa dano em área a unidades e construções terrestres, nunca às suas unidades nem a alvos aéreos. Recarrega mais devagar que um Sentinela, sendo ideal contra grupos.",
   "heavy-harvester":
-    "Its armor halves rifle fire, but it costs more and fills up no faster than a Harvester, so it pays off on far crystal fields, where it makes fewer trips. Tanks and other cannons still beat it.",
+    "Sua blindagem reduz tiros de rifle pela metade, mas custa mais e coleta na mesma velocidade que uma Colheitadeira comum — compensa em campos de cristais distantes, onde faz menos viagens. Tanques e outros canhões ainda a vencem.",
   artillery:
-    "It hits enemy units and buildings across the map, wherever one of your units or buildings currently sees them. Right-click an enemy to prioritize it.",
-  "shielded-sentinel": `Its ${DEFINITIONS["shielded-sentinel"].shield}-point shield never recharges; damage beyond it reaches health.`,
+    "Atinge unidades e construções inimigas pelo mapa sempre que uma de suas unidades ou construções as estiver vendo no momento. Clique com o botão direito em um inimigo para priorizá-lo.",
+  "shielded-sentinel": `Seu escudo de ${DEFINITIONS["shielded-sentinel"].shield} pontos não recarrega; o dano excedente atinge a vida.`,
   "machine-gunner":
-    'It fires only once it has stood still for a moment to set up (its status reads "Setting up" until then), and every move undoes the setup. Set up, it holds a line against infantry; Tanks outrange it and shrug off its rounds.',
+    'Atira apenas depois de parar por um instante para se posicionar (o status mostra "Posicionando" até concluir), e todo movimento desfaz o posicionamento. Posicionado, segura uma linha contra infantaria; Tanques têm mais alcance e ignoram seus disparos.',
   "flak-truck":
-    "Targets air only (Attack Helicopters, Anti-Tank Drones and Strike Drones) and cannot shoot ground units or buildings; keep ground troops nearby to protect it.",
+    "Ataca somente alvos aéreos (Helicópteros de Ataque, Drones Antitanque e Drones de Ataque) e não dispara contra solo ou construções; mantenha tropas terrestres por perto para protegê-lo.",
 };
 
 export interface RosterEntry {
@@ -48,7 +52,7 @@ export interface RosterEntry {
 }
 
 const producerName = (kind: UnitKind) =>
-  producerKindOf(kind) === "port" ? "a Port" : "your headquarters";
+  producerKindOf(kind) === "port" ? "um Porto" : "seu Quartel-General";
 
 /**
  * One Field manual entry per trainable unit, in the sidebar's production
@@ -61,16 +65,18 @@ export function unitRoster(): RosterEntry[] {
       const def = DEFINITIONS[kind];
       // The Anti-Tank Drone has no weapon class: it damages by crashing.
       const weapon = def.weapon
-        ? WEAPON_LABELS[def.weapon.class]
+        ? WEAPON_LABELS_PT[def.weapon.class]
         : def.behavior === "intercept"
-          ? "Single-use impact"
-          : "Unarmed";
-      const facts = `${ARMOR_LABELS[def.armor]} armor · ${weapon} · ◆ ${def.cost} at ${producerName(kind)}.`;
+          ? "Impacto único"
+          : "Desarmado";
+      const facts = `Blindagem ${ARMOR_LABELS_PT[def.armor].toLowerCase()} · ${weapon} · ◆ ${def.cost} em ${producerName(kind)}.`;
       const tip = TIPS[kind];
       return {
         kind,
-        name: def.name,
-        text: [`${def.description}.`, tip, facts].filter(Boolean).join(" "),
+        name: entityNamePt(kind),
+        text: [`${entityDescriptionPt(kind)}.`, tip, facts]
+          .filter(Boolean)
+          .join(" "),
       };
     }),
   );
@@ -87,17 +93,15 @@ export function unitRosterHtml(): string {
 }
 
 /**
- * The main-menu briefing's production line, "Produce Sentinels, Tanks and
- * N more unit types at your headquarters.", with N counted from the
- * definitions so it grows with the roster instead of naming two units.
+ * The main-menu briefing's production line.
  */
 export function productionBriefing(): string {
   const atHeadquarters = unitRoster().filter(
     ({ kind }) => producerKindOf(kind) === "headquarters",
   );
-  const named = [DEFINITIONS.soldier.name, DEFINITIONS.tank.name];
+  const named = [entityPluralPt("soldier"), entityPluralPt("tank")];
   const more = atHeadquarters.length - named.length;
   return more > 0
-    ? `Produce ${named[0]}s, ${named[1]}s and ${more} more unit types at your headquarters.`
-    : `Produce ${named[0]}s and ${named[1]}s at your headquarters.`;
+    ? `Produza ${named[0]}, ${named[1]} e mais ${more} tipos de unidades no seu Quartel-General.`
+    : `Produza ${named[0]} e ${named[1]} no seu Quartel-General.`;
 }

@@ -173,7 +173,7 @@ export function bindControls(battle: BattleScene): void {
       sentinelId !== undefined &&
       issue({ type: "place-mine", sentinelId })
     )
-      view.message = "Mine placement ordered.";
+      view.message = "Ordem de colocar mina enviada.";
   });
   $("dig-trench").addEventListener("click", () => toggleTrench("dig"));
   $("fill-trench").addEventListener("click", () => toggleTrench("fill"));
@@ -189,7 +189,7 @@ export function bindControls(battle: BattleScene): void {
   );
   $("cancel-scattered-airstrike").addEventListener("click", () => {
     cancelAirstrike();
-    view.message = "Airstrike cancelled.";
+    view.message = "Ataque aéreo cancelado.";
   });
   bindScanButton();
   $("strike-drone").addEventListener("click", toggleDrone);

@@ -16,10 +16,10 @@ import { preloadRestartTsunamiWaves } from "./restart-tsunami";
  *
  * Arming is browser presentation state only; it never touches the match.
  */
-const LABEL = "Restart skirmish";
-const ARMED_LABEL = "Confirm restart";
+const LABEL = "Reiniciar escaramuça";
+const ARMED_LABEL = "Confirmar reinício";
 const NOTE =
-  "Restarting discards this match. Click again or press Enter to confirm; Space resumes, Escape keeps it.";
+  "Reiniciar descarta esta partida. Clique novamente ou pressione Enter para confirmar; Espaço retoma, Esc mantém.";
 
 /** The paused match the button was armed for, or null while disarmed. */
 let armedFor: { state: GameState; tick: number } | null = null;
@@ -72,7 +72,7 @@ function arm(): void {
 /** Puts the button back to its first step. Safe to call at any time. */
 export function disarmRestart(): void {
   button().textContent =
-    view.state.mode === "naval" ? "Restart Naval Warfare" : LABEL;
+    view.state.mode === "naval" ? "Reiniciar Guerra Naval" : LABEL;
   const wasArmed = armedFor !== null;
   if (wasArmed) {
     armedFor = null;

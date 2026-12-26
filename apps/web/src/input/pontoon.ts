@@ -52,25 +52,25 @@ export function togglePontoonPlacement(): void {
   if (!view.started || view.paused || view.state.outcome !== "playing") return;
   if (active) {
     cancelPontoonPlacement();
-    view.message = "Pontoon placement cancelled.";
+    view.message = "Construção de ponte flutuante cancelada.";
     return;
   }
   if (!selectedBridgelayers().length) {
-    view.message = "Select a Pontoon Bridgelayer.";
+    view.message = "Selecione um Veículo Lança-Ponte.";
     return;
   }
   if (availableCredits(view.state, 0) < PONTOON_COST) {
-    view.message = `Need ${PONTOON_COST} credits to deploy a pontoon bridge.`;
+    view.message = `Precisa de ${PONTOON_COST} créditos para implantar uma ponte flutuante.`;
     return;
   }
   if (playerPontoonCount(view.state, 0) >= MAX_ACTIVE_PONTOONS_PER_PLAYER) {
-    view.message = `Maximum of ${MAX_ACTIVE_PONTOONS_PER_PLAYER} active pontoon bridges reached.`;
+    view.message = `Limite máximo de ${MAX_ACTIVE_PONTOONS_PER_PLAYER} pontes flutuantes ativas atingido.`;
     return;
   }
   enterTargeting("pontoon");
   active = true;
   view.message =
-    "Click a narrow water channel to build a pontoon bridge. Esc cancels.";
+    "Clique em um canal estreito de água para construir uma ponte flutuante. Esc cancela.";
 }
 
 export function pontoonPreviewAtHover() {
@@ -95,13 +95,13 @@ export function handlePontoonClick(
   if (!active) return false;
   if (button !== 0 || dragged) {
     cancelPontoonPlacement();
-    view.message = "Pontoon placement cancelled.";
+    view.message = "Construção de ponte flutuante cancelada.";
     return true;
   }
   const builders = selectedBridgelayers();
   if (!builders.length) {
     cancelPontoonPlacement();
-    view.message = "Pontoon placement cancelled.";
+    view.message = "Construção de ponte flutuante cancelada.";
     return true;
   }
   const tileX = Math.floor(destination.x / TILE);
@@ -114,7 +114,7 @@ export function handlePontoonClick(
       tileY,
     })
   ) {
-    view.message = "Pontoon Bridgelayer moving to deploy bridge.";
+    view.message = "Veículo Lança-Ponte indo implantar ponte.";
     cancelPontoonPlacement();
   }
   return true;

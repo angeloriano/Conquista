@@ -20,35 +20,35 @@ describe("control hint for unarmed specialists (#894)", () => {
   it("tells a Thief what it steals, from the rule constants", () => {
     const hint = unarmedUnitHint([unit("thief")]);
     expect(hint).toBe(
-      `Right-click a completed enemy Refinery to steal ${THIEF_STEAL_PERCENT}% of their credits, up to ${THIEF_STEAL_CAP}. Right-click ground to move.`,
+      `Clique direito em uma Refinaria inimiga pronta para roubar ${THIEF_STEAL_PERCENT}% dos créditos (até ${THIEF_STEAL_CAP}). Clique direito no chão para mover.`,
     );
     // Anchors for the current tuning, so a broken template cannot pass.
-    expect(hint).toContain("40% of their credits, up to 400");
+    expect(hint).toContain("40% dos créditos (até 400)");
   });
 
   it("tells an Engineer which buildings it captures and when", () => {
     expect(unarmedUnitHint([unit("engineer")])).toBe(
-      "Right-click an enemy building below half health to capture it (not the headquarters or a tunnel entrance). Right-click ground to move.",
+      "Clique direito em uma estrutura inimiga abaixo da metade da vida para capturá-la (exceto QG ou túnel). Clique direito no chão para mover.",
     );
   });
 
   it("tells a Troop Transport how to load and unload, with its capacity", () => {
     const capacity = DEFINITIONS["troop-transport"].transport!.capacity;
     expect(unarmedUnitHint([unit("troop-transport")])).toBe(
-      `Select up to ${capacity} Sentinels and right-click this transport to board them; Unload puts them down. Right-click ground to move.`,
+      `Selecione até ${capacity} Sentinelas e clique direito neste transporte para embarcar; Desembarcar os coloca no chão. Clique direito no chão para mover.`,
     );
     expect(capacity).toBe(4);
   });
 
   it("tells a Scout that it explores on its own until ordered", () => {
     expect(unarmedUnitHint([unit("scout")])).toBe(
-      "Scouts explore on their own until you give them an order. Right-click ground to move.",
+      "Batedores exploram sozinhos até você dar uma ordem. Clique direito no chão para mover.",
     );
   });
 
   it("names the steal first when Thieves and Engineers are selected together", () => {
     expect(unarmedUnitHint([unit("engineer"), unit("thief")])).toContain(
-      "steal",
+      "roubar",
     );
   });
 

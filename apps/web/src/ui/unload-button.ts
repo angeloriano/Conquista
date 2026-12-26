@@ -4,10 +4,11 @@ import { validateCommand } from "@bac/simulation";
 import { issue, view } from "../game/session";
 import { $ } from "./dom";
 import { orderSymbol, UNLOAD_ART } from "./order-art";
+import { translateReasonPt } from "../i18n/pt-br";
 
 /** Puts the Sentinels aboard the selected Troop Transports back on the field (#392). */
 export function unloadButton(): string {
-  return `<button id="unload" class="production-button order-tile" type="button" hidden disabled>${orderSymbol(UNLOAD_ART)}<strong>Unload</strong><span class="unit-meta"><span id="unload-detail" class="unit-time"></span></span></button>`;
+  return `<button id="unload" class="production-button order-tile" type="button" hidden disabled>${orderSymbol(UNLOAD_ART)}<strong>Desembarcar</strong><span class="unit-meta"><span id="unload-detail" class="unit-time"></span></span></button>`;
 }
 
 const transportIds = () =>
@@ -40,11 +41,15 @@ export function updateUnloadButton(selected: readonly Entity[]): void {
     tick: view.state.tick,
     entityIds: jeeps.map((e) => e.id),
   });
-  const reason = view.paused ? "Match paused" : result.ok ? "" : result.reason;
+  const reason = view.paused
+    ? "Partida pausada"
+    : result.ok
+      ? ""
+      : translateReasonPt(result.reason);
   const aboard = jeeps.reduce((sum, e) => sum + (e.passengers?.length ?? 0), 0);
-  const detail = reason || `${aboard} aboard`;
+  const detail = reason || `${aboard} a bordo`;
   button.disabled = !view.started || !!reason;
-  button.title = reason || "Put the Sentinels aboard back on the field.";
+  button.title = reason || "Desembarcar os Sentinelas a bordo no terreno.";
   const label = $("unload-detail");
   if (label.textContent !== detail) label.textContent = detail;
 }

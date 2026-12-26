@@ -8,10 +8,10 @@ import {
 import {
   DEFINITIONS,
   HARVEST_CAPACITY,
-  UPGRADES,
   UPGRADE_KINDS,
   tileCenter,
 } from "@bac/content";
+import { entityNamePt, upgradeNamePt } from "../i18n/pt-br";
 import { formatMatchTime } from "../ui/match-summary";
 
 /** Lines shown at once, newest first. */
@@ -61,18 +61,18 @@ interface Known {
 }
 
 const name = (kind: EntityKind | undefined, fallback: string) =>
-  kind ? DEFINITIONS[kind].name : fallback;
+  kind ? entityNamePt(kind) : fallback;
 
 const isBuildingKind = (kind: EntityKind) =>
   DEFINITIONS[kind].category === "building";
 
-/** "00:42 Sentinel lost": the label the sidebar shows for a line. */
+/** "00:42 Sentinela perdido": the label the sidebar shows for a line. */
 export function feedLabel(line: Pick<FeedLine, "tick" | "text">): string {
   return `${formatMatchTime(line.tick)} ${line.text}`;
 }
 
 function deliveryText(amount: number, count: number): string {
-  return `Harvester delivered${amount > 0 ? ` ◆${amount}` : ""}${count > 1 ? ` ×${count}` : ""}`;
+  return `Colheitadeira entregou${amount > 0 ? ` ◆${amount}` : ""}${count > 1 ? ` ×${count}` : ""}`;
 }
 
 /**
@@ -128,7 +128,7 @@ export class EventFeed {
             (entity) => entity.id === e.entityId,
           );
           this.add("unit-produced", tick, e.from, {
-            text: `${name(unit?.kind, "Unit")} produced`,
+            text: `${name(unit?.kind, "Unidade")} produzida`,
           });
         } else if (e.type === "delivered" && e.owner === 0)
           this.delivered(e.amount ?? 0, e.from, tick);
@@ -137,8 +137,8 @@ export class EventFeed {
           this.add("credits-stolen", tick, e.to, {
             text:
               e.owner === 0
-                ? `Thief stole ${e.amount} credits`
-                : `A Thief stole ${e.amount} credits from your Refinery`,
+                ? `Ladrão roubou ${e.amount} créditos`
+                : `Um Ladrão roubou ${e.amount} créditos da sua Refinaria`,
           });
         else if (e.type === "crystal-pickup" && e.owner === 0)
           this.warnLowCrystal(state, e.to, tick);
@@ -154,8 +154,8 @@ export class EventFeed {
             {
               text:
                 screen.owner === 0
-                  ? "Smoke Screen laid"
-                  : "Enemy Smoke Screen laid",
+                  ? "Cortina de Fumaça lançada"
+                  : "Cortina de Fumaça inimiga lançada",
             },
           );
       // Likewise an Iron Curtain cast on the tick just stepped (#810).
@@ -168,8 +168,8 @@ export class EventFeed {
             {
               text:
                 curtain.owner === 0
-                  ? "Iron Curtain cast"
-                  : "Enemy Iron Curtain cast",
+                  ? "Cortina de Ferro ativada"
+                  : "Cortina de Ferro inimiga ativada",
             },
           );
       for (const entity of state.entities) {
@@ -184,8 +184,8 @@ export class EventFeed {
           this.add("building-captured", tick, entity, {
             text:
               entity.owner === 0
-                ? `Enemy ${name(entity.kind, "building")} captured`
-                : `${name(entity.kind, "Building")} captured by the enemy`,
+                ? `${name(entity.kind, "Construção")} inimiga capturada`
+                : `${name(entity.kind, "Construção")} capturada pelo inimigo`,
           });
         if (
           before?.owner === 0 &&
@@ -193,7 +193,7 @@ export class EventFeed {
           entity.construction === 0
         )
           this.add("building-finished", tick, entity, {
-            text: `${name(entity.kind, "Building")} finished`,
+            text: `${name(entity.kind, "Construção")} concluída`,
           });
       }
     }
@@ -207,7 +207,7 @@ export class EventFeed {
       this.researched.add(upgrade);
       if (this.primed && hq)
         this.add("research", tick, hq, {
-          text: `${UPGRADES[upgrade].name} researched`,
+          text: `${upgradeNamePt(upgrade)} pesquisado`,
         });
     }
     this.known.clear();
@@ -234,7 +234,7 @@ export class EventFeed {
     );
     if (!recent)
       this.add("under-attack", tick, victim, {
-        text: `${name(victim.kind, "Unit")} under attack`,
+        text: `${name(victim.kind, "Unidade")} sob ataque`,
       });
   }
 
@@ -250,15 +250,15 @@ export class EventFeed {
       if (known?.kind === "headquarters") return;
       if (known && isBuildingKind(known.kind))
         this.add("building-lost", tick, at, {
-          text: `${name(known.kind, "Building")} destroyed`,
+          text: `${name(known.kind, "Construção")} destruída`,
         });
       else
         this.add("unit-lost", tick, at, {
-          text: `${name(known?.kind, "Unit")} ${crushed ? "crushed by a Tank" : "lost"}`,
+          text: `${name(known?.kind, "Unidade")} ${crushed ? "esmagada por um Tanque" : "perdida"}`,
         });
     } else if (known?.kind !== "headquarters")
       this.add("enemy-destroyed", tick, at, {
-        text: `Enemy ${name(known?.kind, "unit")} ${crushed ? "crushed by a Tank" : "destroyed"}`,
+        text: `${name(known?.kind, "Unidade")} inimiga ${crushed ? "esmagada por um Tanque" : "destruída"}`,
       });
   }
 
@@ -281,7 +281,7 @@ export class EventFeed {
       return;
     this.warnedDeposits.add(deposit.id);
     this.add("crystal-low", tick, deposit, {
-      text: "Crystal patch nearly depleted",
+      text: "Campo de cristais quase esgotado",
     });
   }
 

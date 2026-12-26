@@ -25,13 +25,13 @@ describe("survival interface", () => {
 
   test("counts down to the next wave and then shows the final wave", () => {
     const state = createGame(2026, undefined, "survival");
-    expect(survivalLabel(survivalProgress(state)!)).toBe("Wave 1/3 in 1:00");
+    expect(survivalLabel(survivalProgress(state)!)).toBe("Onda 1/3 em 1:00");
     for (let i = 0; i < 20 * 18; i++) step(state);
-    expect(survivalLabel(survivalProgress(state)!)).toBe("Wave 1/3 in 0:42");
+    expect(survivalLabel(survivalProgress(state)!)).toBe("Onda 1/3 em 0:42");
     while (state.tick <= SURVIVAL_WAVES[0]!.tick) step(state);
-    expect(survivalLabel(survivalProgress(state)!)).toBe("Wave 2/3 in 1:00");
+    expect(survivalLabel(survivalProgress(state)!)).toBe("Onda 2/3 em 1:00");
     while (state.tick <= SURVIVAL_WAVES[2]!.tick) step(state);
-    expect(survivalLabel(survivalProgress(state)!)).toBe("Wave 3/3 · final");
+    expect(survivalLabel(survivalProgress(state)!)).toBe("Onda 3/3 · final");
   });
 
   test("counts a wave as cleared only when all of its own units are destroyed", () => {
@@ -66,11 +66,11 @@ describe("survival interface", () => {
     expect(survivalProgress(state)!.cleared).toBe(1);
     state.outcome = "red";
     expect(survivalResult(state)).toBe(
-      "Waves survived: 1/3. Your headquarters was destroyed.",
+      "Ondas sobrevividas: 1/3. Seu Quartel-General foi destruído.",
     );
     state.outcome = "blue";
     expect(survivalResult(state)).toBe(
-      "You survived all 3 waves. The field is yours.",
+      "Você sobreviveu a todas as 3 ondas. O campo é seu.",
     );
   });
 });

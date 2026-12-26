@@ -12,15 +12,15 @@ export function mapSelectModalMarkup(): string {
   return `<dialog id="map-select-dialog" class="map-select-dialog" aria-labelledby="map-select-title">
     <div class="section-heading map-modal-header">
       <div>
-        <h2 id="map-select-title">Select battlefield</h2>
+        <h2 id="map-select-title">Selecionar mapa</h2>
         <p id="map-select-subtitle" class="map-modal-subtitle"></p>
       </div>
-      <button id="map-select-close" type="button" class="icon-button" aria-label="Close map selection">×</button>
+      <button id="map-select-close" type="button" class="icon-button" aria-label="Fechar seleção de mapa">×</button>
     </div>
     <div id="map-select-grid" class="map-modal-grid" role="radiogroup" aria-labelledby="map-select-title"></div>
     <div class="map-modal-footer">
-      <span class="map-modal-hint">Select a battlefield to apply immediately · Esc cancels</span>
-      <button id="map-select-cancel" type="button" class="secondary-button map-modal-cancel">Cancel</button>
+      <span class="map-modal-hint">Escolha um mapa para aplicar imediatamente · Esc cancela</span>
+      <button id="map-select-cancel" type="button" class="secondary-button map-modal-cancel">Cancelar</button>
     </div>
   </dialog>`;
 }
@@ -36,7 +36,7 @@ function renderBattlefieldCard(
     <div class="map-card-visual">
       ${media}
       <span class="map-card-feature">${entry.feature}</span>
-      <span class="map-card-selected" aria-hidden="true">✓ Selected</span>
+      <span class="map-card-selected" aria-hidden="true">✓ Selecionado</span>
     </div>
     <div class="map-card-body">
       <strong class="map-card-name">${entry.name}</strong>
@@ -102,7 +102,7 @@ export function bindMapSelectModal(
     seed: number,
   ) => {
     const maps = compatibleBattlefields(mode);
-    subtitle.textContent = `${getModeMeta(mode).name} · ${maps.length} compatible ${maps.length === 1 ? "battlefield" : "battlefields"}`;
+    subtitle.textContent = `${getModeMeta(mode).name} · ${maps.length} ${maps.length === 1 ? "mapa compatível" : "mapas compatíveis"}`;
     grid.innerHTML = maps
       .map((entry) => renderBattlefieldCard(entry, entry.id === activeId))
       .join("");

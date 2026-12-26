@@ -13,20 +13,20 @@ import { $ } from "./dom";
  */
 
 const OPPONENT_LABELS: Record<SandboxOpponentSetting, string> = {
-  off: "Off",
-  passive: "Passive",
-  easy: "Easy",
+  off: "Desligado",
+  passive: "Passivo",
+  easy: "Fácil",
   normal: "Normal",
-  hard: "Hard",
+  hard: "Difícil",
 };
 
 const OPPONENT_TITLES: Record<SandboxOpponentSetting, string> = {
-  off: "Red does nothing; red units you place hold position.",
+  off: "Vermelho não faz nada; unidades vermelhas que você posicionar mantêm posição.",
   passive:
-    "Red's units defend in place: they fire at enemies in range but never move.",
-  easy: "The relaxed Easy opponent plans from the current state.",
-  normal: "The ordinary Normal opponent plans from the current state.",
-  hard: "The ordinary Hard opponent plans from the current state.",
+    "Unidades vermelhas defendem no lugar: atiram ao alcance, mas não se movem.",
+  easy: "Oponente Fácil padrão planeja a partir do estado atual.",
+  normal: "Oponente Normal padrão planeja a partir do estado atual.",
+  hard: "Oponente Difícil padrão planeja a partir do estado atual.",
 };
 
 export function sandboxPanelMarkup(): string {
@@ -35,9 +35,9 @@ export function sandboxPanelMarkup(): string {
       `<button id="sandbox-opponent-${setting}" type="button" class="sandbox-choice" data-sandbox-opponent="${setting}" aria-pressed="false" title="${OPPONENT_TITLES[setting]}">${OPPONENT_LABELS[setting]}</button>`,
   ).join("");
   return `<section id="sandbox-panel" class="sandbox-panel" aria-labelledby="sandbox-title" hidden>
-        <div class="sandbox-heading"><h2 id="sandbox-title">Sandbox</h2><span class="sandbox-practice">Practice only · not saved or recorded</span></div>
-        <div class="sandbox-row"><span id="sandbox-opponent-label" class="sandbox-label">Opponent</span><div class="sandbox-choices" role="group" aria-labelledby="sandbox-opponent-label">${opponents}</div></div>
-        <div class="sandbox-row"><button id="sandbox-credits" type="button" class="sandbox-toggle" aria-pressed="true" title="Keep both banks full. Turning it off resets both sides to the normal Skirmish opening credits.">Unlimited credits</button><button id="sandbox-reveal" type="button" class="sandbox-toggle" title="Explore the whole map for you. This cannot be undone in this match.">Reveal map</button></div>
+        <div class="sandbox-heading"><h2 id="sandbox-title">Sandbox</h2><span class="sandbox-practice">Apenas treino · não é salvo nem gravado</span></div>
+        <div class="sandbox-row"><span id="sandbox-opponent-label" class="sandbox-label">Oponente</span><div class="sandbox-choices" role="group" aria-labelledby="sandbox-opponent-label">${opponents}</div></div>
+        <div class="sandbox-row"><button id="sandbox-credits" type="button" class="sandbox-toggle" aria-pressed="true" title="Mantém os bancos cheios. Desligar reinicia ambos para os créditos padrão de Escaramuça.">Créditos ilimitados</button><button id="sandbox-reveal" type="button" class="sandbox-toggle" title="Explora todo o mapa. Não pode ser desfeito nesta partida.">Revelar mapa</button></div>
       </section>`;
 }
 
@@ -49,19 +49,19 @@ export function bindSandboxPanel(): void {
       const opponent = button.dataset.sandboxOpponent as SandboxOpponentSetting;
       if (opponent === sandboxOpponentSetting(view.state)) return;
       if (issue({ type: "sandbox-settings", opponent }))
-        view.message = `Sandbox opponent: ${OPPONENT_LABELS[opponent]}.`;
+        view.message = `Oponente Sandbox: ${OPPONENT_LABELS[opponent]}.`;
     });
   $("sandbox-credits").addEventListener("click", () => {
     const unlimitedCredits = !view.state.sandbox?.unlimitedCredits;
     if (issue({ type: "sandbox-settings", unlimitedCredits }))
       view.message = unlimitedCredits
-        ? "Sandbox: unlimited credits on."
-        : "Sandbox: unlimited credits off. Both sides start from the opening bank.";
+        ? "Sandbox: créditos ilimitados ativados."
+        : "Sandbox: créditos ilimitados desativados. Ambos começam com o banco inicial.";
   });
   $("sandbox-reveal").addEventListener("click", () => {
     if (view.state.sandbox?.mapRevealed) return;
     if (issue({ type: "sandbox-settings", revealMap: true }))
-      view.message = "Sandbox: the whole map is revealed.";
+      view.message = "Sandbox: todo o mapa foi revelado.";
   });
 }
 
@@ -87,6 +87,6 @@ export function updateSandboxPanel(state: Readonly<GameState>): void {
   credits.disabled = blocked;
   const reveal = $<HTMLButtonElement>("sandbox-reveal");
   reveal.disabled = blocked || sandbox.mapRevealed;
-  const label = sandbox.mapRevealed ? "Map revealed" : "Reveal map";
+  const label = sandbox.mapRevealed ? "Mapa revelado" : "Revelar mapa";
   if (reveal.textContent !== label) reveal.textContent = label;
 }

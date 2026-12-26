@@ -4,9 +4,10 @@ import { carriedCreditValue, validateCommand } from "@bac/simulation";
 import { issue, view } from "../game/session";
 import { $ } from "./dom";
 import { orderSymbol, RETURN_CARGO_ART } from "./order-art";
+import { translateReasonPt } from "../i18n/pt-br";
 
 export function returnCargoButton(): string {
-  return `<button id="return-cargo" class="production-button order-tile" type="button" hidden disabled>${orderSymbol(RETURN_CARGO_ART)}<strong>Return cargo</strong><span class="unit-meta"><span id="return-cargo-detail" class="unit-time"></span></span></button>`;
+  return `<button id="return-cargo" class="production-button order-tile" type="button" hidden disabled>${orderSymbol(RETURN_CARGO_ART)}<strong>Entregar carga</strong><span class="unit-meta"><span id="return-cargo-detail" class="unit-time"></span></span></button>`;
 }
 
 export function bindReturnCargoButton(): void {
@@ -32,15 +33,19 @@ export function updateReturnCargoButton(selected: readonly Entity[]): void {
     tick: view.state.tick,
     harvesterId: unit.id,
   });
-  const reason = view.paused ? "Match paused" : result.ok ? "" : result.reason;
+  const reason = view.paused
+    ? "Partida pausada"
+    : result.ok
+      ? ""
+      : translateReasonPt(result.reason);
   const value = carriedCreditValue(unit);
   const cargoText =
     value > unit.cargo
-      ? `${unit.cargo} crystals (${value} cr)`
-      : `${unit.cargo} crystals`;
+      ? `${unit.cargo} cristais (${value} cr)`
+      : `${unit.cargo} cristais`;
   const detail = reason || cargoText;
   button.disabled = !view.started || !!reason;
-  button.title = reason || "Deliver the current load and resume harvesting.";
+  button.title = reason || "Entregar a carga atual e voltar a colher.";
   const label = $("return-cargo-detail");
   if (label.textContent !== detail) label.textContent = detail;
 }

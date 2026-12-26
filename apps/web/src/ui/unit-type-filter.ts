@@ -1,6 +1,6 @@
-import { DEFINITIONS } from "@bac/content";
 import { setSelection, view } from "../game/session";
 import { UnitTypeSelection } from "../input/unit-type-selection";
+import { entityNamePt } from "../i18n/pt-br";
 import { $, escapeHtml } from "./dom";
 
 const selection = new UnitTypeSelection();
@@ -31,14 +31,14 @@ export function updateUnitTypeFilter(): void {
     .map(({ kind, ids }) => `${kind}:${ids.length}`)
     .join("|");
   if (signature !== lastGroupSignature) {
-    element.innerHTML = `<span class="unit-type-filter-title">SELECT BY TYPE</span><div class="unit-type-filter-actions">${groups
+    element.innerHTML = `<span class="unit-type-filter-title">SELECIONAR POR TIPO</span><div class="unit-type-filter-actions">${groups
       .map(({ kind, ids }) => {
-        const label = DEFINITIONS[kind].name;
-        return `<button type="button" data-unit-kind="${escapeHtml(kind)}" aria-label="Select ${escapeHtml(label)} only"><span>${escapeHtml(label)}</span><strong>${ids.length}</strong></button>`;
+        const label = entityNamePt(kind);
+        return `<button type="button" data-unit-kind="${escapeHtml(kind)}" aria-label="Selecionar apenas ${escapeHtml(label)}"><span>${escapeHtml(label)}</span><strong>${ids.length}</strong></button>`;
       })
       .join(
         "",
-      )}</div><button class="unit-type-restore" type="button" data-restore-selection="true" hidden>Restore mixed selection</button>`;
+      )}</div><button class="unit-type-restore" type="button" data-restore-selection="true" hidden>Restaurar seleção mista</button>`;
     lastGroupSignature = signature;
   }
   // Preserve button nodes and keyboard focus between frames and filter changes.

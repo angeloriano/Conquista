@@ -31,7 +31,7 @@ export function activateProductionTab(
     document.getElementById("production-group-body-buildings")?.hidden
   ) {
     cancelPlacement();
-    view.message = "Construction cancelled.";
+    view.message = "Construção cancelada.";
   }
 }
 
@@ -64,7 +64,7 @@ export function collapseProductionTabs(
   // Same rule as switching tabs: a hidden Buildings tab drops armed placement.
   if (placingBuilding()) {
     cancelPlacement();
-    view.message = "Construction cancelled.";
+    view.message = "Construção cancelada.";
   }
   return previous;
 }

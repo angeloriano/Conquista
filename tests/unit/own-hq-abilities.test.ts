@@ -107,7 +107,7 @@ describe.each([
       type: "scan",
       headquartersId: hq.id,
     });
-    expect(session.view.message).toBe("Map scan ordered.");
+    expect(session.view.message).toBe("Varredura de mapa solicitada.");
   });
 
   it("plans a recon route from the player's own headquarters", () => {

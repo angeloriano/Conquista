@@ -4,15 +4,16 @@ import { issue, observed, setSelection, view } from "../game/session";
 import { selectedGarrisonId } from "../input/garrison";
 import { $ } from "./dom";
 import { drawStrongpointPortrait } from "../art/strongpoint";
+import { translateReasonPt } from "../i18n/pt-br";
 
 function controls(): HTMLElement {
   let panel = document.getElementById("garrison-panel");
   if (panel) return panel;
   panel = document.createElement("div");
   panel.id = "garrison-panel";
-  panel.innerHTML = `<p id="garrison-risk" class="garrison-risk">Collapse kills everyone inside. Evacuate before shell health reaches zero.</p>
+  panel.innerHTML = `<p id="garrison-risk" class="garrison-risk">Desabamento mata todos dentro. Evacue antes da estrutura chegar a zero.</p>
     <p id="garrison-status" role="status"></p>
-    <div class="order-actions"><button id="garrison-enter">Garrison selected Sentinels</button><button id="garrison-exit">Evacuate Sentinels</button><button id="garrison-attack">Attack strongpoint</button></div>`;
+    <div class="order-actions"><button id="garrison-enter">Guarnercer Sentinelas</button><button id="garrison-exit">Evacuar Sentinelas</button><button id="garrison-attack">Atacar fortificação</button></div>`;
   document.querySelector(".selection-panel")!.append(panel);
   $("garrison-enter").addEventListener("click", () => {
     const id = selectedGarrisonId();
@@ -51,19 +52,19 @@ export function updateGarrisonPanel(): void {
   const own = building.owner === 0;
   const ruined = building.health <= 0;
   $("selection-title").textContent = ruined
-    ? "Ruined strongpoint"
-    : "Strongpoint";
+    ? "Fortificação em ruínas"
+    : "Fortificação";
   $("selection-count").textContent = own
     ? `${building.occupants.length}/${GARRISON.capacity}`
     : "—";
   $("selection-description").textContent = ruined
-    ? "Ruined · no longer blocks movement"
+    ? "Em ruínas · não bloqueia mais movimento"
     : own
-      ? `${building.occupants.length}/${GARRISON.capacity} Sentinels · shell absorbs external hits`
+      ? `${building.occupants.length}/${GARRISON.capacity} Sentinelas · a estrutura absorve o dano externo`
       : building.owner === null
-        ? `Neutral · holds ${GARRISON.capacity} Sentinels · select a squad, then this building`
-        : "Enemy occupied · occupants concealed";
-  $("health-label").textContent = "SHELL";
+        ? `Neutra · comporta ${GARRISON.capacity} Sentinelas · selecione um esquadrão e depois este prédio`
+        : "Ocupada pelo inimigo · ocupantes ocultos";
+  $("health-label").textContent = "ESTRUTURA";
   $("health-value").textContent = `${building.health} / ${GARRISON.health}`;
   $("health-fill").style.width =
     `${(100 * building.health) / GARRISON.health}%`;
@@ -82,12 +83,12 @@ export function updateGarrisonPanel(): void {
   );
   if (ordinary) ordinary.hidden = true;
   $("garrison-status").textContent = building.exitBlocked
-    ? "Exit blocked · occupants remain inside"
+    ? "Saída bloqueada · ocupantes permanecem dentro"
     : own
       ? building.occupants
           .map(
             (unit, index) =>
-              `Sentinel ${index + 1}: ${unit.health}/${unit.maxHealth}`,
+              `Sentinela ${index + 1}: ${unit.health}/${unit.maxHealth}`,
           )
           .join(" · ")
       : "";
@@ -119,12 +120,12 @@ export function updateGarrisonPanel(): void {
     });
     button.disabled = paused || !result.ok;
     button.title = paused
-      ? "Resume the match to issue orders."
+      ? "Retome a partida para dar ordens."
       : result.ok
         ? type === "enter"
-          ? "The shell protects these Sentinels, but collapse kills all occupants."
-          : "Issue this order to the selected strongpoint."
-        : result.reason;
+          ? "A estrutura protege estes Sentinelas, mas o desabamento mata todos dentro."
+          : "Dar esta ordem à fortificação selecionada."
+        : translateReasonPt(result.reason);
     button.setAttribute("aria-description", button.title);
   }
   const canvas = $<HTMLCanvasElement>("portrait");
@@ -132,7 +133,11 @@ export function updateGarrisonPanel(): void {
   $("portrait-placeholder").hidden = true;
   const team = document.querySelector<HTMLElement>(".portrait-team");
   if (team)
-    team.textContent = own ? "BLUE" : building.owner === 1 ? "RED" : "NEUTRAL";
+    team.textContent = own
+      ? "AZUL"
+      : building.owner === 1
+        ? "VERMELHO"
+        : "NEUTRA";
   canvas.dataset.portrait = "garrison";
   drawStrongpointPortrait(canvas, building.health);
 }

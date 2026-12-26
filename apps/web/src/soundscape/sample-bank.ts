@@ -23,26 +23,31 @@ function baseUrl(path: string): string {
   return `${root}${path.replace(/^\//, "")}`;
 }
 
-/** Prefetch every catalogued cue once any audio channel is available. */
+/** Prefetch every catalogued cue gently one-by-one once any audio channel is available. */
 export function ensureSamplesLoaded(): void {
   if (loading || typeof fetch === "undefined") return;
   const output = channel("combat") ?? channel("interface");
   if (!output) return;
   const paths = [...new Set(Object.values(SFX_FILES).flat())];
-  loading = Promise.all(
-    paths.map(async (path) => {
-      if (buffers.has(path) || failed.has(path)) return;
-      try {
-        const response = await fetch(baseUrl(path));
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        const bytes = await response.arrayBuffer();
-        const buffer = await output.context.decodeAudioData(bytes.slice(0));
-        buffers.set(path, buffer);
-      } catch {
-        failed.add(path);
+  loading = (async () => {
+    for (let i = 0; i < paths.length; i++) {
+      const path = paths[i]!;
+      if (!buffers.has(path) && !failed.has(path)) {
+        try {
+          const response = await fetch(baseUrl(path));
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const bytes = await response.arrayBuffer();
+          const buffer = await output.context.decodeAudioData(bytes.slice(0));
+          buffers.set(path, buffer);
+        } catch {
+          failed.add(path);
+        }
       }
-    }),
-  ).then(() => undefined);
+      if (i + 1 < paths.length) {
+        await new Promise((resolve) => setTimeout(resolve, 16));
+      }
+    }
+  })();
 }
 
 function pickPath(family: SfxFamily): string | undefined {

@@ -8,7 +8,7 @@ export function modeSelectorMarkup(active: GameMode = "skirmish"): string {
     return `<button id="mode-${mode.id}" type="button" class="mode-card" role="radio" data-mode="${mode.id}" aria-label="${mode.name}" aria-checked="${selected}" tabindex="${selected ? "0" : "-1"}"><span class="mode-card-top"><span class="mode-icon" aria-hidden="true">${mode.icon}</span><strong class="mode-name">${mode.shortName}</strong><span class="mode-check" aria-hidden="true">✓</span></span></button>`;
   }).join("");
   return `<div class="setup-section">
-    <div class="setup-label-row"><span id="mode-group-label" class="setup-label">Game mode</span></div>
+    <div class="setup-label-row"><span id="mode-group-label" class="setup-label">Modo de jogo</span></div>
     <div id="mode-selector" class="mode-grid" role="radiogroup" aria-labelledby="mode-group-label">${cards}</div>
     <p id="mode-summary" class="setup-hint">${getModeMeta(active).summary}</p>
   </div>`;

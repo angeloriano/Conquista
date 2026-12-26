@@ -24,6 +24,6 @@ export function rallySelectedHeadquarters(
     headquartersId: hq.id,
     destination,
   });
-  if (accepted) view.message = "Rally point set.";
+  if (accepted) view.message = "Ponto de encontro definido.";
   return accepted;
 }

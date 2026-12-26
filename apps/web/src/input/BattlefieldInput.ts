@@ -363,97 +363,97 @@ export class BattlefieldInput {
       if (cancelFreezeShot()) return;
       if (targetingAmbush()) {
         cancelAmbushTargeting();
-        view.message = "Ambush targeting cancelled.";
+        view.message = "Mira de emboscada cancelada.";
         return;
       }
       if (tacticalMarkers.isPlacing) {
         tacticalMarkers.cancelPlacement();
-        view.message = "Marker placement cancelled.";
+        view.message = "Marcação cancelada.";
         return;
       }
       if (targetingAirstrike()) {
         cancelAirstrike();
-        view.message = "Airstrike cancelled.";
+        view.message = "Ataque aéreo cancelado.";
         return;
       }
       if (targetingStorm()) {
         cancelStorm();
-        view.message = "Storm cancelled.";
+        view.message = "Tempestade cancelada.";
         return;
       }
       if (targetingSmoke()) {
         cancelSmoke();
-        view.message = "Smoke Screen cancelled.";
+        view.message = "Cortina de Fumaça cancelada.";
         return;
       }
       if (targetingIronCurtain()) {
         cancelIronCurtain();
-        view.message = "Iron Curtain cancelled.";
+        view.message = "Cortina de Ferro cancelada.";
         return;
       }
       if (targetingTrench() !== undefined) {
         cancelTrench();
         view.message =
           trenchMode() === "fill"
-            ? "Trench filling cancelled."
-            : "Trench digging cancelled.";
+            ? "Aterramento de trincheira cancelado."
+            : "Escavação de trincheira cancelada.";
         return;
       }
       if (placingTunnel()) {
         cancelTunnelPlacement();
-        view.message = "Tunnel construction cancelled.";
+        view.message = "Construção de túnel cancelada.";
         return;
       }
       if (targetingDrone()) {
         cancelDrone();
-        view.message = "Strike drone cancelled.";
+        view.message = "Drone de ataque cancelado.";
         return;
       }
       if (planningRecon()) {
         cancelRecon();
-        view.message = "Recon drone cancelled.";
+        view.message = "Drone de reconhecimento cancelado.";
         return;
       }
       if (abandonCategoryRally()) return;
       if (placingBuilding()) {
         cancelPlacement();
-        view.message = "Construction cancelled.";
+        view.message = "Construção cancelada.";
         sound("cancel");
         return;
       }
       if (targetingClearObstacle()) {
         cancelClearObstacle();
-        view.message = "Clear obstacle cancelled.";
+        view.message = "Limpeza de obstáculo cancelada.";
         return;
       }
       if (targetingPontoon()) {
         cancelPontoonPlacement();
-        view.message = "Pontoon placement cancelled.";
+        view.message = "Construção de ponte flutuante cancelada.";
         return;
       }
       if (targetingLineDeploy() || draggingLineDeploy()) {
         cancelLineDeploy();
         this.pointerStart = null;
-        view.message = "Line deployment cancelled.";
+        view.message = "Formação em linha cancelada.";
         return;
       }
       if (view.patrolMode) {
         view.patrolMode = false;
-        view.message = "Patrol cancelled.";
+        view.message = "Patrulha cancelada.";
         return;
       }
       // Like the other aiming modes, Attack move ends without touching the
       // selection; a second Escape then clears it (#559).
       if (view.attackMode) {
         view.attackMode = false;
-        view.message = "Attack move cancelled.";
+        view.message = "Mover atacando cancelado.";
         return;
       }
       if (panModeActive()) {
         exitPanMode();
         this.stopMiddlePan();
         this.syncPanCursor();
-        view.message = "Pan mode off.";
+        view.message = "Modo mover câmera desativado.";
         return;
       }
       setSelection([]);
@@ -499,7 +499,7 @@ export class BattlefieldInput {
       if (draggingLineDeploy() && p.button === 0) {
         cancelLineDeploy();
         this.pointerStart = null;
-        view.message = "Line deployment cancelled.";
+        view.message = "Formação em linha cancelada.";
         return;
       }
       const world = this.scene.cameras.main.getWorldPoint(p.x, p.y);
@@ -952,7 +952,7 @@ export class BattlefieldInput {
     if (tacticalMarkers.isPlacing) {
       if (start.button === 0 && !this.box) {
         const marker = tacticalMarkers.place(destination, view.state.map);
-        if (marker) view.message = "Tactical marker placed.";
+        if (marker) view.message = "Marcador tático colocado.";
       } else if (start.button !== 0) {
         tacticalMarkers.cancelPlacement();
       }

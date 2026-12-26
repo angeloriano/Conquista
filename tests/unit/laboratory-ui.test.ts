@@ -65,10 +65,12 @@ describe("combat laboratory results", () => {
     expect(laboratoryResultText(state)).toBeNull();
     playLaboratory(state);
     const text = laboratoryResultText(state)!;
-    expect(text.title).toBe("Blue wins.");
-    expect(text.kicker).toBe("BLUE SQUAD PREVAILED");
-    expect(text.description).toContain("Blue 2/2 left (600 credits)");
-    expect(text.description).toContain("Red 0/6 left (540 credits)");
+    expect(text.title).toBe("Azul venceu.");
+    expect(text.kicker).toBe("ESQUADRÃO AZUL VENCEU");
+    expect(text.description).toContain("Azul: 2/2 restantes (600 créditos)");
+    expect(text.description).toContain(
+      "Vermelho: 0/6 restantes (540 créditos)",
+    );
     expect(text.description).toContain("#343");
   });
 
@@ -77,7 +79,7 @@ describe("combat laboratory results", () => {
       squads: [["rpg-soldier"], ["rpg-soldier"]],
     });
     playLaboratory(state);
-    expect(laboratoryResultText(state)!.title).toBe("Draw.");
+    expect(laboratoryResultText(state)!.title).toBe("Empate.");
   });
 
   test("are absent outside the laboratory", () => {

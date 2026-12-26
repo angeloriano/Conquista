@@ -1,4 +1,3 @@
-import { BATTLEFIELDS } from "@bac/content";
 import type { GameState } from "@bac/shared";
 import type { BattleScene } from "../game/BattleScene";
 import { view } from "../game/session";
@@ -13,14 +12,15 @@ import {
 } from "../recovery/checkpoint";
 import { crashGuard } from "../crash/crash-guard";
 import { $ } from "./dom";
+import { battlefieldNamePt } from "../i18n/pt-br";
 import { formatMatchTime } from "./match-summary";
 import { closeDialogsOnEscape, openPausingDialog } from "./settings-dialog";
 
 export function recoveryMenu(): string {
   return `<div id="recovery-banner" class="continue-banner" hidden>
     <div class="recovery-actions">
-      <button id="recover-match" type="button" class="secondary-button" disabled>Recover previous match</button>
-      <button id="dismiss-recovery" type="button" class="secondary-button" disabled>Dismiss</button>
+      <button id="recover-match" type="button" class="secondary-button" disabled>Recuperar partida anterior</button>
+      <button id="dismiss-recovery" type="button" class="secondary-button" disabled>Descartar</button>
     </div>
     <small id="recovery-summary"></small>
   </div>
@@ -29,11 +29,11 @@ export function recoveryMenu(): string {
 
 export function recoveryDialog(): string {
   return `<dialog id="replace-recovery-dialog" aria-labelledby="replace-recovery-title" aria-describedby="replace-recovery-note">
-    <h2 id="replace-recovery-title">Replace recovery checkpoint?</h2>
+    <h2 id="replace-recovery-title">Substituir ponto de recuperação?</h2>
     <p id="replace-recovery-note"></p>
     <form method="dialog">
-      <button class="secondary-button" value="keep" autofocus>Keep previous checkpoint</button>
-      <button class="primary-button" value="replace">Enable recovery for this match</button>
+      <button class="secondary-button" value="keep" autofocus>Manter ponto anterior</button>
+      <button class="primary-button" value="replace">Ativar recuperação nesta partida</button>
     </form>
   </dialog>`;
 }
@@ -52,8 +52,8 @@ export function saveRecoveryNow(): boolean {
 function summary(text: string | null): string {
   const saved = peekSavedGame(recoverySaveStore(text));
   return saved
-    ? `${BATTLEFIELDS[saved.battlefield].name} · ${formatMatchTime(saved.tick)}`
-    : "Checkpoint could not be read. Try recovery for details, or dismiss it.";
+    ? `${battlefieldNamePt(saved.battlefield)} · ${formatMatchTime(saved.tick)}`
+    : "Não foi possível ler o ponto de recuperação. Tente recuperar para ver detalhes ou descarte.";
 }
 
 /** What other screens (the crash dialog, #793) may do with recovery. */
@@ -78,7 +78,7 @@ export function bindRecovery(battle: BattleScene): RecoveryControls {
   retry.id = "enable-recovery";
   retry.type = "button";
   retry.className = "pause-card";
-  retry.textContent = "Enable recovery";
+  retry.textContent = "Ativar recuperação";
   retry.hidden = true;
   $("pause-menu").after(retry);
   closeDialogsOnEscape([dialog.id]);
@@ -98,7 +98,7 @@ export function bindRecovery(battle: BattleScene): RecoveryControls {
     },
     confirmReplacement(previous) {
       $("replace-recovery-note").textContent =
-        `${summary(previous)}. Replace this checkpoint when this match next saves automatically? Manual saves are kept.`;
+        `${summary(previous)}. Substituir este ponto quando esta partida salvar automaticamente? Salvamentos manuais são mantidos.`;
       dialog.returnValue = "keep";
       return new Promise<boolean>((resolve) => {
         dialog.addEventListener(
@@ -119,7 +119,8 @@ export function bindRecovery(battle: BattleScene): RecoveryControls {
       $("recovery-banner").hidden = lastText === null;
       $("recovery-summary").textContent = lastText ? summary(lastText) : "";
     } catch {
-      note.textContent = "Automatic recovery storage is unavailable.";
+      note.textContent =
+        "O armazenamento de recuperação automática está indisponível.";
       $("recovery-banner").hidden = true;
     }
     recover.disabled = dismiss.disabled = !ready || pending;
@@ -167,7 +168,7 @@ export function bindRecovery(battle: BattleScene): RecoveryControls {
   });
   /** Loads the checkpoint; resolves to null on success, else the reason. */
   const recoverMatch = async (): Promise<string | null> => {
-    if (pending || !ready) return "Recovery is not ready yet.";
+    if (pending || !ready) return "A recuperação ainda não está pronta.";
     current = null;
     pending = true;
     refresh();
@@ -184,7 +185,8 @@ export function bindRecovery(battle: BattleScene): RecoveryControls {
     // This was not loaded from a manual slot: do not settle a stale manual
     // slot identity left by a previously continued match.
     view.resumedFromSave = false;
-    view.message = "Recovered checkpoint loaded. Press Space to resume.";
+    view.message =
+      "Ponto de recuperação carregado. Pressione Espaço para continuar.";
     note.textContent = "";
     return null;
   };
@@ -203,8 +205,8 @@ export function bindRecovery(battle: BattleScene): RecoveryControls {
     const removed = await checkpoint.dismiss(expected);
     pending = false;
     note.textContent = removed
-      ? "Recovery checkpoint dismissed."
-      : "Checkpoint is in use, changed, or could not be dismissed.";
+      ? "Ponto de recuperação descartado."
+      : "O ponto de recuperação está em uso, foi alterado ou não pôde ser descartado.";
     refresh();
   });
   window.addEventListener("storage", (event) => {

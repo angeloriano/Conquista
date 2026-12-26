@@ -18,7 +18,7 @@ import { formatMatchTime } from "./match-summary";
 
 /** The personal-bests block of the result card. */
 export function personalBestsBlock(): string {
-  return `<section id="result-bests" class="result-bests" aria-labelledby="result-bests-title"><div class="result-bests-head"><h3 id="result-bests-title">Personal bests</h3><span id="result-record">Matches played 0 · won 0</span><button id="clear-records" type="button" class="text-button">Clear records</button></div><p id="best-celebration" class="best-celebration" role="status" hidden>Well done! New personal best.</p><dl><div><dt>Fastest victory</dt><dd id="best-time">—</dd></div><div><dt>Fewest losses in a victory</dt><dd id="best-lost">—</dd></div></dl><p id="result-bests-partial" class="result-bests-unavailable" hidden>Older matches with these rules are no longer kept, so these totals and bests may not be all-time.</p><p id="result-bests-unavailable" class="result-bests-unavailable" hidden>Records are unavailable in this browser.</p><p id="result-bests-practice" class="result-bests-unavailable" hidden>Tutorial matches don't count toward personal bests.</p></section>`;
+  return `<section id="result-bests" class="result-bests" aria-labelledby="result-bests-title"><div class="result-bests-head"><h3 id="result-bests-title">Recordes pessoais</h3><span id="result-record">Partidas jogadas 0 · vitórias 0</span><button id="clear-records" type="button" class="text-button">Limpar recordes</button></div><p id="best-celebration" class="best-celebration" role="status" hidden>Muito bem! Novo recorde pessoal.</p><dl><div><dt>Vitória mais rápida</dt><dd id="best-time">—</dd></div><div><dt>Menos perdas em vitória</dt><dd id="best-lost">—</dd></div></dl><p id="result-bests-partial" class="result-bests-unavailable" hidden>Partidas antigas com estas regras não são mais mantidas; os totais refletem apenas as partidas lembradas.</p><p id="result-bests-unavailable" class="result-bests-unavailable" hidden>Os recordes estão indisponíveis neste navegador.</p><p id="result-bests-practice" class="result-bests-unavailable" hidden>Partidas de tutorial não contam para recordes pessoais.</p></section>`;
 }
 
 const CONFETTI_PIECES = 100;
@@ -63,8 +63,8 @@ function celebrate(beaten: boolean, partial = false): void {
   // With partial totals an older, better match may have been dropped, so the
   // message claims only the matches still remembered (#779).
   message.textContent = partial
-    ? "Well done! New best among remembered matches."
-    : "Well done! New personal best.";
+    ? "Muito bem! Novo recorde entre as partidas lembradas."
+    : "Muito bem! Novo recorde pessoal.";
   if (beaten) dropConfetti();
   else document.getElementById("confetti")?.remove();
 }
@@ -81,7 +81,7 @@ function showBest(id: string, text: string | undefined, isNew: boolean) {
   if (text && isNew) {
     const cue = document.createElement("span");
     cue.className = "best-new";
-    cue.textContent = "New best";
+    cue.textContent = "Novo recorde";
     cell.append(" ", cue);
   }
 }
@@ -96,7 +96,7 @@ function render(
   $("result-bests").classList.toggle("unavailable", !available);
   const bests = personalBests(stored, ruleset);
   $("result-record").textContent =
-    `Matches played ${bests.played} · won ${bests.won}`;
+    `Partidas jogadas ${bests.played} · vitórias ${bests.won}`;
   // Totals that may miss dropped matches never read as all-time (#779).
   $("result-bests-partial").hidden = !bests.partial;
   showBest(

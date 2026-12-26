@@ -15,7 +15,7 @@ vi.mock("../../apps/web/src/game/session", () => ({
 }));
 
 const READY_TITLE =
-  "Sentinels and Shielded Sentinels deal +3 damage per shot (13 → 16). Researches in 30 s alongside production. Bought once; no refund.";
+  "Sentinelas e Sentinelas Blindados causam +3 de dano por disparo (13 → 16). Pesquisa em 30 s em paralelo com a produção. Compra única; sem reembolso.";
 
 function game(): { state: GameState; hq: number } {
   const state = createGame();
@@ -54,7 +54,7 @@ describe("research button view", () => {
       hidden: false,
       disabled: true,
       status: "◆ 150",
-      title: "Not enough credits.",
+      title: "Créditos insuficientes.",
     });
   });
 
@@ -72,7 +72,7 @@ describe("research button view", () => {
     ).toBe(true);
     expect(researchButtonView(state, hq, false, true)).toMatchObject({
       disabled: true,
-      title: "Not enough credits.",
+      title: "Créditos insuficientes.",
     });
   });
 
@@ -83,7 +83,7 @@ describe("research button view", () => {
       hidden: false,
       disabled: true,
       status: "30 s",
-      title: "Research is already underway.",
+      title: "Pesquisa em andamento.",
     });
   });
 
@@ -95,7 +95,7 @@ describe("research button view", () => {
       hidden: false,
       disabled: true,
       status: "30 s",
-      title: "Research is already underway.",
+      title: "Pesquisa em andamento.",
     });
     advance(state, 20); // tick 21: 579 ticks left
     expect(researchButtonView(state, hq, false, true).status).toBe("29 s");
@@ -103,7 +103,7 @@ describe("research button view", () => {
     expect(researchButtonView(state, hq, false, true)).toMatchObject({
       disabled: true,
       status: "1 s",
-      title: "Research is already underway.",
+      title: "Pesquisa em andamento.",
     });
   });
 
@@ -114,8 +114,8 @@ describe("research button view", () => {
     expect(researchButtonView(state, hq, false, true)).toEqual({
       hidden: false,
       disabled: true,
-      status: "Researched",
-      title: "Sentinel Weapons is already researched.",
+      status: "Pesquisado",
+      title: "Armas de Sentinela já pesquisado.",
     });
   });
 
@@ -125,7 +125,7 @@ describe("research button view", () => {
       hidden: false,
       disabled: true,
       status: "◆ 150",
-      title: "Resume the match to research.",
+      title: "Retome a partida para pesquisar.",
     });
     expect(researchButtonView(state, hq, false, false)).toMatchObject({
       hidden: false,
@@ -142,7 +142,7 @@ describe("research button view", () => {
         hidden: false,
         disabled: true,
         status: "30 s",
-        title: "Research is already underway.",
+        title: "Pesquisa em andamento.",
       },
     );
 
@@ -152,22 +152,22 @@ describe("research button view", () => {
     expect(researchButtonView(done.state, done.hq, true, true)).toEqual({
       hidden: false,
       disabled: true,
-      status: "Researched",
-      title: "Sentinel Weapons is already researched.",
+      status: "Pesquisado",
+      title: "Armas de Sentinela já pesquisado.",
     });
 
     const poor = game();
     poor.state.players[0].credits = 149;
     expect(researchButtonView(poor.state, poor.hq, true, true)).toMatchObject({
       disabled: true,
-      title: "Not enough credits.",
+      title: "Créditos insuficientes.",
     });
 
     const ready = game();
     expect(researchButtonView(ready.state, ready.hq, true, true)).toMatchObject(
       {
         disabled: true,
-        title: "Resume the match to research.",
+        title: "Retome a partida para pesquisar.",
       },
     );
   });
@@ -219,12 +219,12 @@ describe("Production Efficiency research button", () => {
       disabled: false,
       status: "◆ 300",
     });
-    expect(model.title).toContain("20% less time");
-    expect(model.title).toContain("Waiting jobs benefit when they start");
+    expect(model.title).toContain("20% menos tempo");
+    expect(model.title).toContain("Ordens na fila aproveitam quando iniciarem");
     state.players[0].credits = 299;
     expect(
       researchButtonView(state, hq, false, true, "production-efficiency"),
-    ).toMatchObject({ disabled: true, title: "Not enough credits." });
+    ).toMatchObject({ disabled: true, title: "Créditos insuficientes." });
   });
 
   it("shows research progress and completion independently of Sentinel Weapons", () => {
@@ -246,8 +246,8 @@ describe("Production Efficiency research button", () => {
       researchButtonView(state, hq, false, true, "production-efficiency"),
     ).toMatchObject({
       disabled: true,
-      status: "Researched",
-      title: "Production Efficiency is already researched.",
+      status: "Pesquisado",
+      title: "Eficiência de Produção já pesquisada.",
     });
     expect(state.players[0].upgrades["sentinel-weapons"]).toBeUndefined();
     expect(

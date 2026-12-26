@@ -44,7 +44,7 @@ export function stormAim(
 export function toggleStorm(): void {
   if (targetingStorm()) {
     cancelStorm();
-    view.message = "Storm cancelled.";
+    view.message = "Tempestade cancelada.";
     return;
   }
   const beacon = selectedBeacon();
@@ -63,7 +63,7 @@ export function toggleStorm(): void {
   enterTargeting("storm");
   targetingBeacon = beacon.id;
   view.message =
-    "Click anywhere on the map to call the storm. Escape or right click cancels.";
+    "Clique em qualquer ponto do mapa para invocar a tempestade. Esc ou botão direito cancela.";
 }
 
 export function handleStormClick(
@@ -74,7 +74,7 @@ export function handleStormClick(
   if (!targetingStorm() || targetingBeacon === undefined) return false;
   if (button === 2) {
     cancelStorm();
-    view.message = "Storm cancelled.";
+    view.message = "Tempestade cancelada.";
   } else if (button === 0 && !dragged) {
     if (
       issue({
@@ -85,7 +85,7 @@ export function handleStormClick(
       })
     ) {
       cancelStorm();
-      view.message = "Storm called. Impact in 3 seconds.";
+      view.message = "Tempestade invocada. Impacto em 3 segundos.";
     }
   }
   return true;

@@ -1,26 +1,33 @@
 import type { ArmorClass, UnitDefinition, WeaponClass } from "@bac/shared";
-import {
-  ARMOR_CLASSES,
-  ARMOR_LABELS,
-  DAMAGE_PERCENT,
-  WEAPON_LABELS,
-} from "@bac/content";
+import { ARMOR_CLASSES, DAMAGE_PERCENT } from "@bac/content";
+
+export const ARMOR_LABELS_PT: Record<ArmorClass, string> = {
+  light: "Leve",
+  heavy: "Pesada",
+  structure: "Estrutura",
+};
+
+export const WEAPON_LABELS_PT: Record<WeaponClass, string> = {
+  rifle: "Rifle",
+  cannon: "Canhão",
+  explosive: "Explosivo",
+};
 
 /**
  * The shown damage per shot is the weapon's damage before armor: there is no
  * per-target preview, so this text says how the weapon class changes it.
  */
 export const BEFORE_ARMOR_TITLE =
-  "Damage per shot before armor. The class row shows how armor changes it.";
+  "Dano por tiro antes da blindagem. A linha de classe mostra como a blindagem altera o dano.";
 
 const changedArmor = (weapon: WeaponClass): ArmorClass[] =>
   ARMOR_CLASSES.filter((armor) => DAMAGE_PERCENT[weapon][armor] !== 100);
 
-/** Armor a weapon does not hit for full damage, e.g. "50% vs heavy". */
+/** Armor a weapon does not hit for full damage, e.g. "50% vs pesada". */
 export function weaponEffect(weapon: WeaponClass): string | undefined {
   const parts = changedArmor(weapon).map(
     (armor) =>
-      `${DAMAGE_PERCENT[weapon][armor]}% vs ${ARMOR_LABELS[armor].toLowerCase()}`,
+      `${DAMAGE_PERCENT[weapon][armor]}% vs ${ARMOR_LABELS_PT[armor].toLowerCase()}`,
   );
   return parts.length ? parts.join(" · ") : undefined;
 }
@@ -29,25 +36,25 @@ export function weaponEffect(weapon: WeaponClass): string | undefined {
 export function weaponNote(weapon: WeaponClass): string {
   const parts = changedArmor(weapon).map(
     (armor) =>
-      `${DAMAGE_PERCENT[weapon][armor]}% against ${ARMOR_LABELS[armor].toLowerCase()} armor`,
+      `${DAMAGE_PERCENT[weapon][armor]}% contra blindagem ${ARMOR_LABELS_PT[armor].toLowerCase()}`,
   );
-  const plural = `${WEAPON_LABELS[weapon].toLowerCase()}s`;
+  const plural = `${WEAPON_LABELS_PT[weapon].toLowerCase()}s`;
   return parts.length
-    ? `Damage per shot is before armor: ${plural} deal ${parts.join(" and ")}.`
-    : "Damage per shot is before armor.";
+    ? `O dano por tiro é antes da blindagem: ${plural} causam ${parts.join(" e ")}.`
+    : "O dano por tiro é antes da blindagem.";
 }
 
 /**
- * A unit's armor for the selection panel, e.g. "Heavy armor", with the
+ * A unit's armor for the selection panel, e.g. "Blindagem pesada", with the
  * percentage taken from each side when it has directional armor (#633):
- * "Heavy armor (front 75% · sides 100% · rear 150%)".
+ * "Blindagem pesada (frente 75% · lados 100% · traseira 150%)".
  */
 export function armorText(
   def: Pick<UnitDefinition, "armor" | "directionalArmor">,
 ): string {
-  const base = `${ARMOR_LABELS[def.armor]} armor`;
+  const base = `Blindagem ${ARMOR_LABELS_PT[def.armor].toLowerCase()}`;
   const sides = def.directionalArmor;
   return sides
-    ? `${base} (front ${sides.front}% · sides ${sides.side}% · rear ${sides.rear}%)`
+    ? `${base} (frente ${sides.front}% · lados ${sides.side}% · traseira ${sides.rear}%)`
     : base;
 }

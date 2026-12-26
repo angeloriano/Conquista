@@ -37,6 +37,7 @@ import {
   almanacEntry,
 } from "../../apps/web/src/ui/almanac-data";
 import { countWord } from "../../apps/web/src/ui/number-words";
+import { entityNamePt } from "../../apps/web/src/i18n/pt-br";
 import {
   computeRulesFingerprint,
   loadSavedGame,
@@ -77,61 +78,61 @@ describe("Almanac <-> @bac/content numeric rule parity (#1044)", () => {
         [...entry.headline, ...entry.details].map((s) => [s.label, s.value]),
       );
 
-      expect(entry.name).toBe(def.name);
-      expect(stats.get("Health")).toBe(String(def.health));
+      expect(entry.name).toBe(entityNamePt(kind));
+      expect(stats.get("Vida")).toBe(String(def.health));
       if (def.shield > 0) {
-        expect(stats.get("Shield")).toBe(String(def.shield));
+        expect(stats.get("Escudo")).toBe(String(def.shield));
       }
       if (def.cost > 0) {
-        const costKey = stats.has("Base cost") ? "Base cost" : "Cost";
+        const costKey = stats.has("Custo base") ? "Custo base" : "Custo";
         expect(stats.get(costKey)).toBe(`◆ ${def.cost}`);
       }
       if (isBuildingKind(kind)) {
         const side = FOOTPRINT[kind] * 2 + 1;
-        expect(stats.get("Footprint")).toBe(
-          side === 1 ? "1 tile" : `${side}×${side} tiles`,
+        expect(stats.get("Área ocupada")).toBe(
+          side === 1 ? "1 bloco" : `${side}×${side} blocos`,
         );
       }
     }
 
     expect(almanacEntry("shielded-sentinel").role).toContain(
-      `${DEFINITIONS["shielded-sentinel"].shield}-point shield`,
+      `escudo de ${DEFINITIONS["shielded-sentinel"].shield} pontos`,
     );
     expect(almanacEntry("uav").role).toContain(
-      `${DEFINITIONS.uav.munitions!.load} munitions`,
+      `${DEFINITIONS.uav.munitions!.load} munições`,
     );
     expect(almanacEntry("troop-transport").role).toContain(
-      `up to ${countWord(DEFINITIONS["troop-transport"].transport!.capacity)} Sentinels`,
+      `até ${countWord(DEFINITIONS["troop-transport"].transport!.capacity)} Sentinelas`,
     );
     expect(almanacEntry("attack-dog").role).toContain(
-      `for ${DEFINITIONS["attack-dog"].pin!.ticks / TICKS_PER_SECOND} seconds`,
+      `por ${DEFINITIONS["attack-dog"].pin!.ticks / TICKS_PER_SECOND} segundos`,
     );
     expect(almanacEntry("attack-dog").role).toContain(
-      `for ${DEFINITIONS["attack-dog"].pin!.immunityTicks / TICKS_PER_SECOND} seconds`,
+      `por ${DEFINITIONS["attack-dog"].pin!.immunityTicks / TICKS_PER_SECOND} segundos`,
     );
     expect(almanacEntry("bulldozer").role).toContain(
-      `after ${countWord(OBSTACLE_CLEAR_TICKS / TICKS_PER_SECOND)} seconds`,
+      `após ${countWord(OBSTACLE_CLEAR_TICKS / TICKS_PER_SECOND)} segundos`,
     );
     expect(almanacEntry("heavy-harvester").role).toContain(
-      `carries ${countWord(cargoCapacity("heavy-harvester") / HARVEST_CAPACITY)} loads`,
+      `Carrega ${countWord(cargoCapacity("heavy-harvester") / HARVEST_CAPACITY)} cargas`,
     );
     const depotSide = FOOTPRINT["repair-depot"] * 2 + 1;
     expect(almanacEntry("repair-depot").role).toContain(
-      `A ${depotSide}×${depotSide} hangar`,
+      `hangar ${depotSide}×${depotSide}`,
     );
     const ext = DEFINITIONS["crystal-extractor"].extractor!;
     expect(almanacEntry("crystal-extractor").role).toContain(
-      `within ${ext.rangeTiles} tiles`,
+      `dentro de ${ext.rangeTiles} blocos`,
     );
     expect(almanacEntry("crystal-extractor").role).toContain(
-      `takes ${ext.amount} crystals from that field every ${ext.intervalTicks / TICKS_PER_SECOND} seconds`,
+      `extrai ${ext.amount} cristais a cada ${ext.intervalTicks / TICKS_PER_SECOND} segundos`,
     );
     const stormSide = STORM_RADIUS_TILES * 2 + 1;
     expect(almanacEntry("storm-beacon").role).toContain(
-      `for ${countWord(STORM_CHARGE_TICKS / (60 * TICKS_PER_SECOND))} minutes`,
+      `por ${countWord(STORM_CHARGE_TICKS / (60 * TICKS_PER_SECOND))} minutos`,
     );
     expect(almanacEntry("storm-beacon").role).toContain(
-      `${stormSide}×${stormSide} square`,
+      `quadrado ${stormSide}×${stormSide}`,
     );
     expect(almanacEntry("thief").role).toContain(`${THIEF_STEAL_PERCENT}%`);
     expect(almanacEntry("thief").role).toContain(`${THIEF_STEAL_CAP}`);
@@ -140,15 +141,15 @@ describe("Almanac <-> @bac/content numeric rule parity (#1044)", () => {
       `${SCAN_TICKS / TICKS_PER_SECOND} s`,
     );
     expect(almanacEntry("port").note).toContain(
-      `${REPAIR_STATIONS.port!.radius / TILE} tiles`,
+      `${REPAIR_STATIONS.port!.radius / TILE} blocos`,
     );
     expect(
-      almanacEntry("tunnel-entrance").headline.find((s) => s.label === "Cost")
+      almanacEntry("tunnel-entrance").headline.find((s) => s.label === "Custo")
         ?.value,
-    ).toContain(`${TUNNEL_TILE_COST} credits`);
+    ).toContain(`${TUNNEL_TILE_COST} créditos`);
     expect(
       almanacEntry("tunnel-entrance").details.find(
-        (s) => s.label === "Build time",
+        (s) => s.label === "Tempo de construção",
       )?.value,
     ).toContain(`${TUNNEL_BUILD_TICKS_PER_TILE / TICKS_PER_SECOND} s`);
   });

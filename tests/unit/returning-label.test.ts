@@ -9,9 +9,9 @@ describe("harvester status label", () => {
     const h = spawnEntity(state, "harvester", 0, tileCenter(8, 13));
     h.order = { type: "harvest", depositId: null };
     h.cargo = 70;
-    expect(describeOrder(h)).toBe("Harvesting · 70/100 carried");
+    expect(describeOrder(h)).toBe("Colhendo · 70/100 carregados");
     h.cargo = 100;
-    expect(describeOrder(h)).toBe("Returning resources · 100/100 carried");
+    expect(describeOrder(h)).toBe("Retornando recursos · 100/100 carregados");
   });
 
   it("uses the Heavy Harvester's own capacity", () => {
@@ -19,9 +19,9 @@ describe("harvester status label", () => {
     const h = spawnEntity(state, "heavy-harvester", 0, tileCenter(8, 13));
     h.order = { type: "harvest", depositId: null };
     h.cargo = 200;
-    expect(describeOrder(h)).toBe("Harvesting · 200/300 carried");
+    expect(describeOrder(h)).toBe("Colhendo · 200/300 carregados");
     h.cargo = 300;
-    expect(describeOrder(h)).toBe("Returning resources · 300/300 carried");
+    expect(describeOrder(h)).toBe("Retornando recursos · 300/300 carregados");
   });
 });
 
@@ -31,7 +31,7 @@ describe("manual Return cargo status label", () => {
     const h = spawnEntity(state, "harvester", 0, tileCenter(8, 13));
     h.order = { type: "return-cargo", depositId: null };
     h.cargo = 100;
-    expect(describeOrder(h)).toBe("Returning cargo · 100/100 carried");
+    expect(describeOrder(h)).toBe("Retornando carga · 100/100 carregados");
   });
 
   it("shows a partly loaded Harvester's cargo and capacity", () => {
@@ -39,7 +39,7 @@ describe("manual Return cargo status label", () => {
     const h = spawnEntity(state, "harvester", 0, tileCenter(8, 13));
     h.order = { type: "return-cargo", depositId: null };
     h.cargo = 35;
-    expect(describeOrder(h)).toBe("Returning cargo · 35/100 carried");
+    expect(describeOrder(h)).toBe("Retornando carga · 35/100 carregados");
   });
 
   it("uses the Heavy Harvester's own capacity", () => {
@@ -47,6 +47,6 @@ describe("manual Return cargo status label", () => {
     const h = spawnEntity(state, "heavy-harvester", 0, tileCenter(8, 13));
     h.order = { type: "return-cargo", depositId: null };
     h.cargo = 200;
-    expect(describeOrder(h)).toBe("Returning cargo · 200/300 carried");
+    expect(describeOrder(h)).toBe("Retornando carga · 200/300 carregados");
   });
 });

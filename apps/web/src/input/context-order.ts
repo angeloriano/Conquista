@@ -102,7 +102,8 @@ export function issueContextOrder(
     target.kind === "repair-depot"
   ) {
     if (!vehicles.length) {
-      view.message = "Only ground vehicles can enter the Repair Depot.";
+      view.message =
+        "Apenas veículos terrestres podem entrar na Oficina de Reparos.";
       return false;
     }
     const damaged = vehicles.filter((e) => e.health < e.maxHealth);
@@ -112,7 +113,7 @@ export function issueContextOrder(
         entityIds: damaged.map((e) => e.id),
         depotId: target.id,
       });
-    else view.message = "The selected vehicles are already at full health.";
+    else view.message = "Os veículos selecionados já estão com vida cheia.";
     return false;
   }
   if (
@@ -149,8 +150,8 @@ export function issueContextOrder(
     view.message =
       plan.reason ??
       (soldiers.every((e) => DEFINITIONS[e.kind].behavior === "intercept")
-        ? "Choose an enemy Tank or infantry unit for the drone."
-        : "Selected units cannot hit that target.");
+        ? "Escolha um Tanque ou unidade de infantaria inimiga para o drone."
+        : "As unidades selecionadas não conseguem atingir esse alvo.");
     // Leave attack move like any other click on the battlefield, so the
     // status line shows the reason instead of the attack-move prompt.
     view.attackMode = false;

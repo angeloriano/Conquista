@@ -28,9 +28,9 @@ export interface MatchSummary {
  * headquarters), hence "Units and buildings lost".
  */
 export const SUMMARY_ROWS: readonly Pick<SummaryRow, "key" | "label">[] = [
-  { key: "gathered", label: "Credits gathered" },
-  { key: "produced", label: "Units produced" },
-  { key: "lost", label: "Units and buildings lost" },
+  { key: "gathered", label: "Créditos coletados" },
+  { key: "produced", label: "Unidades produzidas" },
+  { key: "lost", label: "Unidades e estruturas perdidas" },
 ];
 
 /** Read-only You vs Red comparison of the final player counters. */

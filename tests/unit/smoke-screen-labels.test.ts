@@ -14,9 +14,9 @@ it("says when a selected ground unit is in smoke, and not a flyer", () => {
   const ordinary = describeOrder(sentinel, state);
   state.smokeScreens.push({ owner: 1, tileX: 30, tileY: 20, startTick: 0 });
   expect(describeOrder(sentinel, state)).toBe(
-    "In smoke · cannot fire across its edge",
+    "Na fumaça · não pode atirar além da borda",
   );
-  expect(describeOrder(flyer, state)).not.toContain("In smoke");
+  expect(describeOrder(flyer, state)).not.toContain("Na fumaça");
   state.tick = 10_000;
   expect(describeOrder(sentinel, state)).toBe(ordinary);
 });
@@ -25,22 +25,22 @@ it.each([
   {
     kind: "harvester",
     order: { type: "harvest", depositId: null },
-    expected: "Harvesting · 0/100 carried",
+    expected: "Colhendo · 0/100 carregados",
   },
   {
     kind: "harvester",
     order: { type: "return-cargo", depositId: null },
-    expected: "Returning cargo · 0/100 carried",
+    expected: "Retornando carga · 0/100 carregados",
   },
   {
     kind: "heavy-harvester",
     order: { type: "harvest", depositId: null },
-    expected: "Harvesting · 0/300 carried",
+    expected: "Colhendo · 0/300 carregados",
   },
   {
     kind: "heavy-harvester",
     order: { type: "return-cargo", depositId: null },
-    expected: "Returning cargo · 0/300 carried",
+    expected: "Retornando carga · 0/300 carregados",
   },
 ] as const)(
   "shows $kind's $order.type activity in smoke",
@@ -63,5 +63,5 @@ it("keeps a Harvester's activity label outside smoke", () => {
   state.smokeScreens.push({ owner: 1, tileX: 30, tileY: 20, startTick: 0 });
 
   state.tick = 10_000;
-  expect(describeOrder(harvester, state)).toBe("Harvesting · 0/100 carried");
+  expect(describeOrder(harvester, state)).toBe("Colhendo · 0/100 carregados");
 });

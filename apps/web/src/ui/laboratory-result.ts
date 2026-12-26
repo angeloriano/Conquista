@@ -19,18 +19,18 @@ export function laboratoryResultText(
   const { outcome, ticks, sides } = laboratoryResult(state);
   const seconds = (ticks / TICKS_PER_SECOND).toFixed(1);
   const side = (name: string, index: 0 | 1) =>
-    `${name} ${sides[index].survivors}/${sides[index].fielded} left (${sides[index].cost.toLocaleString()} credits)`;
+    `${name}: ${sides[index].survivors}/${sides[index].fielded} restantes (${sides[index].cost.toLocaleString("pt-BR")} créditos)`;
   return {
     kicker:
       outcome === "draw"
-        ? "NO SQUAD PREVAILED"
-        : `${outcome === "blue" ? "BLUE" : "RED"} SQUAD PREVAILED`,
+        ? "NENHUM ESQUADRÃO VENCEU"
+        : `ESQUADRÃO ${outcome === "blue" ? "AZUL" : "VERMELHO"} VENCEU`,
     title:
       outcome === "draw"
-        ? "Draw."
+        ? "Empate."
         : outcome === "blue"
-          ? "Blue wins."
-          : "Red wins.",
-    description: `After ${seconds} s: ${side("Blue", 0)}, ${side("Red", 1)}. One arena does not establish overall balance, and identical squads currently favor red (#343).`,
+          ? "Azul venceu."
+          : "Vermelho venceu.",
+    description: `Após ${seconds} s: ${side("Azul", 0)}, ${side("Vermelho", 1)}. Uma única arena não define o balanceamento geral, e esquadrões idênticos atualmente favorecem o vermelho (#343).`,
   };
 }

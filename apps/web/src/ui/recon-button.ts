@@ -3,6 +3,7 @@ import { headquarters, reconAvailability } from "@bac/simulation";
 import { planningRecon } from "../input/recon";
 import { view } from "../game/session";
 import { $ } from "./dom";
+import { translateReasonPt } from "../i18n/pt-br";
 
 /**
  * Shows the Recon drone button while the player's own headquarters is alive,
@@ -24,10 +25,10 @@ export function updateReconButton(): void {
       view.state.outcome !== "playing" ||
       !result.ok);
   const title = planning
-    ? "Planning a recon route. Enter launches, Escape cancels."
+    ? "Planejando rota de reconhecimento. Enter lança, Esc cancela."
     : result.ok
-      ? `Fly one recon pass along 2–4 waypoints for ◆ ${RECON_COST}. It shows enemies near it through the fog while it flies.`
-      : result.reason;
+      ? `Sobrevoa uma rota de 2–4 pontos por ◆ ${RECON_COST}, revelando inimigos sob a névoa durante o voo.`
+      : translateReasonPt(result.reason);
   if (button.title !== title) {
     button.title = title;
     button.setAttribute("aria-description", title);

@@ -80,8 +80,8 @@ function menuPopover(
 function advancedSetupDialogMarkup(): string {
   return `<dialog id="advanced-setup-dialog" class="advanced-setup-dialog" aria-labelledby="advanced-setup-title">
     <div class="section-heading">
-      <h2 id="advanced-setup-title">Advanced setup</h2>
-      <button id="advanced-setup-close" type="button" class="icon-button" aria-label="Close advanced setup">×</button>
+      <h2 id="advanced-setup-title">Configuração avançada</h2>
+      <button id="advanced-setup-close" type="button" class="icon-button" aria-label="Fechar configuração avançada">×</button>
     </div>
     <div class="advanced-setup-body">
       ${skirmishOpenings()}
@@ -89,7 +89,7 @@ function advancedSetupDialogMarkup(): string {
       ${OBJECTIVES_CHOICE_MARKUP}
     </div>
     <div class="advanced-setup-footer">
-      <button id="advanced-setup-done" type="button" class="primary-button">Done</button>
+      <button id="advanced-setup-done" type="button" class="primary-button">Concluir</button>
     </div>
   </dialog>`;
 }
@@ -101,36 +101,36 @@ export function mainMenu(): string {
       <header class="start-header">
         <div class="start-brand-row">
           ${startScreenBrand()}
-          <div class="start-header-actions" aria-label="Menu utilities">
+          <div class="start-header-actions" aria-label="Utilitários do menu">
             ${headerAction(
-              "Settings",
-              `<button id="menu-settings" type="button" class="icon-button start-header-icon" title="Settings" aria-label="Settings">⚙</button>`,
+              "Configurações",
+              `<button id="menu-settings" type="button" class="icon-button start-header-icon" title="Configurações" aria-label="Configurações">⚙</button>`,
             )}
             ${headerAction(
-              "Help",
+              "Ajuda",
               menuPopover(
                 "menu-help-toggle",
                 "menu-help-menu",
-                "Help",
+                "Ajuda",
                 "?",
-                `<button id="menu-help" type="button" class="start-menu-item" role="menuitem">How to play</button>
-        <button id="start-tutorial" type="button" class="start-menu-item learn-button" role="menuitem" disabled>Learn to play</button>`,
+                `<button id="menu-help" type="button" class="start-menu-item" role="menuitem">Como jogar</button>
+        <button id="start-tutorial" type="button" class="start-menu-item learn-button" role="menuitem" disabled>Aprender a jogar</button>`,
               ),
             )}
             ${headerAction(
-              "Tools",
+              "Ferramentas",
               menuPopover(
                 "menu-tools-toggle",
                 "menu-tools-menu",
-                "Tools",
+                "Ferramentas",
                 "⋯",
-                `<button id="start-laboratory" type="button" class="start-menu-item" role="menuitem" disabled title="Compare two small squads under the real combat rules.">Combat laboratory</button>
+                `<button id="start-laboratory" type="button" class="start-menu-item" role="menuitem" disabled title="Compare dois esquadrões pequenos sob as regras reais de combate.">Laboratório de combate</button>
         ${replayFileButton("start-menu-item")}
-        <button id="menu-almanac" type="button" class="start-menu-item" role="menuitem">Almanac</button>`,
+        <button id="menu-almanac" type="button" class="start-menu-item" role="menuitem">Almanaque</button>`,
               ),
             )}
             ${headerAction(
-              "Full screen",
+              "Tela cheia",
               fullscreenButton(
                 "menu-fullscreen",
                 "icon-button start-header-icon",
@@ -142,10 +142,10 @@ export function mainMenu(): string {
           </div>
         </div>
         <div class="start-heading-row">
-          <h2 id="start-title">Take the field.</h2>
+          <h2 id="start-title">Entre em campo.</h2>
         </div>
       </header>
-      <nav class="start-menu-body" aria-label="Main menu">
+      <nav class="start-menu-body" aria-label="Menu principal">
         <div class="start-columns">
           <div class="start-battlefield-col">
             ${mapPreviewCardMarkup()}
@@ -156,10 +156,10 @@ export function mainMenu(): string {
               <div id="continue-banner" class="continue-banner" hidden>
                 <div class="continue-actions">
                   <button id="continue-game" type="button" class="secondary-button continue-button" hidden>
-                    <span class="continue-title">Continue saved match</span>
+                    <span class="continue-title">Continuar partida salva</span>
                     <small id="continue-summary"></small>
                   </button>
-                  <button id="manage-saves" type="button" class="secondary-button manage-saves-button" hidden>Manage saves</button>
+                  <button id="manage-saves" type="button" class="secondary-button manage-saves-button" hidden>Gerenciar saves</button>
                 </div>
                 <p id="continue-note" class="continue-note" role="status" aria-live="polite"></p>
               </div>
@@ -167,25 +167,25 @@ export function mainMenu(): string {
             ${modeSelectorMarkup("skirmish")}
             <div id="difficulty-section" class="setup-section">
               <div class="setup-label-row">
-                <span id="difficulty-group-label" class="setup-label">Difficulty</span>
+                <span id="difficulty-group-label" class="setup-label">Dificuldade</span>
                 <div class="setting-choices" role="group" aria-labelledby="difficulty-group-label">
-                  <button id="sandbox-start-off" type="button" class="difficulty-choice" data-sandbox-start="off" aria-pressed="false" hidden>Off</button>
-                  <button id="sandbox-start-passive" type="button" class="difficulty-choice" data-sandbox-start="passive" aria-pressed="false" hidden>Passive</button>
-                  <button id="difficulty-easy" type="button" class="difficulty-choice" data-difficulty="easy" aria-pressed="false">Easy</button>
+                  <button id="sandbox-start-off" type="button" class="difficulty-choice" data-sandbox-start="off" aria-pressed="false" hidden>Desligado</button>
+                  <button id="sandbox-start-passive" type="button" class="difficulty-choice" data-sandbox-start="passive" aria-pressed="false" hidden>Passivo</button>
+                  <button id="difficulty-easy" type="button" class="difficulty-choice" data-difficulty="easy" aria-pressed="false">Fácil</button>
                   <button id="difficulty-normal" type="button" class="difficulty-choice" data-difficulty="normal" aria-pressed="true">Normal</button>
-                  <button id="difficulty-hard" type="button" class="difficulty-choice" data-difficulty="hard" aria-pressed="false">Hard</button>
+                  <button id="difficulty-hard" type="button" class="difficulty-choice" data-difficulty="hard" aria-pressed="false">Difícil</button>
                 </div>
               </div>
               <p id="difficulty-hint" class="setup-hint"></p>
             </div>
             <button id="open-advanced-setup" type="button" class="secondary-button open-advanced-setup">
-              Advanced setup
-              <span class="open-advanced-hint">Openings · Fog of war · Objectives</span>
+              Configuração avançada
+              <span class="open-advanced-hint">Aberturas · Névoa de guerra · Objetivos</span>
             </button>
             <div class="start-cta-block">
               <p id="setup-summary" class="setup-summary" aria-live="polite"></p>
               <button id="start" type="button" class="primary-button" aria-describedby="setup-summary" disabled>
-                <span id="start-label">Start skirmish</span>
+                <span id="start-label">Iniciar escaramuça</span>
                 <span class="primary-arrow" aria-hidden="true">↗</span>
               </button>
             </div>
@@ -203,11 +203,11 @@ export function mainMenu(): string {
 
 export function leaveMatchConfirmationDialog(): string {
   return `<dialog id="leave-match-dialog" aria-labelledby="leave-match-title" aria-describedby="leave-match-note">
-    <div class="section-heading"><h2 id="leave-match-title">Leave this match?</h2></div>
-    <p id="leave-match-note">Leaving now will discard your progress in this match.</p>
+    <div class="section-heading"><h2 id="leave-match-title">Sair desta partida?</h2></div>
+    <p id="leave-match-note">Sair agora descartará o seu progresso nesta partida.</p>
     <form method="dialog">
-      <button class="secondary-button" id="leave-match-cancel" autofocus>Cancel</button>
-      <button class="primary-button" id="leave-match-confirm" type="button">Leave match</button>
+      <button class="secondary-button" id="leave-match-cancel" autofocus>Cancelar</button>
+      <button class="primary-button" id="leave-match-confirm" type="button">Sair da partida</button>
     </form>
   </dialog>`;
 }
@@ -354,8 +354,8 @@ export function bindMainMenu(battle: BattleScene): void {
     const sandbox = setup.mode === "sandbox";
     difficultySection.classList.toggle("difficulty-locked", !diffActive);
     $("difficulty-group-label").textContent = sandbox
-      ? "Opponent"
-      : "Difficulty";
+      ? "Oponente"
+      : "Dificuldade";
     for (const button of difficultyButtons) {
       button.disabled = !diffActive;
       button.setAttribute(
@@ -381,7 +381,7 @@ export function bindMainMenu(battle: BattleScene): void {
     renderObjectivesChoice(battle, setup.battlefield, setup.mode);
     setupSummary.textContent = setup.summaryText();
     startLabel.textContent = startingMatch
-      ? "Preparing battlefield…"
+      ? "Preparando campo de batalha…"
       : setup.startButtonLabel();
     startButton.disabled = !battleReady || startingMatch;
 

@@ -51,14 +51,14 @@ export function reconOrigin(): Entity | undefined {
 function prompt(): string {
   const placed = waypoints.length;
   if (placed < RECON_MIN_WAYPOINTS)
-    return `Click waypoint ${placed + 1} of the recon route (${RECON_MIN_WAYPOINTS}–${RECON_MAX_WAYPOINTS}). Escape or right click cancels.`;
-  return `Click another waypoint, or press Enter to launch (${placed} of ${RECON_MAX_WAYPOINTS}). Backspace removes the last one.`;
+    return `Clique no ponto de rota ${placed + 1} do reconhecimento (${RECON_MIN_WAYPOINTS}–${RECON_MAX_WAYPOINTS}). Esc ou botão direito cancela.`;
+  return `Clique em outro ponto ou pressione Enter para lançar (${placed} de ${RECON_MAX_WAYPOINTS}). Backspace remove o último.`;
 }
 
 export function toggleRecon(): void {
   if (planningRecon()) {
     cancelRecon();
-    view.message = "Recon drone cancelled.";
+    view.message = "Drone de reconhecimento cancelado.";
     return;
   }
   const hq = ownHQ();
@@ -90,7 +90,7 @@ export function confirmRecon(): boolean {
     })
   ) {
     cancelRecon();
-    view.message = "Recon drone launched.";
+    view.message = "Drone de reconhecimento lançado.";
   }
   return true;
 }
@@ -111,7 +111,7 @@ export function handleReconClick(
   if (!planningRecon()) return false;
   if (button === 2) {
     cancelRecon();
-    view.message = "Recon drone cancelled.";
+    view.message = "Drone de reconhecimento cancelado.";
   } else if (button === 0 && !dragged) {
     const tileX = Math.floor(destination.x / TILE),
       tileY = Math.floor(destination.y / TILE);

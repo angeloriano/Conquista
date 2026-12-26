@@ -69,13 +69,21 @@ const clock = (ticks: number) => {
  * to the wave it also names the approach: "Wave 2/3 in 0:25 · East
  * approach" (#811).
  */
+const APPROACH_PT: Record<string, string> = {
+  north: "Norte",
+  south: "Sul",
+  east: "Leste",
+  west: "Oeste",
+};
+
 export function survivalLabel(progress: SurvivalProgress): string {
   if (progress.nextIn === null)
-    return `Wave ${progress.wave}/${progress.total} · final`;
-  const base = `Wave ${progress.wave}/${progress.total} in ${clock(progress.nextIn)}`;
+    return `Onda ${progress.wave}/${progress.total} · final`;
+  const base = `Onda ${progress.wave}/${progress.total} em ${clock(progress.nextIn)}`;
   if (!progress.approach) return base;
-  const name = progress.approach[0]!.toUpperCase() + progress.approach.slice(1);
-  return `${base} · ${name} approach`;
+  const name =
+    APPROACH_PT[progress.approach.toLowerCase()] ?? progress.approach;
+  return `${base} · pelo ${name}`;
 }
 
 /** Result screen line for a finished survival match. */
@@ -83,8 +91,8 @@ export function survivalResult(state: Readonly<GameState>): string | null {
   const progress = survivalProgress(state);
   if (!progress) return null;
   if (state.outcome === "blue")
-    return `You survived all ${progress.total} waves. The field is yours.`;
-  return `Waves survived: ${progress.cleared}/${progress.total}. Your headquarters was destroyed.`;
+    return `Você sobreviveu a todas as ${progress.total} ondas. O campo é seu.`;
+  return `Ondas sobrevividas: ${progress.cleared}/${progress.total}. Seu Quartel-General foi destruído.`;
 }
 
 /** Top bar slot for the wave counter; hidden outside Survival. */
@@ -129,14 +137,14 @@ export function updateSurvivalHud(state: Readonly<GameState>): void {
   const hud = $("survival-hud");
   hud.hidden = !progress;
   const mode = progress
-    ? "SURVIVAL"
+    ? "SOBREVIVÊNCIA"
     : state.mode === "naval"
-      ? "NAVAL WARFARE"
+      ? "GUERRA NAVAL"
       : state.mode === "laboratory"
-        ? "COMBAT LABORATORY"
+        ? "LABORATÓRIO"
         : state.mode === "sandbox"
           ? "SANDBOX"
-          : "SKIRMISH";
+          : "ESCARAMUÇA";
   if ($("operation-mode").textContent !== mode)
     $("operation-mode").textContent = mode;
   updateApproachArrow(state, !!progress?.approach);

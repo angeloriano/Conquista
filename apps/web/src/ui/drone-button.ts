@@ -4,6 +4,7 @@ import { TICKS_PER_SECOND } from "@bac/shared";
 import { targetingDrone } from "../input/drone";
 import { view } from "../game/session";
 import { $ } from "./dom";
+import { translateReasonPt } from "../i18n/pt-br";
 
 /** Shows the Strike drone button with the stock whenever the player's HQ is alive. */
 export function updateDroneButton(): void {
@@ -16,7 +17,7 @@ export function updateDroneButton(): void {
   if (button.hidden || !hq) return;
   const player = view.state.players[0];
   const ready = Math.max(0, dronesReady(view.state, 0));
-  const stock = `${ready} / ${DRONE_MAX_STOCK} ready`;
+  const stock = `${ready} / ${DRONE_MAX_STOCK} prontos`;
   setText("drone-stock", stock);
   // The next drone: a countdown and a bar that fills toward it, so the
   // renewal is visible without opening a tooltip.
@@ -24,8 +25,8 @@ export function updateDroneButton(): void {
   const left = Math.max(0, player.nextDroneTick - view.state.tick);
   const every = renewal();
   const next = full
-    ? `Stock full · ${every}`
-    : `Next drone in ${clock(left)} · ${every}`;
+    ? `Estoque cheio · ${every}`
+    : `Próximo drone em ${clock(left)} · ${every}`;
   setText("drone-next", next);
   const progress = full ? 1 : 1 - left / DRONE_RENEW_TICKS;
   const width = `${Math.round(Math.min(1, Math.max(0, progress)) * 100)}%`;
@@ -39,8 +40,8 @@ export function updateDroneButton(): void {
     view.state.outcome !== "playing" ||
     (!targeting && !result.ok);
   button.title = result.ok
-    ? `Launch at a tile: heavy damage there and around it (not headquarters). ${stock}. ${next}.`
-    : `${result.reason} ${next}.`;
+    ? `Lançar em um bloco: dano pesado no alvo e ao redor (exceto QG). ${stock}. ${next}.`
+    : `${translateReasonPt(result.reason)} ${next}.`;
   button.setAttribute("aria-description", button.title);
 }
 
@@ -58,5 +59,5 @@ export function clock(ticks: number): string {
 /** "one a minute", or "one every N min" for slower renewal. */
 export function renewal(): string {
   const minutes = DRONE_RENEW_TICKS / TICKS_PER_SECOND / 60;
-  return minutes === 1 ? "one a minute" : `one every ${minutes} min`;
+  return minutes === 1 ? "um por minuto" : `um a cada ${minutes} min`;
 }

@@ -128,6 +128,8 @@ export class ShroudRenderer {
   private previous: number[] | null = null;
   /** Whether the texture shows blurred terrain (live sight) or clouds. */
   private live: boolean | null = null;
+  /** Precomputed cloud RGB layer (3 bytes/pixel) so partial repaints only compute alpha. */
+  private cloudRgb: Uint8ClampedArray | null = null;
 
   /**
    * `sources` gives the ground image and everything standing on it for
@@ -193,7 +195,13 @@ export class ShroudRenderer {
           Math.floor(i / width),
         );
       else
-        paintCloudTile(this.pixels!, inSight, i % width, Math.floor(i / width));
+        paintCloudTileCached(
+          this.pixels!,
+          this.cloudRgb!,
+          inSight,
+          i % width,
+          Math.floor(i / width),
+        );
     this.previous = [...visible];
     this.texture!.getContext().putImageData(this.pixels!, 0, 0);
     this.texture!.refresh();
@@ -274,6 +282,9 @@ export class ShroudRenderer {
       this.painted = [...state.map.terrain];
       this.previous = null;
     }
+    if (!live && (!this.cloudRgb || this.cloudRgb.length !== w * h * 3)) {
+      this.cloudRgb = buildCloudRgb(width, height);
+    }
     if (this.texture?.width === w && this.texture.height === h) return;
     this.image?.destroy();
     if (this.scene.textures.exists(TEXTURE))
@@ -315,6 +326,53 @@ export function paintFogTile(
       data[o] = terrain.data[o]!;
       data[o + 1] = terrain.data[o + 1]!;
       data[o + 2] = terrain.data[o + 2]!;
+      data[o + 3] = Math.round(255 * cover);
+    }
+}
+
+function buildCloudRgb(width: number, height: number): Uint8ClampedArray {
+  const n = CLOUD_PIXELS_PER_TILE;
+  const stride = width * n;
+  const rgb = new Uint8ClampedArray(width * n * height * n * 3);
+  for (let tileY = 0; tileY < height; tileY++) {
+    for (let tileX = 0; tileX < width; tileX++) {
+      for (let py = 0; py < n; py++) {
+        const v = (py + 0.5) / n;
+        for (let px = 0; px < n; px++) {
+          const u = (px + 0.5) / n;
+          const shade = cloudDensity(tileX + u, tileY + v);
+          const o = ((tileY * n + py) * stride + tileX * n + px) * 3;
+          rgb[o] = CLOUD_DARK[0] + (CLOUD_LIGHT[0] - CLOUD_DARK[0]) * shade;
+          rgb[o + 1] = CLOUD_DARK[1] + (CLOUD_LIGHT[1] - CLOUD_DARK[1]) * shade;
+          rgb[o + 2] = CLOUD_DARK[2] + (CLOUD_LIGHT[2] - CLOUD_DARK[2]) * shade;
+        }
+      }
+    }
+  }
+  return rgb;
+}
+
+function paintCloudTileCached(
+  pixels: ImageData,
+  cloudRgb: Uint8ClampedArray,
+  explored: (x: number, y: number) => boolean,
+  tileX: number,
+  tileY: number,
+): void {
+  const data = pixels.data,
+    stride = pixels.width,
+    n = CLOUD_PIXELS_PER_TILE;
+  for (let py = 0; py < n; py++)
+    for (let px = 0; px < n; px++) {
+      const u = (px + 0.5) / n,
+        v = (py + 0.5) / n;
+      const cover = cloudCover(explored, tileX, tileY, u, v);
+      const pxIndex = (tileY * n + py) * stride + tileX * n + px;
+      const o = pxIndex * 4;
+      const c = pxIndex * 3;
+      data[o] = cloudRgb[c]!;
+      data[o + 1] = cloudRgb[c + 1]!;
+      data[o + 2] = cloudRgb[c + 2]!;
       data[o + 3] = Math.round(255 * cover);
     }
 }

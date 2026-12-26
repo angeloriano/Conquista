@@ -4,7 +4,7 @@ import { MAX_TACTICAL_MARKERS } from "../../apps/web/src/game/tactical-markers";
 // #895: the Field manual explains personal tactical flags, and both the
 // manual and the panel's counter take the limit from MAX_TACTICAL_MARKERS.
 
-const TERM = "Place marker → tactical flags";
+const TERM = "Marcar posição → bandeiras táticas";
 let manual = "";
 let entry = "";
 let markup = "";
@@ -30,21 +30,25 @@ describe("Field manual tactical flags entry (#895)", () => {
   });
 
   it("states the limit from the constant", () => {
-    expect(entry).toContain(`up to ${MAX_TACTICAL_MARKERS} flags at once`);
-    expect(entry).toContain(`Flag 1 to ${MAX_TACTICAL_MARKERS}`);
+    expect(entry).toContain(
+      `até ${MAX_TACTICAL_MARKERS} bandeiras simultâneas`,
+    );
+    expect(entry).toContain(`Bandeira 1 a ${MAX_TACTICAL_MARKERS}`);
     // Anchor for the current limit, so a broken template cannot pass.
     expect(MAX_TACTICAL_MARKERS).toBe(5);
-    expect(entry).toContain("up to 5 flags");
+    expect(entry).toContain("até 5 bandeiras");
   });
 
   it("covers placing, cancelling, jumping, removing, privacy and resets", () => {
-    expect(entry).toContain("Press Place marker above the minimap");
-    expect(entry).toContain("right click, Escape or the button again cancels");
-    expect(entry).toContain("centre the camera on it (B goes back)");
-    expect(entry).toContain("× to remove it");
-    expect(entry).toContain("the others keep their numbers");
-    expect(entry).toContain("the opponent never sees them");
-    expect(entry).toContain("a new match or a loaded save starts with none");
+    expect(entry).toContain("Clique em Marcar posição acima do minimapa");
+    expect(entry).toContain("botão direito, Esc ou o próprio botão cancelam");
+    expect(entry).toContain("centralizar a câmera nela (B volta)");
+    expect(entry).toContain("× para removê-la");
+    expect(entry).toContain("as outras mantêm seus números");
+    expect(entry).toContain("o oponente nunca as vê");
+    expect(entry).toContain(
+      "uma nova partida ou jogo salvo carregado começa sem bandeiras",
+    );
   });
 });
 

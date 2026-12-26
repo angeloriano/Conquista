@@ -52,7 +52,7 @@ describe("GameSetupState mode-map memory & difficulty rules", () => {
     const setup = new GameSetupState("normal", 123456);
     expect(setup.mode).toBe("skirmish");
     expect(setup.battlefield).toBe("verdant-divide");
-    expect(setup.startButtonLabel()).toBe("Start skirmish");
+    expect(setup.startButtonLabel()).toBe("Iniciar escaramuça");
 
     expect(setup.selectBattlefield("alpine-spring")).toBe(true);
     expect(setup.battlefield).toBe("alpine-spring");
@@ -61,7 +61,7 @@ describe("GameSetupState mode-map memory & difficulty rules", () => {
     setup.selectMode("naval");
     expect(setup.battlefield).toBe("tidal-reach");
     expect(setup.isFixedMap()).toBe(true);
-    expect(setup.startButtonLabel()).toBe("Start naval warfare");
+    expect(setup.startButtonLabel()).toBe("Iniciar guerra naval");
     expect(setup.selectBattlefield("verdant-divide")).toBe(false);
 
     setup.selectMode("skirmish");
@@ -72,19 +72,21 @@ describe("GameSetupState mode-map memory & difficulty rules", () => {
   it("disables difficulty in Survival with accurate explanation while preserving chosen difficulty", () => {
     const setup = new GameSetupState("hard", 654321);
     expect(setup.difficultyApplies()).toBe(true);
-    expect(setup.difficultyDescription()).toContain("2× faster AI");
+    expect(setup.difficultyDescription()).toContain("IA 2× mais rápida");
 
     setup.selectMode("survival");
     expect(setup.difficultyApplies()).toBe(false);
-    expect(setup.difficultyDescription()).toContain("Fixed 3-wave schedule");
-    expect(setup.summaryText()).toContain("3 Waves");
-    expect(setup.startButtonLabel()).toBe("Start survival");
+    expect(setup.difficultyDescription()).toContain(
+      "Cronograma fixo de 3 ondas",
+    );
+    expect(setup.summaryText()).toContain("3 Ondas");
+    expect(setup.startButtonLabel()).toBe("Iniciar sobrevivência");
 
     // Switching back to Skirmish keeps Hard preserved
     setup.selectMode("skirmish");
     expect(setup.difficultyApplies()).toBe(true);
     expect(setup.difficulty).toBe("hard");
-    expect(setup.summaryText()).toBe("Skirmish · Verdant Divide · Hard");
+    expect(setup.summaryText()).toBe("Escaramuça · Vale Verdejante · Difícil");
   });
 
   it("hides the Skirmish opening and fog-of-war choices only in Sandbox (#725)", () => {
@@ -104,7 +106,7 @@ describe("GameSetupState mode-map memory & difficulty rules", () => {
   it("formats Random Map seed in summary and renders deterministic procedural canvas", () => {
     const setup = new GameSetupState("normal", 424242);
     setup.selectBattlefield("random");
-    expect(setup.summaryText()).toBe("Skirmish · Random #424242 · Normal");
+    expect(setup.summaryText()).toBe("Escaramuça · Aleatório #424242 · Normal");
     expect(getBattlefieldMeta("random").procedural).toBe(true);
 
     const fillRect = vi.fn();

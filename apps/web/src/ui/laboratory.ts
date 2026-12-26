@@ -6,6 +6,7 @@ import {
 import type { UnitKind } from "@bac/shared";
 import type { BattleScene } from "../game/BattleScene";
 import { $, escapeHtml } from "./dom";
+import { entityNamePt } from "../i18n/pt-br";
 import { LaboratoryDraft } from "./laboratory-draft";
 import { openPausingDialog } from "./settings-dialog";
 
@@ -15,40 +16,40 @@ import { openPausingDialog } from "./settings-dialog";
  */
 
 const SIDES = [
-  { owner: 0, name: "Blue" },
-  { owner: 1, name: "Red" },
+  { owner: 0, name: "Azul", css: "blue" },
+  { owner: 1, name: "Vermelho", css: "red" },
 ] as const;
 
-const unitName = (kind: UnitKind) => DEFINITIONS[kind].name;
+const unitName = (kind: UnitKind) => entityNamePt(kind);
 
-function sideMarkup({ owner, name }: (typeof SIDES)[number]): string {
+function sideMarkup({ owner, name, css }: (typeof SIDES)[number]): string {
   const palette = LABORATORY_KINDS.map(
     (kind) =>
-      `<button type="button" class="small-button laboratory-add" data-owner="${owner}" data-add="${kind}" aria-label="Add ${escapeHtml(unitName(kind))} to the ${name.toLowerCase()} squad">+ ${escapeHtml(unitName(kind))} <span class="laboratory-cost">${DEFINITIONS[kind].cost}</span></button>`,
+      `<button type="button" class="small-button laboratory-add" data-owner="${owner}" data-add="${kind}" aria-label="Adicionar ${escapeHtml(unitName(kind))} ao esquadrão ${name.toLowerCase()}">+ ${escapeHtml(unitName(kind))} <span class="laboratory-cost">${DEFINITIONS[kind].cost}</span></button>`,
   ).join("");
-  return `<section class="laboratory-side laboratory-side-${name.toLowerCase()}" aria-labelledby="laboratory-side-${owner}">
-    <h3 id="laboratory-side-${owner}">${name} squad</h3>
+  return `<section class="laboratory-side laboratory-side-${css}" aria-labelledby="laboratory-side-${owner}">
+    <h3 id="laboratory-side-${owner}">Esquadrão ${name}</h3>
     <p id="laboratory-total-${owner}" class="laboratory-total" aria-live="polite"></p>
-    <ul id="laboratory-squad-${owner}" class="laboratory-squad" aria-label="${name} squad units"></ul>
-    <div class="laboratory-palette" role="group" aria-label="Add units to the ${name.toLowerCase()} squad">${palette}</div>
+    <ul id="laboratory-squad-${owner}" class="laboratory-squad" aria-label="Unidades do esquadrão ${name}"></ul>
+    <div class="laboratory-palette" role="group" aria-label="Adicionar unidades ao esquadrão ${name.toLowerCase()}">${palette}</div>
   </section>`;
 }
 
 /** The dialog markup, mounted once with the other dialogs. */
 export function laboratoryDialog(): string {
-  return `<dialog id="laboratory-dialog" class="laboratory-dialog" aria-labelledby="laboratory-title"><form method="dialog"><div class="section-heading"><h2 id="laboratory-title">Combat laboratory</h2><button class="icon-button" aria-label="Close combat laboratory">×</button></div><p class="laboratory-intro">Pick two squads and watch them fight under the ordinary combat rules. The same squads always fight the same way, so change one unit and compare.</p><div class="laboratory-sides">${SIDES.map(sideMarkup).join("")}</div><p class="laboratory-note">One open arena, both squads attacking: a single fight does not establish overall balance. Identical squads currently favor red (#343).</p><div class="laboratory-actions"><button id="laboratory-fight" type="button" class="primary-button">Fight <span>↗</span></button></div></form></dialog>`;
+  return `<dialog id="laboratory-dialog" class="laboratory-dialog" aria-labelledby="laboratory-title"><form method="dialog"><div class="section-heading"><h2 id="laboratory-title">Laboratório de combate</h2><button class="icon-button" aria-label="Fechar laboratório de combate">×</button></div><p class="laboratory-intro">Monte dois esquadrões e assista ao combate sob as regras normais do jogo. Os mesmos esquadrões sempre lutam da mesma forma — troque uma unidade e compare.</p><div class="laboratory-sides">${SIDES.map(sideMarkup).join("")}</div><p class="laboratory-note">Uma arena aberta, ambos os esquadrões atacando: uma única luta não define o balanceamento geral. Esquadrões idênticos atualmente favorecem o vermelho (#343).</p><div class="laboratory-actions"><button id="laboratory-fight" type="button" class="primary-button">Lutar <span>↗</span></button></div></form></dialog>`;
 }
 
 function render(draft: LaboratoryDraft): void {
   for (const { owner, name } of SIDES) {
     const squad = draft.squads[owner];
     $(`laboratory-total-${owner}`).textContent =
-      `${squad.length}/${LABORATORY_SQUAD_LIMIT} units · ${draft.cost(owner).toLocaleString()} credits`;
+      `${squad.length}/${LABORATORY_SQUAD_LIMIT} unidades · ${draft.cost(owner).toLocaleString("pt-BR")} créditos`;
     const canRemove = draft.canRemove(owner);
     $(`laboratory-squad-${owner}`).innerHTML = squad
       .map((kind, index) => {
         const label = `${unitName(kind)} ${index + 1}`;
-        return `<li><span>${escapeHtml(unitName(kind))}</span><button type="button" class="icon-button laboratory-remove" data-owner="${owner}" data-remove="${index}" aria-label="Remove ${escapeHtml(label)} from the ${name.toLowerCase()} squad"${canRemove ? "" : " disabled"}>×</button></li>`;
+        return `<li><span>${escapeHtml(unitName(kind))}</span><button type="button" class="icon-button laboratory-remove" data-owner="${owner}" data-remove="${index}" aria-label="Remover ${escapeHtml(label)} do esquadrão ${name.toLowerCase()}"${canRemove ? "" : " disabled"}>×</button></li>`;
       })
       .join("");
     for (const button of document.querySelectorAll<HTMLButtonElement>(

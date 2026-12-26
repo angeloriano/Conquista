@@ -17,12 +17,12 @@ export function unarmedUnitHint(selected: readonly Entity[]): string | null {
   const own = (kind: Entity["kind"]) =>
     selected.some((e) => e.owner === 0 && e.kind === kind);
   if (own("thief"))
-    return `Right-click a completed enemy Refinery to steal ${THIEF_STEAL_PERCENT}% of their credits, up to ${THIEF_STEAL_CAP}. Right-click ground to move.`;
+    return `Clique direito em uma Refinaria inimiga pronta para roubar ${THIEF_STEAL_PERCENT}% dos créditos (até ${THIEF_STEAL_CAP}). Clique direito no chão para mover.`;
   if (own("engineer"))
-    return "Right-click an enemy building below half health to capture it (not the headquarters or a tunnel entrance). Right-click ground to move.";
+    return "Clique direito em uma estrutura inimiga abaixo da metade da vida para capturá-la (exceto QG ou túnel). Clique direito no chão para mover.";
   if (own("troop-transport"))
-    return `Select up to ${TRANSPORT.transport!.capacity} Sentinels and right-click this transport to board them; Unload puts them down. Right-click ground to move.`;
+    return `Selecione até ${TRANSPORT.transport!.capacity} Sentinelas e clique direito neste transporte para embarcar; Desembarcar os coloca no chão. Clique direito no chão para mover.`;
   if (own("scout"))
-    return "Scouts explore on their own until you give them an order. Right-click ground to move.";
+    return "Batedores exploram sozinhos até você dar uma ordem. Clique direito no chão para mover.";
   return null;
 }

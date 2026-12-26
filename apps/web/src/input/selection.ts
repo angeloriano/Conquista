@@ -22,7 +22,7 @@ export function holdSelected(): boolean {
   view.attackMode = false;
   view.patrolMode = false;
   const accepted = issue({ type: "hold-position", entityIds: ids });
-  if (accepted) view.message = "Holding position.";
+  if (accepted) view.message = "Mantendo posição.";
   return accepted;
 }
 

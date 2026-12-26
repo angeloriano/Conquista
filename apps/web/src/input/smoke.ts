@@ -43,7 +43,7 @@ export function smokeAim(
 export function toggleSmoke(): void {
   if (targetingSmoke()) {
     cancelSmoke();
-    view.message = "Smoke Screen cancelled.";
+    view.message = "Cortina de Fumaça cancelada.";
     return;
   }
   const hq = ownHQ();
@@ -57,7 +57,7 @@ export function toggleSmoke(): void {
   enterTargeting("smoke");
   targetingHQ = hq.id;
   view.message =
-    "Click explored ground to lay the smoke. Escape or right click cancels.";
+    "Clique em terreno explorado para lançar fumaça. Esc ou botão direito cancela.";
 }
 
 export function handleSmokeClick(
@@ -68,7 +68,7 @@ export function handleSmokeClick(
   if (!targetingSmoke() || targetingHQ === undefined) return false;
   if (button === 2) {
     cancelSmoke();
-    view.message = "Smoke Screen cancelled.";
+    view.message = "Cortina de Fumaça cancelada.";
   } else if (button === 0 && !dragged) {
     if (
       issue({
@@ -80,7 +80,7 @@ export function handleSmokeClick(
     ) {
       cancelSmoke();
       view.message =
-        "Smoke laid. No ground direct fire crosses its edge for 15 seconds.";
+        "Fumaça lançada. Nenhum tiro terrestre direto atravessa a borda por 15 segundos.";
     }
   }
   return true;

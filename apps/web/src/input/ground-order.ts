@@ -15,7 +15,7 @@ export function issueGroundOrder(destination: Point, queued = false): boolean {
       ? undefined
       : rallySelectedHeadquarters(destination);
     if (rally !== undefined) return rally;
-    view.message = "Select units before issuing an order.";
+    view.message = "Selecione unidades antes de dar uma ordem.";
     return false;
   }
   const type = view.attackMode ? "attack-move" : "move";

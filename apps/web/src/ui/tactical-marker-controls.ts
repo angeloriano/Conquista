@@ -16,15 +16,15 @@ registerTargeting(
 
 export function tacticalMarkerMarkup(): string {
   return `<section id="tactical-marker-panel" class="tactical-marker-panel"
-      aria-label="Personal tactical markers" hidden>
+      aria-label="Marcadores táticos pessoais" hidden>
     <div class="tactical-marker-toolbar">
       <button id="place-tactical-marker" type="button" aria-pressed="false">
-        Place marker
+        Marcar posição
       </button>
       <span id="tactical-marker-count">0 / ${MAX_TACTICAL_MARKERS}</span>
     </div>
     <div id="tactical-marker-list" class="tactical-marker-list"
-      role="list" aria-label="Placed markers"></div>
+      role="list" aria-label="Marcadores colocados"></div>
   </section>`;
 }
 
@@ -41,14 +41,14 @@ export class TacticalMarkerControls {
 
       if (tacticalMarkers.isPlacing) {
         tacticalMarkers.cancelPlacement();
-        view.message = "Marker placement cancelled.";
+        view.message = "Marcação cancelada.";
       } else {
         // The last chosen targeting mode wins.
         enterTargeting("tactical-marker");
 
         if (tacticalMarkers.togglePlacement()) {
           view.message =
-            "Click the battlefield to place a marker. Esc cancels.";
+            "Clique no campo de batalha para colocar um marcador. Esc cancela.";
         }
       }
 
@@ -73,7 +73,7 @@ export class TacticalMarkerControls {
       if (!button || !this.canEdit()) return;
 
       if (tacticalMarkers.remove(Number(button.dataset.markerId))) {
-        view.message = "Tactical marker removed.";
+        view.message = "Marcador tático removido.";
         this.update();
         this.placeButton.focus();
       }
@@ -103,7 +103,9 @@ export class TacticalMarkerControls {
       String(tacticalMarkers.isPlacing),
     );
 
-    const label = tacticalMarkers.isPlacing ? "Cancel marker" : "Place marker";
+    const label = tacticalMarkers.isPlacing
+      ? "Cancelar marcação"
+      : "Marcar posição";
     if (this.placeButton.textContent?.trim() !== label)
       this.placeButton.textContent = label;
 
@@ -124,17 +126,17 @@ export class TacticalMarkerControls {
       label.type = "button";
       label.dataset.jumpMarkerId = String(marker.id);
       label.className = "tactical-marker-jump";
-      label.textContent = `Flag ${marker.slot}`;
-      label.title = "Jump to this flag";
+      label.textContent = `Bandeira ${marker.slot}`;
+      label.title = "Ir para esta bandeira";
 
       const remove = document.createElement("button");
       remove.type = "button";
       remove.dataset.markerId = String(marker.id);
       remove.setAttribute(
         "aria-label",
-        `Remove tactical marker ${marker.slot}`,
+        `Remover marcador tático ${marker.slot}`,
       );
-      remove.title = `Remove flag ${marker.slot}`;
+      remove.title = `Remover bandeira ${marker.slot}`;
       remove.textContent = "×";
       remove.disabled = !enabled;
 

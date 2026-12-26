@@ -47,16 +47,17 @@ export function toggleClearObstacle(): void {
   if (!view.started || view.paused || view.state.outcome !== "playing") return;
   if (active) {
     cancelClearObstacle();
-    view.message = "Clear obstacle cancelled.";
+    view.message = "Limpeza de obstáculo cancelada.";
     return;
   }
   if (!selectedBulldozers().length) {
-    view.message = "Select a Bulldozer to clear obstacles.";
+    view.message = "Selecione um Trator para limpar obstáculos.";
     return;
   }
   enterTargeting("clear-obstacle");
   active = true;
-  view.message = "Click a rock obstacle or enemy trench to clear. Esc cancels.";
+  view.message =
+    "Clique em um obstáculo de rocha ou trincheira inimiga para limpar. Esc cancela.";
 }
 
 export function handleClearClick(
@@ -67,13 +68,13 @@ export function handleClearClick(
   if (!active) return false;
   if (button !== 0 || dragged) {
     cancelClearObstacle();
-    view.message = "Clear obstacle cancelled.";
+    view.message = "Limpeza de obstáculo cancelada.";
     return true;
   }
   const bulldozers = selectedBulldozers();
   if (!bulldozers.length) {
     cancelClearObstacle();
-    view.message = "Clear obstacle cancelled.";
+    view.message = "Limpeza de obstáculo cancelada.";
     return true;
   }
   const tileX = Math.floor(destination.x / TILE);
@@ -86,7 +87,7 @@ export function handleClearClick(
       tileY,
     })
   ) {
-    view.message = "Bulldozer clearing obstacle.";
+    view.message = "Trator limpando obstáculo.";
     cancelClearObstacle();
   }
   return true;

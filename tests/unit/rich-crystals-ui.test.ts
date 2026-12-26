@@ -10,25 +10,25 @@ describe("Rich crystal cargo labels (#300)", () => {
     harv.order = { type: "harvest", depositId: 1 };
     harv.cargo = 50;
     harv.cargoValue = 50;
-    expect(describeOrder(harv, state)).toBe("Harvesting · 50/100 carried");
+    expect(describeOrder(harv, state)).toBe("Colhendo · 50/100 carregados");
 
     harv.cargo = 50;
     harv.cargoValue = 75;
     expect(describeOrder(harv, state)).toBe(
-      "Harvesting · 50/100 carried (75 cr)",
+      "Colhendo · 50/100 carregados (75 cr)",
     );
 
     harv.cargo = 100;
     harv.cargoValue = 125;
     expect(describeOrder(harv, state)).toBe(
-      "Returning resources · 100/100 carried (125 cr)",
+      "Retornando recursos · 100/100 carregados (125 cr)",
     );
 
     harv.order = { type: "return-cargo", depositId: 3 };
     harv.cargo = 100;
     harv.cargoValue = 150;
     expect(describeOrder(harv, state)).toBe(
-      "Returning cargo · 100/100 carried (150 cr)",
+      "Retornando carga · 100/100 carregados (150 cr)",
     );
   });
 });

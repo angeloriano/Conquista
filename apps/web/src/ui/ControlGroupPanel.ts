@@ -11,7 +11,7 @@ import { keyShortcuts } from "./key-hint";
 
 /** Markup for the control group bar shown along the bottom of the battlefield. */
 export function controlGroupBar(): string {
-  return `<div id="control-groups" class="control-groups" role="group" aria-label="Control groups" hidden>${CONTROL_GROUP_SLOTS.map(
+  return `<div id="control-groups" class="control-groups" role="group" aria-label="Grupos de controle" hidden>${CONTROL_GROUP_SLOTS.map(
     (slot) =>
       `<button id="control-group-${slot}" class="control-group" data-slot="${slot}"${keyShortcuts(String(slot))} hidden><kbd>${slot}</kbd><strong></strong></button>`,
   ).join("")}</div>`;
@@ -52,7 +52,7 @@ export class ControlGroupPanel {
       button.hidden = !group;
       button.disabled = !active;
       if (!group) continue;
-      const label = `Group ${slot}: ${group.description}. Press ${slot} to select, twice to centre on it.`;
+      const label = `Grupo ${slot}: ${group.description}. Pressione ${slot} para selecionar, duas vezes para centralizar.`;
       button.querySelector("strong")!.textContent = String(group.count);
       button.title = label;
       button.setAttribute("aria-label", label);

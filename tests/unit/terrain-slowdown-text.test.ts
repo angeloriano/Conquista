@@ -24,7 +24,7 @@ beforeAll(async () => {
   };
   const { helpDialog } = await import("../../apps/web/src/ui/help-dialog");
   entry =
-    /<dt>Lakes, forests, and mud<\/dt><dd>(.*?)<\/dd>/.exec(
+    /<dt>Lagos, florestas e lama<\/dt><dd>(.*?)<\/dd>/.exec(
       helpDialog(),
     )?.[1] ?? "";
 });
@@ -48,7 +48,7 @@ describe("terrain slowdown texts (#896)", () => {
   it("states both slowdowns in the Field manual from the constants", () => {
     expect(entry).not.toBe("");
     expect(entry).toContain(
-      `Sparse forests slow ground movement by ${100 - FOREST_SPEED_PERCENT}% and mud slows it by ${100 - MUD_SPEED_PERCENT}%.`,
+      `Bosques esparsos reduzem a velocidade terrestre em ${100 - FOREST_SPEED_PERCENT}% e lama reduz em ${100 - MUD_SPEED_PERCENT}%.`,
     );
   });
 
@@ -58,6 +58,6 @@ describe("terrain slowdown texts (#896)", () => {
       "In sparse forest (−30% speed)",
     );
     expect(terrainLabel(TERRAIN_MUD)).toBe("In mud (−45% speed)");
-    expect(entry).toContain("by 30% and mud slows it by 45%");
+    expect(entry).toContain("em 30% e lama reduz em 45%");
   });
 });

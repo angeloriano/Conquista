@@ -1,6 +1,5 @@
 import type { Battlefield, GameState, Entity } from "@bac/shared";
 import {
-  BATTLEFIELDS,
   DEFAULT_BATTLEFIELD,
   DEFINITIONS,
   POPULATION_LIMIT,
@@ -35,6 +34,7 @@ import { restartBannerSuppressed } from "./restart-effects";
 import { updateSurvivalHud } from "./survival";
 import { updateSandboxPanel } from "./sandbox-panel";
 import { updateObjectiveStrip } from "./objective-strip";
+import { battlefieldNamePt } from "../i18n/pt-br";
 import { settleSavedGame } from "./saved-game-ui";
 export class MatchPanel {
   private map: Battlefield | null = null;
@@ -49,35 +49,45 @@ export class MatchPanel {
       // The combat laboratory's open arena is not a battlefield (#629).
       const laboratory = state.mode === "laboratory";
       const sandbox = state.mode === "sandbox";
-      const name = laboratory ? "ARENA" : BATTLEFIELDS[id].name.toUpperCase();
+      const name = laboratory ? "ARENA" : battlefieldNamePt(id).toUpperCase();
       $("objective-title").textContent =
         state.mode === "naval"
-          ? "Command the sea."
+          ? "Domine o mar."
           : state.mode === "survival"
-            ? "Hold the line."
+            ? "Segure a linha."
             : laboratory
-              ? "Watch the engagement."
+              ? "Observe o combate."
               : sandbox
-                ? "Practice freely."
-                : "Break their command.";
+                ? "Pratique livremente."
+                : "Destrua o comando inimigo.";
       const objectiveDetail = $("objective-detail");
       objectiveDetail.textContent =
         state.mode === "naval"
-          ? "Build Ports · Train Gunboats · Destroy red HQ."
+          ? "Construa Portos · Treine Lanchas · Destrua o QG vermelho."
           : state.mode === "survival"
-            ? "Survive 3 waves · Protect your HQ."
+            ? "Sobreviva a 3 ondas · Proteja seu QG."
             : laboratory
-              ? "Both squads fight on their own · Rerun to compare."
+              ? "Os dois esquadrões lutam sozinhos · Repita para comparar."
               : sandbox
-                ? "Sandbox · not saved or recorded · settings below."
-                : "Destroy red HQ · Protect harvesters.";
+                ? "Sandbox · não é salvo nem gravado · ajustes abaixo."
+                : "Destrua o QG vermelho · Proteja suas colheitadeiras.";
       objectiveDetail.hidden = !settings().showDetailedObjectives;
+      $("operation-mode").textContent =
+        state.mode === "naval"
+          ? "GUERRA NAVAL"
+          : state.mode === "survival"
+            ? "SOBREVIVÊNCIA"
+            : laboratory
+              ? "LABORATÓRIO"
+              : sandbox
+                ? "SANDBOX"
+                : "ESCARAMUÇA";
       $("operation-map").textContent = name;
       $("map-name").textContent = name;
       $("map-details").textContent =
         id === "random"
-          ? `${state.map.width} × ${state.map.height} · SEED ${state.seed} · FOG OF WAR`
-          : `${state.map.width} × ${state.map.height} · ${state.mode === "naval" ? "NAVAL WARFARE" : laboratory ? "COMBAT LABORATORY" : sandbox ? "SANDBOX" : "FOG OF WAR"}`;
+          ? `${state.map.width} × ${state.map.height} · SEMENTE ${state.seed} · NÉVOA DE GUERRA`
+          : `${state.map.width} × ${state.map.height} · ${state.mode === "naval" ? "GUERRA NAVAL" : laboratory ? "LABORATÓRIO DE COMBATE" : sandbox ? "SANDBOX" : "NÉVOA DE GUERRA"}`;
     }
     updateSandboxPanel(state);
     updateObjectiveStrip(state);
@@ -104,8 +114,8 @@ export class MatchPanel {
     const weather = $("weather");
     weather.classList.toggle("raining", wet);
     const forecast = wet
-      ? `☂ Rain · −${100 - RAIN_SPEED_PERCENT}% speed · ${change}`
-      : `☀ Clear · rain in ${change}`;
+      ? `☂ Chuva · −${100 - RAIN_SPEED_PERCENT}% vel. · ${change}`
+      : `☀ Limpo · chuva em ${change}`;
     if (weather.textContent !== forecast) weather.textContent = forecast;
     const announcement = $("weather-announcement");
     if (!view.started || view.replay || state.outcome !== "playing") {
@@ -116,8 +126,8 @@ export class MatchPanel {
         if (announcement.textContent) announcement.textContent = "";
       } else if (this.weatherPhase !== wet) {
         announcement.textContent = wet
-          ? `Rain started. Ground units move ${100 - RAIN_SPEED_PERCENT}% slower.`
-          : "Rain ended.";
+          ? `Começou a chover. Unidades terrestres ficam ${100 - RAIN_SPEED_PERCENT}% mais lentas.`
+          : "A chuva parou.";
       }
       this.weatherPhase = wet;
     }
@@ -155,11 +165,11 @@ export class MatchPanel {
       view.practice || state.mode === "laboratory" || state.mode === "sandbox";
     $("pause-save").hidden = unsaveable;
     $("pause-checkpoint").hidden = unsaveable;
-    $("pause").innerHTML = `${paused ? "Resume" : "Pause"} <kbd>SPACE</kbd>`;
+    $("pause").innerHTML = `${paused ? "Retomar" : "Pausar"} <kbd>SPACE</kbd>`;
     $("message").textContent = view.patrolMode
-      ? "Click the far end of the patrol route. Esc cancels."
+      ? "Clique no ponto final da patrulha. Esc cancela."
       : view.attackMode
-        ? "Attack move: click a destination on the battlefield."
+        ? "Mover atacando: clique em um destino no campo."
         : view.message;
     // A replay ends in the same state as the match; it must not show the
     // result card again or count the match a second time. While no result

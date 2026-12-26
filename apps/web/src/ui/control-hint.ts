@@ -42,60 +42,60 @@ function nextAction(
   placement: ConstructibleKind | undefined,
 ): string {
   if (placingTunnel())
-    return "Choose two entrances to preview the tunnel price. Both sides can enter. Esc cancels.";
+    return "Escolha duas entradas para ver o preço do túnel. Ambos os lados podem entrar. Esc cancela.";
   if (selected.length && selected.every((e) => e.tunnel))
-    return "Underground troops fight en route and exit automatically.";
+    return "Tropas no subsolo lutam pelo caminho e saem automaticamente.";
   if (selected.length === 1 && selected[0]?.kind === "tunnel-entrance")
-    return "Right-click this entrance with Sentinels or Medics to travel. The enemy can use it too. E enables an attack on an enemy entrance.";
+    return "Clique com o botão direito nesta entrada com Sentinelas ou Médicos para viajar. O inimigo também pode usar. E ativa ataque contra entrada inimiga.";
   if (targetingScatteredAirstrike())
-    return "Mark three tiles, then confirm the strike. Esc cancels.";
-  if (airstrike) return "Click the center of the airstrike. Esc cancels.";
+    return "Marque três blocos e confirme o ataque. Esc cancela.";
+  if (airstrike) return "Clique no centro do ataque aéreo. Esc cancela.";
   if (targetingDrone())
-    return "Click explored ground to target the strike drone. Esc cancels.";
+    return "Clique em terreno explorado para lançar o drone de ataque. Esc cancela.";
   if (planningRecon())
     return reconWaypoints().length < 2
-      ? "Click 2–4 waypoints for the recon drone. Esc cancels."
-      : "Click another waypoint or press Enter to launch. Esc cancels.";
+      ? "Clique em 2–4 pontos de rota para o drone de reconhecimento. Esc cancela."
+      : "Clique em outro ponto ou pressione Enter para lançar. Esc cancela.";
   if (placement === "port")
-    return "Click open ground on a river bank to build the Port. Esc cancels.";
+    return "Clique em terreno aberto na margem de água para construir o Porto. Esc cancela.";
   if (placement)
     return placement === "refinery"
-      ? "Click explored ground near active crystals to build. Esc cancels."
+      ? "Clique em terreno explorado perto de cristais ativos para construir. Esc cancela."
       : placement === "crystal-extractor"
-        ? "Click a site next to a free crystal field to build. Esc cancels."
-        : "Click open ground near headquarters to build. Esc cancels.";
+        ? "Clique em um local ao lado de um campo de cristais livre para construir. Esc cancela."
+        : "Clique em terreno aberto perto do Quartel-General para construir. Esc cancela.";
   if (targetingClearObstacle())
-    return "Click a rock obstacle to clear it. Esc cancels.";
+    return "Clique em um obstáculo de rocha para limpar. Esc cancela.";
   const linePhase = lineDeployPhase();
   if (linePhase === "armed")
-    return "Click the start of the deployment line. Right-click or Esc cancels.";
+    return "Clique no início da linha de formação. Botão direito ou Esc cancela.";
   if (linePhase === "picking-end")
-    return "Click the end of the deployment line to deploy. Right-click or Esc cancels.";
+    return "Clique no fim da linha para posicionar. Botão direito ou Esc cancela.";
   if (linePhase === "dragging")
-    return "Release right mouse button to deploy along the line. Left-click or Esc cancels.";
+    return "Solte o botão direito do mouse para posicionar na linha. Clique esquerdo ou Esc cancela.";
   if (view.patrolMode)
-    return "Click the far end of the patrol route. Esc cancels.";
+    return "Clique na outra ponta da rota de patrulha. Esc cancela.";
   if (view.attackMode)
     return selected.some(isUnit)
-      ? "Click a destination to attack-move. Esc cancels."
-      : "Press Esc to leave attack-move, then select your units.";
+      ? "Clique em um destino para mover atacando. Esc cancela."
+      : "Pressione Esc para sair do ataque em movimento e selecione suas unidades.";
   if (selected.length === 1 && selected[0]?.kind === "port")
-    return "Train Gunboats in Port production. Ships sail only on water and under bridges.";
+    return "Treine Lanchas Canhoneiras na produção do Porto. Navios navegam apenas na água e sob pontes.";
   if (
     selected.length === 1 &&
     selected[0]?.kind === "repair-depot" &&
     selected[0].owner === 0
   )
-    return "Select damaged vehicles, then right-click this Repair Depot to repair them one at a time.";
+    return "Selecione veículos danificados e clique com o botão direito nesta Oficina de Reparos para consertá-los um por vez.";
   if (selected.length === 1 && selected[0]?.kind === "headquarters")
-    return "Train units in Base production. Right-click ground to set a rally point for combat units.";
+    return "Treine unidades na produção da base. Botão direito no chão define ponto de encontro das tropas.";
   if (
     selected.length > 0 &&
     selected.every((e) => DEFINITIONS[e.kind].behavior === "intercept")
   )
-    return "Right-click an enemy Tank or infantry unit to intercept. Right-click ground to move. X cancels.";
+    return "Clique com o botão direito em Tanque ou infantaria inimiga para interceptar. Botão direito no chão move. X cancela.";
   if (view.state.map.cableCar && selected.some(canRideCableCar))
-    return "Right-click a cable car station to board infantry, or ground to move. X: stop.";
+    return "Clique com o botão direito em uma estação de teleférico para embarcar infantaria, ou no chão para mover. X: parar.";
   // Damaged vehicles with a finished Repair Depot of yours to go to (#747).
   if (
     selected.some((e) => canEnterRepairDepot(e) && e.health < e.maxHealth) &&
@@ -103,16 +103,16 @@ function nextAction(
       (e) => e.owner === 0 && e.kind === "repair-depot" && e.construction === 0,
     )
   )
-    return "Right-click your Repair Depot to repair damaged vehicles, ground to move or an enemy to attack.";
+    return "Clique com o botão direito na Oficina de Reparos para consertar veículos danificados, no chão para mover ou no inimigo para atacar.";
   if (selected.some((e) => isUnit(e) && hasWeapon(e.kind)))
-    return "Right-click ground to move or an enemy to attack. E: attack-move. Shift + 1–9: save a group.";
+    return "Botão direito no chão move ou no inimigo ataca. E: mover atacando. Shift + 1–9: salvar grupo.";
   if (selected.some((e) => isHarvester(e.kind)))
-    return "Right-click crystals to harvest or ground to move.";
+    return "Botão direito nos cristais coleta ou no chão move.";
   if (selected.some((e) => e.kind === "bulldozer"))
-    return "Right-click a rock obstacle to clear it, or press C to target.";
+    return "Botão direito em rocha para limpar, ou pressione C para mirar.";
   const unarmed = unarmedUnitHint(selected);
   if (unarmed) return unarmed;
-  return "Click a unit to select it. Shift-click to add or remove individual units; drag to select a group.";
+  return "Clique em uma unidade para selecionar. Shift + clique adiciona ou remove; arraste para selecionar um grupo.";
 }
 
 export function updateControlHint(
@@ -127,7 +127,9 @@ export function updateControlHint(
   const expanded = settings().showControlHints;
   toggle.hidden = !inPlay;
   hint.hidden = !inPlay || !expanded;
-  const label = expanded ? "Hide control hint" : "Show control hint";
+  const label = expanded
+    ? "Ocultar dica de comando"
+    : "Mostrar dica de comando";
   if (toggle.textContent !== label) toggle.textContent = label;
   toggle.setAttribute("aria-expanded", String(expanded));
   if (hint.hidden) return;

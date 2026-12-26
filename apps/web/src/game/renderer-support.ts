@@ -11,7 +11,7 @@ export function createWebGLCanvas(): HTMLCanvasElement | null {
       premultipliedAlpha: true,
       preserveDrawingBuffer: false,
       failIfMajorPerformanceCaveat: false,
-      powerPreference: "default",
+      powerPreference: "high-performance",
     });
     if (!context || context.isContextLost()) return null;
     return canvas;
@@ -30,7 +30,7 @@ export function showWebGLUnavailable(): void {
   const screen = document.getElementById("start-screen")!;
   screen.innerHTML = `
     <section id="webgl-unavailable" class="start-card" role="alert" aria-labelledby="graphics-title">
-      <span class="eyebrow">BRANCH & CONQUER</span>
+      <span class="eyebrow">CONQUISTA</span>
       <h2 id="graphics-title" tabindex="-1">WebGL required.</h2>
       <p class="start-intro">This game needs WebGL graphics. Update your browser and enable graphics acceleration, then try again.</p>
       <div class="briefing"><button id="retry-graphics" class="primary-button">Retry <span aria-hidden="true">↗</span></button></div>

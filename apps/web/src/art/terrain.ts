@@ -24,12 +24,13 @@ export function createGround(
   const width = map.width * TILE_PIXELS;
   const height = map.height * TILE_PIXELS;
   const renderer = scene.game.renderer;
-  // Keep the map in logical pixels while sampling the ground at higher density.
-  const density =
-    "getMaxTextureSize" in renderer &&
-    2 * Math.max(width, height) <= renderer.getMaxTextureSize()
-      ? 2
-      : 1;
+  // Keep the map in logical pixels; cap 2x ground backing at 4096 px so large
+  // battlefields don't allocate ~90 MB canvases or stall integrated GPUs.
+  const maxDim =
+    "getMaxTextureSize" in renderer
+      ? Math.min(4096, renderer.getMaxTextureSize())
+      : 4096;
+  const density = 2 * Math.max(width, height) <= maxDim ? 2 : 1;
   const canvas = document.createElement("canvas");
   canvas.width = density * width;
   canvas.height = density * height;
